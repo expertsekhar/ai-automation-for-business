@@ -1,0 +1,28 @@
+PASS protocol 2025-11-25
+PASS tools discovered
+PASS resources discovered
+PASS resource read
+PASS prompts discovered
+PASS prompt retrieved
+PASS two scoped open orders
+PASS no money fields
+PASS not truncated
+PASS bounded truncated
+PASS known zero orders
+PASS foreign customer
+PASS unknown customer
+PASS invalid identifier
+PASS injection-like input
+PASS zero limit
+PASS over-limit
+PASS string limit
+PASS missing customer
+PASS finance denied to sales
+PASS unknown tool denied
+PASS finance total INR 20000
+PASS authorized empty total
+PASS finance foreign denied
+PASS same ID different tenant
+PASS other total isolated
+PASS database bytes unchanged
+27 actual MCP stdio checks passed

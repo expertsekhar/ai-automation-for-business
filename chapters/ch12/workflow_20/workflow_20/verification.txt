@@ -1,0 +1,64 @@
+PASS inactive graph
+PASS score 100
+PASS simulated assignment
+PASS increment one matching owner
+PASS notification preview only
+PASS tie breaker
+PASS inactive owner skipped
+PASS full owner skipped
+PASS wrong segment skipped
+PASS priority threshold inclusive 70
+PASS review tier 65
+PASS 40-point low tier
+PASS low tier
+PASS 45 inclusive review
+PASS 7-day recency inclusive
+PASS 8-day recency zero
+PASS unknown industry
+PASS missing enrichment
+PASS stale activity
+PASS future activity
+PASS wrong tenant
+PASS invalid policy
+PASS permission missing
+PASS permission expired
+PASS permission denied
+PASS suppression
+PASS capacity unavailable
+PASS invalid load
+PASS duplicate owner ID
+PASS replay no load or notification duplication
+PASS changed lead version
+PASS replay after permission revocation
+PASS replay after suppression
+PASS assigned owner inactive
+34 local scenarios passed. No live n8n, CRM, model or outreach.
+{
+  "score": {
+    "points": 100,
+    "components": {
+      "industry": 25,
+      "size": 15,
+      "region": 10,
+      "intent": 35,
+      "recency": 15
+    },
+    "policy_version": "SCORE-1",
+    "tier": "PRIORITY"
+  },
+  "assignment": {
+    "tenant": "ACME",
+    "lead_id": "L-200",
+    "owner_id": "REP-B",
+    "fingerprint": "{\"id\":\"L-200\",\"tenant\":\"ACME\",\"version\":1,\"industry\":\"SOFTWARE\",\"size\":\"MID\",\"region\":\"EAST\",\"intent\":\"DEMO_REQUEST\",\"event_date\":\"2027-01-12\",\"enrichment_status\":\"VERIFIED\",\"policy_version\":\"SCORE-1\"}",
+    "score": 100,
+    "policy_version": "SCORE-1"
+  },
+  "notification": {
+    "channel": "INTERNAL_REVIEW_PREVIEW",
+    "lead_id": "L-200",
+    "owner_id": "REP-B",
+    "score": 100,
+    "sent": false
+  }
+}

@@ -1,0 +1,7 @@
+{
+ "trusted":{"tenant":"ACME","as_of":"2027-01-15","allowed_sources":["DEMO_FORM","WEBINAR_FORM"]},
+ "event":{"id":"E-100","tenant":"ACME","source":"DEMO_FORM","email":" Alex@Northstar.Example.Test ","company_domain":"northstar.example.test","submitted":"2027-01-12","purpose":"SALES_INQUIRY"},
+ "permissions":[{"id":"P-100","tenant":"ACME","event_id":"E-100","email":"alex@northstar.example.test","purpose":"SALES_INQUIRY","status":"ALLOWED","recorded":"2027-01-12","expires":"2027-02-12"}],
+ "directory":[{"id":"D-100","tenant":"ACME","domain":"northstar.example.test","company":"Northstar (fictional)","industry":"SOFTWARE","size":"MID","region":"EAST","verified":"2027-01-01","status":"APPROVED"},{"id":"D-900","tenant":"OTHER","domain":"northstar.example.test","company":"Other scope","industry":"OTHER","size":"SMALL","region":"WEST","verified":"2027-01-10","status":"APPROVED"}],
+ "state":{"contacts":[{"id":"OTHER-C1","tenant":"OTHER","email":"alex@northstar.example.test","company_domain":"northstar.example.test","owner":"REP-X","suppressed":false}],"events":[],"suppression":[]}
+}

@@ -1,0 +1,55 @@
+const WF='W24_SEO_Blog_Newsletter.json',CREATED='SIMULATED_EDITORIAL_PACKAGE',OUTPUT='package';
+const fs=require('node:fs'),assert=require('node:assert/strict'),path=require('node:path');
+const wf=JSON.parse(fs.readFileSync(path.join(__dirname,WF)));
+const code=wf.nodes.slice(1).map(n=>new Function('$input',n.parameters.jsCode));
+function run(mutate=()=>{}){
+ let s=code[0]()[0].json;mutate(s);const before=JSON.stringify(s.state);
+ for(let i=1;i<code.length;i++)s=code[i]({first:()=>({json:s})})[0].json;
+ assert.equal(s.external_write_permitted,false);assert.equal(s.publish_permitted,false);
+ if(OUTPUT==="package")assert.equal(s.send_permitted,false);
+ if(s.status!==CREATED){assert.equal(s[OUTPUT],null);assert.equal(JSON.stringify(s.state),before);}
+ else {assert.equal(s[OUTPUT].published,false);if(OUTPUT==="package")assert.equal(s.package.email.sent,false);}
+ return s;
+}
+let n=0;const test=(name,fn)=>{fn();n++;console.log("PASS "+name);};
+const hold=(name,mut,reason)=>test(name,()=>{const s=run(mut);assert.equal(s.status,"HOLD");assert.equal(s.reason,reason);});
+const status=(name,mut,expected)=>test(name,()=>assert.equal(run(mut).status,expected));
+const base=run();
+test("inactive graph",()=>{assert.equal(wf.active,false);assert.equal(Object.keys(wf.connections).length,wf.nodes.length-1);});
+test("package created",()=>assert.equal(base.status,CREATED));
+test("exact title and slug",()=>{assert.equal(base.package.seo.title,"Workflow checklist: a practical guide");assert.equal(base.package.seo.proposed_url,"https://northstar.example/blog/workflow-checklist");});
+test("both facts rendered",()=>{for(const f of JSON.parse(fs.readFileSync(path.join(__dirname,"fixture.json"))).facts){assert.ok(base.package.blog.includes(f.text));assert.ok(base.package.email.body.includes(f.text));}});
+test("shared proposed URL and topic",()=>{assert.equal(base.package.seo.proposed_url,base.package.email.article_url);assert.ok(base.package.email.subject.includes("Workflow checklist"));assert.equal(base.package.status,"REVIEW_REQUIRED");assert.equal(base.package.key,"ACME:A-601:1");});
+test("provenance",()=>{assert.deepEqual(base.package.facts,[{id:"F-601",version:1},{id:"F-602",version:1}]);assert.equal(base.package.brief_version,3);assert.equal(base.package.brand_version,1);});
+test("allowed alternative topic",()=>{const r=run(s=>{s.brief.keyword="process checklist";s.brief.slug="process-checklist";});assert.equal(r.status,CREATED);assert.equal(r.package.slug,"process-checklist");});
+hold("tenant mismatch",s=>s.request.tenant="OTHER","invalid_scope_or_fixture");
+hold("brand mismatch",s=>s.brand.id="OTHER","invalid_scope_or_fixture");
+hold("brief stale version",s=>s.request.brief_version=1,"invalid_scope_or_fixture");
+hold("bad URL",s=>s.brand.site="https://other.example","invalid_scope_or_fixture");
+hold("path injection",s=>s.brief.slug="../workflow-checklist","invalid_scope_or_fixture");
+hold("uppercase keyword rejected",s=>s.brief.keyword="Workflow checklist","invalid_scope_or_fixture");
+hold("unapproved topic",s=>{s.brief.keyword="unrelated topic";s.brief.slug="unrelated-topic";},"unsupported_topic");
+hold("unapproved brief",s=>s.brief.status="DRAFT","brief_not_approved_or_intent");
+hold("transactional intent not supported",s=>s.brief.intent="TRANSACTIONAL","brief_not_approved_or_intent");
+hold("unknown format",s=>s.candidate.format="OTHER","unapproved_candidate");
+hold("free text model field",s=>s.candidate.body="Guaranteed number one","unapproved_candidate");
+hold("duplicate fact ID",s=>s.candidate.fact_ids=["F-601","F-601"],"unapproved_candidate");
+hold("missing fact ID",s=>s.candidate.fact_ids=["F-601"],"unapproved_candidate");
+hold("wrong fact order",s=>s.candidate.fact_ids.reverse(),"fact_invalid_or_expired");
+hold("wrong tenant fact",s=>s.facts[0].tenant="OTHER","fact_invalid_or_expired");
+hold("wrong brief fact",s=>s.facts[0].brief_id="OTHER","fact_invalid_or_expired");
+hold("missing fact",s=>s.facts.pop(),"fact_invalid_or_expired");
+hold("ambiguous fact",s=>s.facts.push({...s.facts[0]}),"fact_invalid_or_expired");
+hold("fact not verified",s=>s.facts[1].verified=false,"fact_invalid_or_expired");
+hold("fact expires today",s=>s.facts[0].valid_until=s.trusted.as_of,"fact_invalid_or_expired");
+hold("fact Markdown injection",s=>s.facts[0].text="Map [link](https://example.com)","fact_invalid_or_expired");
+status("exact replay",s=>s.state=structuredClone(base.state),"REPLAY");
+hold("same revision changed evidence",s=>{s.state=structuredClone(base.state);s.facts[0].version++;},"revision_conflict");
+hold("revocation before replay",s=>{s.state=structuredClone(base.state);s.brief.status="DRAFT";},"brief_not_approved_or_intent");
+hold("duplicate stored state",s=>{s.state=structuredClone(base.state);s.state.packages.push({...base.package});},"duplicate_state");
+hold("same slug other article",s=>{s.state=structuredClone(base.state);s.request.article_id="A-602";},"slug_collision");
+test("revision preserves original",()=>{const r=run(s=>{s.state=structuredClone(base.state);s.request.revision=2;s.facts[0].version++;});assert.equal(r.status,CREATED);assert.deepEqual(r.state.packages[0],base.package);assert.equal(r.state.packages.length,2);});
+hold("skipped revision",s=>{s.state=structuredClone(base.state);s.request.revision=3;},"revision_sequence");
+hold("first revision not 1",s=>s.request.revision=2,"revision_sequence");
+console.log(n+" local scenarios passed. No live n8n, model, CMS, search engine or email.");
+console.log(JSON.stringify(base.package,null,2));

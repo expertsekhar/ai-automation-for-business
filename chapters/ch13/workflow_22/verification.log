@@ -1,0 +1,84 @@
+PASS inactive graph
+PASS quote created
+PASS exact currency arithmetic
+PASS line totals
+PASS owner approval at 5 percent
+PASS manager approval beyond 5 percent
+PASS manager approval at cap
+PASS draft narrative and non-issue
+PASS expires in 7 days
+PASS catalog earlier expiry
+PASS half-up at half cent
+PASS zero discount and tax
+PASS tenant mismatch
+PASS opportunity tenant mismatch
+PASS stale opportunity version
+PASS currency mismatch
+PASS invalid tax policy
+PASS closed opportunity
+PASS discount above cap
+PASS negative discount
+PASS fractional discount
+PASS invalid quantity
+PASS fractional quantity
+PASS duplicate SKU
+PASS client unit price rejected
+PASS missing catalog
+PASS other catalog version
+PASS wrong tenant catalog
+PASS duplicate catalog
+PASS expired catalog
+PASS negative catalog price
+PASS inactive item
+PASS exact replay
+PASS same revision changed quantity
+PASS revision 2 preserves revision 1
+PASS skipped revision
+PASS first revision not 1
+PASS duplicate state
+38 local scenarios passed. No live n8n, CRM, tax service or quote issuance.
+{
+  "key": "ACME:Q-401:1",
+  "tenant": "ACME",
+  "quote_id": "Q-401",
+  "revision": 1,
+  "opportunity_id": "OP-302",
+  "opportunity_version": 2,
+  "owner_id": "REP-B",
+  "company": "Northstar",
+  "currency": "USD",
+  "catalog_version": "CAT-7",
+  "policy": "QUOTE-1",
+  "discount_bps": 500,
+  "tax_bps": 800,
+  "as_of": "2027-01-15",
+  "valid_until_exclusive": "2027-01-22",
+  "pricing": {
+    "lines": [
+      {
+        "sku": "PLAN",
+        "label": "Annual plan",
+        "qty": 3,
+        "unit_minor": 120000,
+        "extended_minor": 360000,
+        "valid_until": "2027-02-01"
+      },
+      {
+        "sku": "ONBOARD",
+        "label": "Onboarding",
+        "qty": 1,
+        "unit_minor": 30000,
+        "extended_minor": 30000,
+        "valid_until": "2027-02-01"
+      }
+    ],
+    "subtotal_minor": 390000,
+    "discount_minor": 19500,
+    "net_minor": 370500,
+    "tax_minor": 29640,
+    "total_minor": 400140
+  },
+  "approval": "OWNER_REVIEW_REQUIRED",
+  "narrative": "Draft for Northstar. Proposed scope: 3 x Annual plan; 1 x Onboarding. Illustrative total USD 4001.40. Subject to review; not an offer.",
+  "issued": false
+}

@@ -1,0 +1,143 @@
+{
+  "name": "W21 Personalized Sales Followup (Sandbox)",
+  "nodes": [
+    {
+      "parameters": {},
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "f2af1c24-ed1f-5925-83af-152e02d2b6f6"
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{json:{\n  \"trusted\": {\n    \"tenant\": \"ACME\",\n    \"as_of\": \"2027-01-15\",\n    \"policy\": \"FOLLOWUP-1\"\n  },\n  \"opportunity\": {\n    \"tenant\": \"ACME\",\n    \"id\": \"OP-301\",\n    \"version\": 3,\n    \"stage\": \"DEMO_COMPLETE\",\n    \"owner_id\": \"REP-B\",\n    \"contact_id\": \"C-301\",\n    \"contact_name\": \"Alex\",\n    \"company\": \"Northstar\",\n    \"next_action\": \"TECHNICAL_REVIEW\",\n    \"due_date\": \"2027-01-15\",\n    \"last_contact\": \"2027-01-10\",\n    \"followup_sequence\": 1\n  },\n  \"owners\": [\n    {\n      \"tenant\": \"ACME\",\n      \"id\": \"REP-B\",\n      \"active\": true\n    }\n  ],\n  \"permissions\": [\n    {\n      \"tenant\": \"ACME\",\n      \"contact_id\": \"C-301\",\n      \"purpose\": \"SALES_FOLLOWUP\",\n      \"status\": \"ALLOWED\",\n      \"expires\": \"2027-02-12\"\n    }\n  ],\n  \"facts\": [\n    {\n      \"tenant\": \"ACME\",\n      \"opportunity_id\": \"OP-301\",\n      \"id\": \"F-301\",\n      \"version\": 1,\n      \"type\": \"DEMO_COMPLETED\",\n      \"date\": \"2027-01-10\",\n      \"verified\": true\n    }\n  ],\n  \"candidate\": {\n    \"template\": \"TECH_REVIEW\",\n    \"fact_id\": \"F-301\"\n  },\n  \"state\": {\n    \"suppression\": [],\n    \"drafts\": []\n  }\n}}];"
+      },
+      "name": "Seed Synthetic Fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ],
+      "id": "360998d6-71ef-5bf2-acf1-accae6652229"
+    },
+    {
+      "parameters": {
+        "jsCode": "const s=JSON.parse(JSON.stringify($input.first().json));\nconst done=()=>[{json:s}];\nconst stop=(reason)=>{s.status=\"HOLD\";s.reason=reason;};\nconst date=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x;\nconst age=(a,b)=>(Date.parse(a)-Date.parse(b))/86400000;\nconst ident=x=>typeof x===\"string\"&&/^[A-Za-z0-9_-]{1,64}$/.test(x);\nconst integer=x=>Number.isSafeInteger(x)&&x>=0&&x<=100000;\n\ns.draft=null;s.external_write_permitted=false;s.send_permitted=false;s.status=\"VALIDATED\";s.reason=null;\nconst t=s.trusted??{},o=s.opportunity??{},st=s.state??{};\nconst str=x=>typeof x===\"string\"&&/^[A-Za-z][A-Za-z .'-]{0,59}$/.test(x);\nif(!ident(t.tenant)||!date(t.as_of)||t.policy!==\"FOLLOWUP-1\"||o.tenant!==t.tenant||!ident(o.id)||!ident(o.owner_id)||!ident(o.contact_id)||!str(o.contact_name)||!str(o.company)||!integer(o.version)||o.version<1||!integer(o.followup_sequence)||o.followup_sequence<1||!date(o.due_date)||!date(o.last_contact)||age(t.as_of,o.last_contact)<0||!Array.isArray(s.owners)||!Array.isArray(s.permissions)||!Array.isArray(s.facts)||!Array.isArray(st.suppression)||!Array.isArray(st.drafts)){stop(\"invalid_scope_or_fixture\");return done();}\nif(o.stage!==\"DEMO_COMPLETE\"||o.next_action!==\"TECHNICAL_REVIEW\"){stop(\"ineligible_stage_or_action\");return done();}\nconst owners=s.owners.filter(a=>a.tenant===t.tenant&&a.id===o.owner_id);\nif(owners.length!==1||owners[0].active!==true){stop(\"owner_unavailable\");return done();}\nreturn done();\n"
+      },
+      "name": "Validate Opportunity",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ],
+      "id": "7732e1c4-49fd-5e0d-88f8-307a600af1bf"
+    },
+    {
+      "parameters": {
+        "jsCode": "const s=JSON.parse(JSON.stringify($input.first().json));\nconst done=()=>[{json:s}];\nconst stop=(reason)=>{s.status=\"HOLD\";s.reason=reason;};\nconst date=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x;\nconst age=(a,b)=>(Date.parse(a)-Date.parse(b))/86400000;\nconst ident=x=>typeof x===\"string\"&&/^[A-Za-z0-9_-]{1,64}$/.test(x);\nconst integer=x=>Number.isSafeInteger(x)&&x>=0&&x<=100000;\n\nif(s.status!==\"VALIDATED\")return done();\nconst t=s.trusted,o=s.opportunity;\nif(s.state.suppression.some(a=>a.tenant===t.tenant&&a.contact_id===o.contact_id)){stop(\"suppressed\");return done();}\nconst perm=s.permissions.filter(a=>a.tenant===t.tenant&&a.contact_id===o.contact_id&&a.purpose===\"SALES_FOLLOWUP\");\nif(perm.length!==1||perm[0].status!==\"ALLOWED\"||!date(perm[0].expires)||age(perm[0].expires,t.as_of)<=0){stop(\"permission_missing_invalid_or_expired\");return done();}\nif(age(t.as_of,o.due_date)<0){s.status=\"NOT_DUE\";return done();}\nif(age(t.as_of,o.due_date)>14){stop(\"overdue_review\");return done();}\nif(age(t.as_of,o.last_contact)<3){s.status=\"COOLDOWN\";return done();}\nif(o.followup_sequence>2){stop(\"sequence_limit\");return done();}\ns.status=\"ELIGIBLE\";return done();\n"
+      },
+      "name": "Check Permission and Timing",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        780,
+        0
+      ],
+      "id": "bc13539a-898c-5135-bac1-6cfa6f48d129"
+    },
+    {
+      "parameters": {
+        "jsCode": "const s=JSON.parse(JSON.stringify($input.first().json));\nconst done=()=>[{json:s}];\nconst stop=(reason)=>{s.status=\"HOLD\";s.reason=reason;};\nconst date=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x;\nconst age=(a,b)=>(Date.parse(a)-Date.parse(b))/86400000;\nconst ident=x=>typeof x===\"string\"&&/^[A-Za-z0-9_-]{1,64}$/.test(x);\nconst integer=x=>Number.isSafeInteger(x)&&x>=0&&x<=100000;\n\nif(s.status!==\"ELIGIBLE\")return done();\nconst t=s.trusted,o=s.opportunity,c=s.candidate??{};\nif(Object.keys(c).sort().join(\",\")!==\"fact_id,template\"||c.template!==\"TECH_REVIEW\"||!ident(c.fact_id)){stop(\"unapproved_candidate\");return done();}\nconst facts=s.facts.filter(f=>f.tenant===t.tenant&&f.opportunity_id===o.id&&f.id===c.fact_id);\nif(facts.length!==1||facts[0].verified!==true||facts[0].type!==\"DEMO_COMPLETED\"||!integer(facts[0].version)||facts[0].version<1||!date(facts[0].date)||age(t.as_of,facts[0].date)<0||age(t.as_of,facts[0].date)>30){stop(\"unverified_or_stale_fact\");return done();}\nconst f=facts[0],k=[t.tenant,o.id,o.followup_sequence].join(\":\");\ns.proposed={key:k,tenant:t.tenant,opportunity_id:o.id,opportunity_version:o.version,sequence:o.followup_sequence,owner_id:o.owner_id,contact_id:o.contact_id,policy:t.policy,fact_id:f.id,fact_version:f.version,due_date:o.due_date,subject:\"Technical review for \"+o.company,body:\"Hi \"+o.contact_name+\", thanks for joining our demo on \"+f.date+\". Would a technical review be useful? Please let us know a convenient time. Regards, your account team.\",status:\"REVIEW_REQUIRED\",sent:false};\ns.status=\"DRAFTED\";return done();\n"
+      },
+      "name": "Render Approved Draft",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1040,
+        0
+      ],
+      "id": "c10fae67-20ab-5a4b-bb4c-40fd331f6cbf"
+    },
+    {
+      "parameters": {
+        "jsCode": "const s=JSON.parse(JSON.stringify($input.first().json));\nconst done=()=>[{json:s}];\nconst stop=(reason)=>{s.status=\"HOLD\";s.reason=reason;};\nconst date=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x;\nconst age=(a,b)=>(Date.parse(a)-Date.parse(b))/86400000;\nconst ident=x=>typeof x===\"string\"&&/^[A-Za-z0-9_-]{1,64}$/.test(x);\nconst integer=x=>Number.isSafeInteger(x)&&x>=0&&x<=100000;\n\nif(s.status!==\"DRAFTED\")return done();\nconst d=s.proposed;delete s.proposed;\nconst prior=s.state.drafts.filter(a=>a.key===d.key);\nif(prior.length>1){stop(\"duplicate_state\");return done();}\nif(prior.length===1){\n if(JSON.stringify(prior[0])!==JSON.stringify(d)){stop(\"existing_draft_changed_review\");return done();}\n s.status=\"REPLAY\";return done();\n}\ns.state.drafts.push(d);s.draft=d;s.status=\"SIMULATED_DRAFT_CREATED\";return done();\n"
+      },
+      "name": "Simulate Draft Record",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1300,
+        0
+      ],
+      "id": "84512096-3fa8-56b7-a6e7-3c06b92fca7c"
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Seed Synthetic Fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Seed Synthetic Fixture": {
+      "main": [
+        [
+          {
+            "node": "Validate Opportunity",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Opportunity": {
+      "main": [
+        [
+          {
+            "node": "Check Permission and Timing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Permission and Timing": {
+      "main": [
+        [
+          {
+            "node": "Render Approved Draft",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Render Approved Draft": {
+      "main": [
+        [
+          {
+            "node": "Simulate Draft Record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

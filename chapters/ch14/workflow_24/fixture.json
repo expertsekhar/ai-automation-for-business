@@ -1,0 +1,12 @@
+{
+ "trusted":{"tenant":"ACME","as_of":"2027-01-15","policy":"EDITORIAL-1"},
+ "brief":{"tenant":"ACME","id":"BR-601","version":3,"status":"APPROVED","brand_id":"B-1","keyword":"workflow checklist","intent":"INFORMATIONAL","slug":"workflow-checklist","audience":"Operations teams"},
+ "brand":{"tenant":"ACME","id":"B-1","version":1,"name":"Northstar","voice":"PRACTICAL","site":"https://northstar.example"},
+ "facts":[
+   {"tenant":"ACME","brief_id":"BR-601","id":"F-601","version":1,"kind":"MAP","text":"Map each process step and record its owner.","verified":true,"valid_until":"2027-02-20"},
+   {"tenant":"ACME","brief_id":"BR-601","id":"F-602","version":1,"kind":"TEST","text":"Test exception paths with synthetic records before release.","verified":true,"valid_until":"2027-02-20"}
+ ],
+ "request":{"tenant":"ACME","brief_id":"BR-601","brief_version":3,"article_id":"A-601","revision":1},
+ "candidate":{"format":"HOW_TO","fact_ids":["F-601","F-602"]},
+ "state":{"packages":[]}
+}

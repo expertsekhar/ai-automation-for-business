@@ -1,0 +1,35 @@
+PASS protocol negotiated
+PASS no approval tool exposed
+PASS preview pending
+PASS preview leaves business state unchanged
+PASS stage binds version and scope
+PASS unapproved apply blocked
+PASS invalid association blocked
+PASS foreign ticket blocked
+PASS malformed ID blocked
+PASS unknown tool approval blocked
+PASS unauthorized approver rejected
+PASS wrong digest approval rejected
+PASS local approver CLI
+PASS wrong apply digest rejected
+PASS other requester rejected
+PASS other tenant rejected
+PASS approved operation applied
+PASS both apps and audit committed
+PASS idempotent replay
+PASS already active cannot restage
+PASS rejected apply denied
+PASS rejected no unintended writes
+PASS expired apply denied
+PASS expired no unintended writes
+PASS stale apply denied
+PASS stale no unintended writes
+PASS tampered apply denied
+PASS tampered no unintended writes
+PASS rollback apply denied
+PASS rollback no unintended writes
+PASS first of two approved previews applies
+PASS duplicate apply denied
+PASS duplicate no unintended writes
+PASS other tenant intact
+34 actual MCP stdio checks passed

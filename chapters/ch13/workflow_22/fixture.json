@@ -1,0 +1,7 @@
+{
+ "trusted":{"tenant":"ACME","as_of":"2027-01-15","policy":"QUOTE-1","currency":"USD","catalog_version":"CAT-7","tax_bps":800},
+ "request":{"tenant":"ACME","quote_id":"Q-401","revision":1,"opportunity_id":"OP-302","opportunity_version":2,"currency":"USD","discount_bps":500,"items":[{"sku":"PLAN","quantity":3},{"sku":"ONBOARD","quantity":1}]},
+ "opportunity":{"tenant":"ACME","id":"OP-302","version":2,"stage":"PROPOSAL","company":"Northstar","owner_id":"REP-B","active":true},
+ "catalog":[{"tenant":"ACME","version":"CAT-7","sku":"PLAN","label":"Annual plan","unit_minor":120000,"active":true,"valid_until":"2027-02-01"},{"tenant":"ACME","version":"CAT-7","sku":"ONBOARD","label":"Onboarding","unit_minor":30000,"active":true,"valid_until":"2027-02-01"}],
+ "state":{"quotes":[]}
+}

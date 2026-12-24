@@ -1,0 +1,143 @@
+{
+  "name": "W19 Lead Capture Enrichment CRM (Sandbox)",
+  "nodes": [
+    {
+      "parameters": {},
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "2bc8dc8c-6dac-59dd-82fc-cf50536e018e"
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{json:{\n  \"trusted\": {\n    \"tenant\": \"ACME\",\n    \"as_of\": \"2027-01-15\",\n    \"allowed_sources\": [\n      \"DEMO_FORM\",\n      \"WEBINAR_FORM\"\n    ]\n  },\n  \"event\": {\n    \"id\": \"E-100\",\n    \"tenant\": \"ACME\",\n    \"source\": \"DEMO_FORM\",\n    \"email\": \" Alex@Northstar.Example.Test \",\n    \"company_domain\": \"northstar.example.test\",\n    \"submitted\": \"2027-01-12\",\n    \"purpose\": \"SALES_INQUIRY\"\n  },\n  \"permissions\": [\n    {\n      \"id\": \"P-100\",\n      \"tenant\": \"ACME\",\n      \"event_id\": \"E-100\",\n      \"email\": \"alex@northstar.example.test\",\n      \"purpose\": \"SALES_INQUIRY\",\n      \"status\": \"ALLOWED\",\n      \"recorded\": \"2027-01-12\",\n      \"expires\": \"2027-02-12\"\n    }\n  ],\n  \"directory\": [\n    {\n      \"id\": \"D-100\",\n      \"tenant\": \"ACME\",\n      \"domain\": \"northstar.example.test\",\n      \"company\": \"Northstar (fictional)\",\n      \"industry\": \"SOFTWARE\",\n      \"size\": \"MID\",\n      \"region\": \"EAST\",\n      \"verified\": \"2027-01-01\",\n      \"status\": \"APPROVED\"\n    },\n    {\n      \"id\": \"D-900\",\n      \"tenant\": \"OTHER\",\n      \"domain\": \"northstar.example.test\",\n      \"company\": \"Other scope\",\n      \"industry\": \"OTHER\",\n      \"size\": \"SMALL\",\n      \"region\": \"WEST\",\n      \"verified\": \"2027-01-10\",\n      \"status\": \"APPROVED\"\n    }\n  ],\n  \"state\": {\n    \"contacts\": [\n      {\n        \"id\": \"OTHER-C1\",\n        \"tenant\": \"OTHER\",\n        \"email\": \"alex@northstar.example.test\",\n        \"company_domain\": \"northstar.example.test\",\n        \"owner\": \"REP-X\",\n        \"suppressed\": false\n      }\n    ],\n    \"events\": [],\n    \"suppression\": []\n  }\n}}];"
+      },
+      "name": "Seed Synthetic Fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ],
+      "id": "cc777c0d-93b5-5b58-a69f-605b304ba10c"
+    },
+    {
+      "parameters": {
+        "jsCode": "const s=JSON.parse(JSON.stringify($input.first().json));\nconst done=()=>[{json:s}];\nconst stop=(reason)=>{s.status=\"HOLD\";s.reason=reason;};\nconst date=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x;\nconst age=(a,b)=>(Date.parse(a)-Date.parse(b))/86400000;\nconst email=x=>typeof x===\"string\"?x.trim().toLowerCase():\"\";\nconst domain=x=>typeof x===\"string\"?x.trim().toLowerCase():\"\";\nconst ident=x=>typeof x===\"string\"&&/^[A-Za-z0-9_-]{1,64}$/.test(x);\nconst safeDomain=x=>/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+test$/.test(x);\nconst safeEmail=x=>x.length<=254&&/^[a-z0-9][a-z0-9._+-]{0,63}@[a-z0-9.-]+\\.test$/.test(x)&&safeDomain(x.split(\"@\")[1]);\n\ns.status=\"RUNNING\";s.outreach_permitted=false;s.external_write_permitted=false;s.notification=null;s.contact=null;\nconst e=s.event,t=s.trusted,st=s.state;\nif(!e||!t||!st||!ident(t.tenant)||!date(t.as_of)||!Array.isArray(t.allowed_sources)||!Array.isArray(s.permissions)||!Array.isArray(s.directory)||\n !Array.isArray(st.contacts)||!Array.isArray(st.events)||!Array.isArray(st.suppression)){\n stop(\"invalid_fixture\");return done();}\nif(!ident(e.id)||e.tenant!==t.tenant||!t.allowed_sources.includes(e.source)||\n e.purpose!==\"SALES_INQUIRY\"||!date(e.submitted)||age(t.as_of,e.submitted)<0||age(t.as_of,e.submitted)>30){\n stop(\"invalid_or_unauthorized_capture\");return done();}\nconst mail=email(e.email),dom=domain(e.company_domain);\nif(!safeEmail(mail)||!safeDomain(dom)||mail.split(\"@\")[1]!==dom){stop(\"invalid_or_mismatched_email_domain\");return done();}\nif(st.contacts.some(c=>!ident(c.id)||!ident(c.tenant)||!safeEmail(c.email)||c.email!==email(c.email)||typeof c.suppressed!==\"boolean\")||\n st.events.some(x=>!ident(x.tenant)||!ident(x.id)||typeof x.fingerprint!==\"string\"||!ident(x.contact_id))||\n st.suppression.some(x=>!ident(x.tenant)||!safeEmail(x.email))||\n new Set(st.contacts.map(c=>c.tenant+\"|\"+c.email)).size!==st.contacts.length||\n new Set(st.contacts.map(c=>c.tenant+\"|\"+c.id)).size!==st.contacts.length||\n new Set(st.events.map(x=>x.tenant+\"|\"+x.id)).size!==st.events.length){\n stop(\"invalid_or_duplicate_state\");return done();}\ns.normalized={id:e.id,tenant:t.tenant,source:e.source,email:mail,company_domain:dom,submitted:e.submitted,purpose:e.purpose};\ns.fingerprint=JSON.stringify(s.normalized);\nreturn done();\n"
+      },
+      "name": "Validate Capture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ],
+      "id": "ec48047b-f34d-5b56-a19a-10dd07a1b4b0"
+    },
+    {
+      "parameters": {
+        "jsCode": "const s=JSON.parse(JSON.stringify($input.first().json));\nconst done=()=>[{json:s}];\nconst stop=(reason)=>{s.status=\"HOLD\";s.reason=reason;};\nconst date=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x;\nconst age=(a,b)=>(Date.parse(a)-Date.parse(b))/86400000;\nconst email=x=>typeof x===\"string\"?x.trim().toLowerCase():\"\";\nconst domain=x=>typeof x===\"string\"?x.trim().toLowerCase():\"\";\nconst ident=x=>typeof x===\"string\"&&/^[A-Za-z0-9_-]{1,64}$/.test(x);\nconst safeDomain=x=>/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+test$/.test(x);\nconst safeEmail=x=>x.length<=254&&/^[a-z0-9][a-z0-9._+-]{0,63}@[a-z0-9.-]+\\.test$/.test(x)&&safeDomain(x.split(\"@\")[1]);\n\nif(s.status!==\"RUNNING\")return done();\nconst e=s.normalized,t=s.trusted,st=s.state;\nif(st.suppression.some(x=>x.tenant===e.tenant&&x.email===e.email)||st.contacts.some(c=>c.tenant===e.tenant&&c.email===e.email&&c.suppressed)){\n stop(\"suppressed\");return done();}\nconst matches=s.permissions.filter(p=>p.tenant===e.tenant&&p.event_id===e.id&&p.email===e.email&&p.purpose===e.purpose);\nif(matches.length!==1||!ident(matches[0].id)||matches[0].status!==\"ALLOWED\"||!date(matches[0].recorded)||!date(matches[0].expires)||\n matches[0].recorded<e.submitted||matches[0].recorded>t.as_of||matches[0].expires<=t.as_of){\n stop(\"permission_missing_invalid_or_expired\");return done();}\ns.permission_id=matches[0].id;\nconst prior=st.events.find(x=>x.tenant===e.tenant&&x.id===e.id);\nif(prior){\n if(prior.fingerprint!==s.fingerprint){stop(\"event_id_conflict\");return done();}\n const c=st.contacts.find(x=>x.tenant===e.tenant&&x.id===prior.contact_id&&x.email===e.email);\n if(!c){stop(\"ledger_contact_missing\");return done();}\n s.status=\"REPLAY\";s.contact=JSON.parse(JSON.stringify(c));return done();\n}\nreturn done();\n"
+      },
+      "name": "Check Permissions",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        780,
+        0
+      ],
+      "id": "fa0b4169-34ad-5a30-a29c-5fce728061b1"
+    },
+    {
+      "parameters": {
+        "jsCode": "const s=JSON.parse(JSON.stringify($input.first().json));\nconst done=()=>[{json:s}];\nconst stop=(reason)=>{s.status=\"HOLD\";s.reason=reason;};\nconst date=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x;\nconst age=(a,b)=>(Date.parse(a)-Date.parse(b))/86400000;\nconst email=x=>typeof x===\"string\"?x.trim().toLowerCase():\"\";\nconst domain=x=>typeof x===\"string\"?x.trim().toLowerCase():\"\";\nconst ident=x=>typeof x===\"string\"&&/^[A-Za-z0-9_-]{1,64}$/.test(x);\nconst safeDomain=x=>/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+test$/.test(x);\nconst safeEmail=x=>x.length<=254&&/^[a-z0-9][a-z0-9._+-]{0,63}@[a-z0-9.-]+\\.test$/.test(x)&&safeDomain(x.split(\"@\")[1]);\n\nif(s.status!==\"RUNNING\")return done();\nconst e=s.normalized,t=s.trusted;\nconst candidates=s.directory.filter(d=>d.tenant===e.tenant&&d.domain===e.company_domain&&d.status===\"APPROVED\");\nif(candidates.length>1){stop(\"ambiguous_company\");return done();}\nconst d=candidates[0];\nif(!d||!ident(d.id)||!date(d.verified)||age(t.as_of,d.verified)<0||age(t.as_of,d.verified)>90||\n typeof d.company!==\"string\"||!d.company.trim()||d.company.length>120||![\"SOFTWARE\",\"MANUFACTURING\",\"OTHER\"].includes(d.industry)||\n ![\"SMALL\",\"MID\",\"LARGE\"].includes(d.size)||![\"EAST\",\"WEST\",\"OTHER\"].includes(d.region)){\n s.enrichment={status:\"REVIEW_REQUIRED\"};return done();}\ns.enrichment={status:\"VERIFIED\",source_id:d.id,verified:d.verified,company:d.company,industry:d.industry,size:d.size,region:d.region};\nreturn done();\n"
+      },
+      "name": "Enrich Company",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1040,
+        0
+      ],
+      "id": "7c1d2805-aabc-52cf-acc7-4fe1215db519"
+    },
+    {
+      "parameters": {
+        "jsCode": "const s=JSON.parse(JSON.stringify($input.first().json));\nconst done=()=>[{json:s}];\nconst stop=(reason)=>{s.status=\"HOLD\";s.reason=reason;};\nconst date=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x;\nconst age=(a,b)=>(Date.parse(a)-Date.parse(b))/86400000;\nconst email=x=>typeof x===\"string\"?x.trim().toLowerCase():\"\";\nconst domain=x=>typeof x===\"string\"?x.trim().toLowerCase():\"\";\nconst ident=x=>typeof x===\"string\"&&/^[A-Za-z0-9_-]{1,64}$/.test(x);\nconst safeDomain=x=>/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+test$/.test(x);\nconst safeEmail=x=>x.length<=254&&/^[a-z0-9][a-z0-9._+-]{0,63}@[a-z0-9.-]+\\.test$/.test(x)&&safeDomain(x.split(\"@\")[1]);\n\nif(s.status!==\"RUNNING\")return done();\nconst e=s.normalized,st=s.state;\nconst existing=st.contacts.find(c=>c.tenant===e.tenant&&c.email===e.email);\nif(existing&&existing.company_domain!==e.company_domain){stop(\"existing_company_conflict\");return done();}\nconst id=existing?existing.id:\"L-\"+e.id;\nif(!existing&&st.contacts.some(c=>c.tenant===e.tenant&&c.id===id)){stop(\"contact_id_conflict\");return done();}\nconst patch={id,tenant:e.tenant,email:e.email,company_domain:e.company_domain,last_event_id:e.id,\n source:e.source,permission_id:s.permission_id,enrichment:s.enrichment,owner:existing?existing.owner??null:null,suppressed:false};\n// Never replace an existing owner or other fields managed by CRM.\nif(existing)Object.assign(existing,patch);else st.contacts.push(patch);\nst.events.push({tenant:e.tenant,id:e.id,fingerprint:s.fingerprint,contact_id:id});\ns.contact=JSON.parse(JSON.stringify(existing||patch));\ns.status=existing?\"SIMULATED_UPDATED\":\"SIMULATED_CREATED\";\nreturn done();\n"
+      },
+      "name": "Simulate CRM Upsert",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1300,
+        0
+      ],
+      "id": "1b5d7275-cdc2-5121-8c9b-8d208903e9e1"
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Seed Synthetic Fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Seed Synthetic Fixture": {
+      "main": [
+        [
+          {
+            "node": "Validate Capture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Capture": {
+      "main": [
+        [
+          {
+            "node": "Check Permissions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Permissions": {
+      "main": [
+        [
+          {
+            "node": "Enrich Company",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enrich Company": {
+      "main": [
+        [
+          {
+            "node": "Simulate CRM Upsert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

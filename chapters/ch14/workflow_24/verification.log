@@ -1,0 +1,74 @@
+PASS inactive graph
+PASS package created
+PASS exact title and slug
+PASS both facts rendered
+PASS shared proposed URL and topic
+PASS provenance
+PASS allowed alternative topic
+PASS tenant mismatch
+PASS brand mismatch
+PASS brief stale version
+PASS bad URL
+PASS path injection
+PASS uppercase keyword rejected
+PASS unapproved topic
+PASS unapproved brief
+PASS transactional intent not supported
+PASS unknown format
+PASS free text model field
+PASS duplicate fact ID
+PASS missing fact ID
+PASS wrong fact order
+PASS wrong tenant fact
+PASS wrong brief fact
+PASS missing fact
+PASS ambiguous fact
+PASS fact not verified
+PASS fact expires today
+PASS fact Markdown injection
+PASS exact replay
+PASS same revision changed evidence
+PASS revocation before replay
+PASS duplicate stored state
+PASS same slug other article
+PASS revision preserves original
+PASS skipped revision
+PASS first revision not 1
+36 local scenarios passed. No live n8n, model, CMS, search engine or email.
+{
+  "key": "ACME:A-601:1",
+  "tenant": "ACME",
+  "article_id": "A-601",
+  "revision": 1,
+  "brief_id": "BR-601",
+  "brief_version": 3,
+  "brand_id": "B-1",
+  "brand_version": 1,
+  "keyword": "workflow checklist",
+  "slug": "workflow-checklist",
+  "policy": "EDITORIAL-1",
+  "facts": [
+    {
+      "id": "F-601",
+      "version": 1
+    },
+    {
+      "id": "F-602",
+      "version": 1
+    }
+  ],
+  "seo": {
+    "title": "Workflow checklist: a practical guide",
+    "description": "Use this workflow checklist to map process ownership and test exception paths before release.",
+    "proposed_url": "https://northstar.example/blog/workflow-checklist"
+  },
+  "blog": "# Workflow checklist: a practical guide\n\nFor operations teams, start with a small process.\n\n## Map the process\nMap each process step and record its owner.\n\n## Test exceptions\nTest exception paths with synthetic records before release.\n\nAsk the process owner to review the results before deployment.",
+  "email": {
+    "subject": "Workflow checklist: two practical steps",
+    "body": "This edition from Northstar focuses on a workflow checklist. Map each process step and record its owner. Test exception paths with synthetic records before release.\n\nProposed article link: https://northstar.example/blog/workflow-checklist",
+    "article_url": "https://northstar.example/blog/workflow-checklist",
+    "sent": false
+  },
+  "status": "REVIEW_REQUIRED",
+  "published": false
+}

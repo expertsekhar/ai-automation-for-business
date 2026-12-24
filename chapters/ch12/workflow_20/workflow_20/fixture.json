@@ -1,0 +1,6 @@
+{
+ "trusted":{"tenant":"ACME","as_of":"2027-01-15","policy_version":"SCORE-1"},
+ "lead":{"id":"L-200","tenant":"ACME","version":1,"industry":"SOFTWARE","size":"MID","region":"EAST","intent":"DEMO_REQUEST","event_date":"2027-01-12","enrichment_status":"VERIFIED"},
+ "permissions":[{"tenant":"ACME","lead_id":"L-200","status":"ALLOWED","purpose":"SALES_ROUTING","expires":"2027-02-12"}],
+ "state":{"owners":[{"id":"REP-A","tenant":"ACME","region":"EAST","segments":["MID","LARGE"],"active":true,"load":2,"capacity":4},{"id":"REP-B","tenant":"ACME","region":"EAST","segments":["MID"],"active":true,"load":1,"capacity":4},{"id":"REP-C","tenant":"ACME","region":"WEST","segments":["MID","LARGE"],"active":true,"load":0,"capacity":4},{"id":"REP-X","tenant":"OTHER","region":"EAST","segments":["MID"],"active":true,"load":0,"capacity":4}],"assignments":[],"suppression":[]}
+}

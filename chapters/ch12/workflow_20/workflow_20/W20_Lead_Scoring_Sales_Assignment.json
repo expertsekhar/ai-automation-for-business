@@ -1,0 +1,143 @@
+{
+  "name": "W20 Lead Scoring Sales Assignment (Sandbox)",
+  "nodes": [
+    {
+      "parameters": {},
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "f9621253-ef76-51d3-8ca7-eda07ea6c9e3"
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{json:{\n  \"trusted\": {\n    \"tenant\": \"ACME\",\n    \"as_of\": \"2027-01-15\",\n    \"policy_version\": \"SCORE-1\"\n  },\n  \"lead\": {\n    \"id\": \"L-200\",\n    \"tenant\": \"ACME\",\n    \"version\": 1,\n    \"industry\": \"SOFTWARE\",\n    \"size\": \"MID\",\n    \"region\": \"EAST\",\n    \"intent\": \"DEMO_REQUEST\",\n    \"event_date\": \"2027-01-12\",\n    \"enrichment_status\": \"VERIFIED\"\n  },\n  \"permissions\": [\n    {\n      \"tenant\": \"ACME\",\n      \"lead_id\": \"L-200\",\n      \"status\": \"ALLOWED\",\n      \"purpose\": \"SALES_ROUTING\",\n      \"expires\": \"2027-02-12\"\n    }\n  ],\n  \"state\": {\n    \"owners\": [\n      {\n        \"id\": \"REP-A\",\n        \"tenant\": \"ACME\",\n        \"region\": \"EAST\",\n        \"segments\": [\n          \"MID\",\n          \"LARGE\"\n        ],\n        \"active\": true,\n        \"load\": 2,\n        \"capacity\": 4\n      },\n      {\n        \"id\": \"REP-B\",\n        \"tenant\": \"ACME\",\n        \"region\": \"EAST\",\n        \"segments\": [\n          \"MID\"\n        ],\n        \"active\": true,\n        \"load\": 1,\n        \"capacity\": 4\n      },\n      {\n        \"id\": \"REP-C\",\n        \"tenant\": \"ACME\",\n        \"region\": \"WEST\",\n        \"segments\": [\n          \"MID\",\n          \"LARGE\"\n        ],\n        \"active\": true,\n        \"load\": 0,\n        \"capacity\": 4\n      },\n      {\n        \"id\": \"REP-X\",\n        \"tenant\": \"OTHER\",\n        \"region\": \"EAST\",\n        \"segments\": [\n          \"MID\"\n        ],\n        \"active\": true,\n        \"load\": 0,\n        \"capacity\": 4\n      }\n    ],\n    \"assignments\": [],\n    \"suppression\": []\n  }\n}}];"
+      },
+      "name": "Seed Synthetic Fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ],
+      "id": "810e323a-4455-57b4-b70a-8873f566cfcb"
+    },
+    {
+      "parameters": {
+        "jsCode": "const s=JSON.parse(JSON.stringify($input.first().json));\nconst done=()=>[{json:s}];\nconst stop=(reason)=>{s.status=\"HOLD\";s.reason=reason;};\nconst date=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x;\nconst age=(a,b)=>(Date.parse(a)-Date.parse(b))/86400000;\nconst ident=x=>typeof x===\"string\"&&/^[A-Za-z0-9_-]{1,64}$/.test(x);\nconst integer=x=>Number.isSafeInteger(x)&&x>=0&&x<=100000;\n\ns.status=\"RUNNING\";s.score=null;s.assignment=null;s.notification=null;s.outreach_permitted=false;s.external_write_permitted=false;\nconst l=s.lead,t=s.trusted,st=s.state;\nif(!l||!t||!st||!ident(t.tenant)||!date(t.as_of)||t.policy_version!==\"SCORE-1\"||!ident(l.id)||l.tenant!==t.tenant||!integer(l.version)||l.version<1||\n !Array.isArray(s.permissions)||!Array.isArray(st.owners)||!Array.isArray(st.assignments)||!Array.isArray(st.suppression)){\n stop(\"invalid_scope_or_fixture\");return done();}\nif(st.owners.some(o=>!ident(o.id)||!ident(o.tenant)||typeof o.active!==\"boolean\"||!integer(o.load)||!integer(o.capacity)||o.load>o.capacity||\n ![\"EAST\",\"WEST\",\"OTHER\"].includes(o.region)||!Array.isArray(o.segments)||o.segments.some(q=>![\"SMALL\",\"MID\",\"LARGE\"].includes(q)))||\n st.assignments.some(a=>!ident(a.tenant)||!ident(a.lead_id)||!ident(a.owner_id)||typeof a.fingerprint!==\"string\")||\n st.suppression.some(a=>!ident(a.tenant)||!ident(a.lead_id))||\n new Set(st.owners.map(o=>o.tenant+\"|\"+o.id)).size!==st.owners.length||\n new Set(st.assignments.map(a=>a.tenant+\"|\"+a.lead_id)).size!==st.assignments.length){\n stop(\"invalid_or_duplicate_state\");return done();}\nif(st.suppression.some(a=>a.tenant===l.tenant&&a.lead_id===l.id)){stop(\"suppressed\");return done();}\nconst ps=s.permissions.filter(p=>p.tenant===l.tenant&&p.lead_id===l.id&&p.purpose===\"SALES_ROUTING\");\nif(ps.length!==1||ps[0].status!==\"ALLOWED\"||!date(ps[0].expires)||ps[0].expires<=t.as_of){stop(\"permission_missing_invalid_or_expired\");return done();}\nif(l.enrichment_status!==\"VERIFIED\"||![\"SOFTWARE\",\"MANUFACTURING\",\"OTHER\"].includes(l.industry)||\n ![\"SMALL\",\"MID\",\"LARGE\"].includes(l.size)||![\"EAST\",\"WEST\",\"OTHER\"].includes(l.region)||\n ![\"DEMO_REQUEST\",\"WEBINAR\",\"NONE\"].includes(l.intent)||!date(l.event_date)||age(t.as_of,l.event_date)<0||age(t.as_of,l.event_date)>30){\n stop(\"unknown_or_stale_features\");return done();}\ns.fingerprint=JSON.stringify({id:l.id,tenant:l.tenant,version:l.version,industry:l.industry,size:l.size,region:l.region,intent:l.intent,event_date:l.event_date,enrichment_status:l.enrichment_status,policy_version:t.policy_version});\nconst prior=st.assignments.find(a=>a.tenant===l.tenant&&a.lead_id===l.id);\nif(prior){\n if(prior.fingerprint!==s.fingerprint){stop(\"existing_assignment_review\");return done();}\n const owner=st.owners.find(o=>o.tenant===l.tenant&&o.id===prior.owner_id);\n if(!owner||!owner.active||owner.region!==l.region||!owner.segments.includes(l.size)){stop(\"existing_owner_review\");return done();}\n s.status=\"REPLAY\";s.assignment=JSON.parse(JSON.stringify(prior));return done();\n}\nreturn done();\n"
+      },
+      "name": "Validate Eligibility",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ],
+      "id": "6350ef11-8021-520e-b234-f9bbbaec9409"
+    },
+    {
+      "parameters": {
+        "jsCode": "const s=JSON.parse(JSON.stringify($input.first().json));\nconst done=()=>[{json:s}];\nconst stop=(reason)=>{s.status=\"HOLD\";s.reason=reason;};\nconst date=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x;\nconst age=(a,b)=>(Date.parse(a)-Date.parse(b))/86400000;\nconst ident=x=>typeof x===\"string\"&&/^[A-Za-z0-9_-]{1,64}$/.test(x);\nconst integer=x=>Number.isSafeInteger(x)&&x>=0&&x<=100000;\n\nif(s.status!==\"RUNNING\")return done();\nconst l=s.lead,t=s.trusted;\nconst components={industry:l.industry===\"SOFTWARE\"?25:0,size:l.size===\"MID\"||l.size===\"LARGE\"?15:0,region:l.region===\"EAST\"||l.region===\"WEST\"?10:0,intent:l.intent===\"DEMO_REQUEST\"?35:l.intent===\"WEBINAR\"?15:0,recency:age(t.as_of,l.event_date)<=7?15:0};\nconst points=Object.values(components).reduce((a,b)=>a+b,0);\ns.score={points,components,policy_version:t.policy_version,tier:points>=70?\"PRIORITY\":points>=45?\"REVIEW\":\"LOW\"};\nif(s.score.tier!==\"PRIORITY\"){s.status=\"MANUAL_REVIEW\";s.reason=\"below_assignment_threshold\";}\nreturn done();\n"
+      },
+      "name": "Calculate Score",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        780,
+        0
+      ],
+      "id": "c3f425e3-6789-56a9-8563-bd3d82e3a0f6"
+    },
+    {
+      "parameters": {
+        "jsCode": "const s=JSON.parse(JSON.stringify($input.first().json));\nconst done=()=>[{json:s}];\nconst stop=(reason)=>{s.status=\"HOLD\";s.reason=reason;};\nconst date=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x;\nconst age=(a,b)=>(Date.parse(a)-Date.parse(b))/86400000;\nconst ident=x=>typeof x===\"string\"&&/^[A-Za-z0-9_-]{1,64}$/.test(x);\nconst integer=x=>Number.isSafeInteger(x)&&x>=0&&x<=100000;\n\nif(s.status!==\"RUNNING\")return done();\nconst l=s.lead;\nconst eligible=s.state.owners.filter(o=>o.tenant===l.tenant&&o.active&&o.region===l.region&&o.segments.includes(l.size)&&o.load<o.capacity)\n .sort((a,b)=>a.load-b.load||a.id.localeCompare(b.id));\nif(!eligible.length){stop(\"no_eligible_capacity\");return done();}\ns.selected_owner=eligible[0].id;\nreturn done();\n"
+      },
+      "name": "Choose Sales Owner",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1040,
+        0
+      ],
+      "id": "57284650-e3cc-5680-9396-4abd665a58c6"
+    },
+    {
+      "parameters": {
+        "jsCode": "const s=JSON.parse(JSON.stringify($input.first().json));\nconst done=()=>[{json:s}];\nconst stop=(reason)=>{s.status=\"HOLD\";s.reason=reason;};\nconst date=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x;\nconst age=(a,b)=>(Date.parse(a)-Date.parse(b))/86400000;\nconst ident=x=>typeof x===\"string\"&&/^[A-Za-z0-9_-]{1,64}$/.test(x);\nconst integer=x=>Number.isSafeInteger(x)&&x>=0&&x<=100000;\n\nif(s.status!==\"RUNNING\")return done();\nconst l=s.lead,st=s.state;\nconst o=st.owners.find(o=>o.tenant===l.tenant&&o.id===s.selected_owner);\nif(!o||!o.active||o.region!==l.region||!o.segments.includes(l.size)||o.load>=o.capacity||\n st.assignments.some(a=>a.tenant===l.tenant&&a.lead_id===l.id)){\n stop(\"assignment_precondition_failed\");return done();}\nconst a={tenant:l.tenant,lead_id:l.id,owner_id:o.id,fingerprint:s.fingerprint,score:s.score.points,policy_version:s.score.policy_version};\no.load++;st.assignments.push(a);\ns.assignment=JSON.parse(JSON.stringify(a));\ns.notification={channel:\"INTERNAL_REVIEW_PREVIEW\",lead_id:l.id,owner_id:o.id,score:s.score.points,sent:false};\ns.status=\"SIMULATED_ASSIGNED\";return done();\n"
+      },
+      "name": "Simulate Assignment",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1300,
+        0
+      ],
+      "id": "410a9b3f-f8e3-5c32-8ff2-e6024b052b9c"
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Seed Synthetic Fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Seed Synthetic Fixture": {
+      "main": [
+        [
+          {
+            "node": "Validate Eligibility",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Eligibility": {
+      "main": [
+        [
+          {
+            "node": "Calculate Score",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculate Score": {
+      "main": [
+        [
+          {
+            "node": "Choose Sales Owner",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Choose Sales Owner": {
+      "main": [
+        [
+          {
+            "node": "Simulate Assignment",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

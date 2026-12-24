@@ -1,0 +1,55 @@
+PASS inactive graph
+PASS draft created
+PASS exact caption
+PASS slot and snapshot
+PASS channel B variant
+PASS wrong request tenant
+PASS wrong brand tenant
+PASS wrong brief version
+PASS unapproved brief
+PASS brand channel denied
+PASS unsupported channel
+PASS invalid calendar date
+PASS non-UTC input
+PASS past slot
+PASS same instant
+PASS beyond 30 days
+PASS 30-day inclusive bound
+PASS unknown template
+PASS free text candidate
+PASS fact missing
+PASS mixed tenant fact
+PASS wrong campaign fact
+PASS duplicate fact
+PASS unverified fact
+PASS fact expires on slot date
+PASS unapproved embedded link
+PASS channel length
+PASS exact replay
+PASS same revision changed slot
+PASS approved brief revoked on replay
+PASS duplicate state
+PASS same brand channel slot different post
+PASS same slot different channel
+PASS revision preserves original
+PASS skipped revision
+PASS first revision not 1
+36 local scenarios passed. No live n8n, social platform, model or publishing.
+{
+  "key": "ACME:P-501:1",
+  "tenant": "ACME",
+  "post_id": "P-501",
+  "revision": 1,
+  "brief_id": "CAM-501",
+  "brief_version": 2,
+  "brand_id": "B-1",
+  "brand_version": 1,
+  "channel": "SOCIAL_A",
+  "slot": "2027-01-20T10:00:00Z",
+  "fact_id": "F-501",
+  "fact_version": 1,
+  "policy": "SOCIAL-1",
+  "body": "Northstar tip for operations teams: Map the process, identify its owner, and document exceptions before automating. Start with one workflow.",
+  "status": "REVIEW_REQUIRED",
+  "published": false
+}

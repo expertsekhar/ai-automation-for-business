@@ -1,0 +1,57 @@
+const WF='W22_Quotation_Proposal_Preparation.json',ACTION='issue_permitted',CREATED='SIMULATED_QUOTE_CREATED',OUTPUT='quote',FLAG='issued';
+'use strict';
+const fs=require('node:fs'),assert=require('node:assert/strict'),path=require('node:path');
+const wf=JSON.parse(fs.readFileSync(path.join(__dirname,WF)));
+const code=wf.nodes.slice(1).map(n=>new Function('$input',n.parameters.jsCode));
+function run(mutate=()=>{}){
+ let s=code[0]()[0].json;mutate(s);const before=JSON.stringify(s.state);
+ for(let i=1;i<code.length;i++)s=code[i]({first:()=>({json:s})})[0].json;
+ assert.equal(s.external_write_permitted,false);assert.equal(s[ACTION],false);
+ if(s.status!==CREATED){assert.equal(s[OUTPUT],null);assert.equal(JSON.stringify(s.state),before);}
+ else {assert.equal(s[OUTPUT][FLAG],false);}
+ return s;
+}
+let n=0;const test=(name,fn)=>{fn();n++;console.log("PASS "+name);};
+const hold=(name,mut,reason)=>test(name,()=>{const s=run(mut);assert.equal(s.status,"HOLD");assert.equal(s.reason,reason);});
+const status=(name,mut,expected)=>test(name,()=>assert.equal(run(mut).status,expected));
+const base=run();
+test("inactive graph",()=>{assert.equal(wf.active,false);assert.equal(Object.keys(wf.connections).length,wf.nodes.length-1);});
+test("quote created",()=>assert.equal(base.status,CREATED));
+test("exact currency arithmetic",()=>assert.deepEqual(Object.fromEntries(Object.entries(base.quote.pricing).filter(([k])=>k!=="lines")),{subtotal_minor:390000,discount_minor:19500,net_minor:370500,tax_minor:29640,total_minor:400140}));
+test("line totals",()=>assert.deepEqual(base.quote.pricing.lines.map(l=>l.extended_minor),[360000,30000]));
+test("owner approval at 5 percent",()=>assert.equal(base.quote.approval,"OWNER_REVIEW_REQUIRED"));
+test("manager approval beyond 5 percent",()=>assert.equal(run(s=>s.request.discount_bps=501).quote.approval,"MANAGER_REVIEW_REQUIRED"));
+test("manager approval at cap",()=>assert.equal(run(s=>s.request.discount_bps=1500).quote.approval,"MANAGER_REVIEW_REQUIRED"));
+test("draft narrative and non-issue",()=>assert.ok(base.quote.narrative.includes("USD 4001.40")&&base.quote.narrative.includes("not an offer")));
+test("expires in 7 days",()=>assert.equal(base.quote.valid_until_exclusive,"2027-01-22"));
+test("catalog earlier expiry",()=>assert.equal(run(s=>s.catalog[0].valid_until="2027-01-18").quote.valid_until_exclusive,"2027-01-18"));
+test("half-up at half cent",()=>{const r=run(s=>{s.request.items=[{sku:"PLAN",quantity:1}];s.catalog[0].unit_minor=10;s.request.discount_bps=500;s.trusted.tax_bps=0;});assert.equal(r.quote.pricing.discount_minor,1);assert.equal(r.quote.pricing.total_minor,9);});
+test("zero discount and tax",()=>assert.equal(run(s=>{s.request.discount_bps=0;s.trusted.tax_bps=0;}).quote.pricing.total_minor,390000));
+hold("tenant mismatch",s=>s.request.tenant="OTHER","invalid_scope_or_request");
+hold("opportunity tenant mismatch",s=>s.opportunity.tenant="OTHER","invalid_scope_or_request");
+hold("stale opportunity version",s=>s.opportunity.version=3,"invalid_scope_or_request");
+hold("currency mismatch",s=>s.request.currency="INR","invalid_scope_or_request");
+hold("invalid tax policy",s=>s.trusted.tax_bps=9999,"invalid_scope_or_request");
+hold("closed opportunity",s=>s.opportunity.stage="WON","opportunity_not_eligible");
+hold("discount above cap",s=>s.request.discount_bps=1501,"discount_outside_policy");
+hold("negative discount",s=>s.request.discount_bps=-1,"discount_outside_policy");
+hold("fractional discount",s=>s.request.discount_bps=0.5,"discount_outside_policy");
+hold("invalid quantity",s=>s.request.items[0].quantity=0,"invalid_items");
+hold("fractional quantity",s=>s.request.items[0].quantity=1.5,"invalid_items");
+hold("duplicate SKU",s=>s.request.items.push({...s.request.items[0]}),"invalid_items");
+hold("client unit price rejected",s=>s.request.items[0].unit_minor=1,"invalid_items");
+hold("missing catalog",s=>s.catalog.shift(),"catalog_missing_or_ambiguous");
+hold("other catalog version",s=>s.catalog[0].version="CAT-8","catalog_missing_or_ambiguous");
+hold("wrong tenant catalog",s=>s.catalog[0].tenant="OTHER","catalog_missing_or_ambiguous");
+hold("duplicate catalog",s=>s.catalog.push({...s.catalog[0]}),"catalog_missing_or_ambiguous");
+hold("expired catalog",s=>s.catalog[0].valid_until=s.trusted.as_of,"catalog_invalid_or_expired");
+hold("negative catalog price",s=>s.catalog[0].unit_minor=-1,"catalog_invalid_or_expired");
+hold("inactive item",s=>s.catalog[0].active=false,"catalog_invalid_or_expired");
+status("exact replay",s=>s.state=structuredClone(base.state),"REPLAY");
+hold("same revision changed quantity",s=>{s.state=structuredClone(base.state);s.request.items[0].quantity++;},"revision_conflict");
+test("revision 2 preserves revision 1",()=>{const r=run(s=>{s.state=structuredClone(base.state);s.request.revision=2;s.request.items[0].quantity++;});assert.equal(r.status,CREATED);assert.equal(r.state.quotes.length,2);assert.deepEqual(r.state.quotes[0],base.quote);});
+hold("skipped revision",s=>{s.state=structuredClone(base.state);s.request.revision=3;},"revision_sequence");
+hold("first revision not 1",s=>s.request.revision=2,"revision_sequence");
+hold("duplicate state",s=>{s.state=structuredClone(base.state);s.state.quotes.push({...base.quote});},"duplicate_state");
+console.log(n+" local scenarios passed. No live n8n, CRM, tax service or quote issuance.");
+console.log(JSON.stringify(base.quote,null,2));

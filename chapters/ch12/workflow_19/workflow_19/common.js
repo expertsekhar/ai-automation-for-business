@@ -1,0 +1,10 @@
+const s=JSON.parse(JSON.stringify($input.first().json));
+const done=()=>[{json:s}];
+const stop=(reason)=>{s.status="HOLD";s.reason=reason;};
+const date=x=>typeof x==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x;
+const age=(a,b)=>(Date.parse(a)-Date.parse(b))/86400000;
+const email=x=>typeof x==="string"?x.trim().toLowerCase():"";
+const domain=x=>typeof x==="string"?x.trim().toLowerCase():"";
+const ident=x=>typeof x==="string"&&/^[A-Za-z0-9_-]{1,64}$/.test(x);
+const safeDomain=x=>/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+test$/.test(x);
+const safeEmail=x=>x.length<=254&&/^[a-z0-9][a-z0-9._+-]{0,63}@[a-z0-9.-]+\.test$/.test(x)&&safeDomain(x.split("@")[1]);

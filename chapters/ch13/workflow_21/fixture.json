@@ -1,0 +1,9 @@
+{
+ "trusted":{"tenant":"ACME","as_of":"2027-01-15","policy":"FOLLOWUP-1"},
+ "opportunity":{"tenant":"ACME","id":"OP-301","version":3,"stage":"DEMO_COMPLETE","owner_id":"REP-B","contact_id":"C-301","contact_name":"Alex","company":"Northstar","next_action":"TECHNICAL_REVIEW","due_date":"2027-01-15","last_contact":"2027-01-10","followup_sequence":1},
+ "owners":[{"tenant":"ACME","id":"REP-B","active":true}],
+ "permissions":[{"tenant":"ACME","contact_id":"C-301","purpose":"SALES_FOLLOWUP","status":"ALLOWED","expires":"2027-02-12"}],
+ "facts":[{"tenant":"ACME","opportunity_id":"OP-301","id":"F-301","version":1,"type":"DEMO_COMPLETED","date":"2027-01-10","verified":true}],
+ "candidate":{"template":"TECH_REVIEW","fact_id":"F-301"},
+ "state":{"suppression":[],"drafts":[]}
+}

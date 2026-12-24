@@ -1,0 +1,55 @@
+PASS inactive graph
+PASS draft created
+PASS grounded exact subject
+PASS grounded date and no claim
+PASS draft provenance
+PASS review required
+PASS tenant mismatch
+PASS invalid date
+PASS future last touch
+PASS untrusted name
+PASS closed deal
+PASS other action
+PASS inactive owner
+PASS duplicate owner
+PASS missing permission
+PASS wrong-purpose permission
+PASS permission expiry exclusive
+PASS denied
+PASS ambiguous permission
+PASS suppressed
+PASS other tenant suppression not applied
+PASS future due date
+PASS overdue beyond review window
+PASS cooldown
+PASS cooldown boundary
+PASS sequence limit
+PASS unknown template
+PASS untrusted candidate text
+PASS unverified fact
+PASS wrong opportunity fact
+PASS stale fact
+PASS duplicate fact
+PASS exact replay
+PASS changed opportunity version
+PASS changed fact version
+PASS replay permission revoked
+PASS duplicate state
+37 local scenarios passed. No live n8n, CRM, model or messaging.
+{
+  "key": "ACME:OP-301:1",
+  "tenant": "ACME",
+  "opportunity_id": "OP-301",
+  "opportunity_version": 3,
+  "sequence": 1,
+  "owner_id": "REP-B",
+  "contact_id": "C-301",
+  "policy": "FOLLOWUP-1",
+  "fact_id": "F-301",
+  "fact_version": 1,
+  "due_date": "2027-01-15",
+  "subject": "Technical review for Northstar",
+  "body": "Hi Alex, thanks for joining our demo on 2027-01-10. Would a technical review be useful? Please let us know a convenient time. Regards, your account team.",
+  "status": "REVIEW_REQUIRED",
+  "sent": false
+}

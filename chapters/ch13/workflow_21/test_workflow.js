@@ -1,0 +1,56 @@
+const WF='W21_Personalized_Sales_Followup.json',ACTION='send_permitted',CREATED='SIMULATED_DRAFT_CREATED',OUTPUT='draft',FLAG='sent';
+'use strict';
+const fs=require('node:fs'),assert=require('node:assert/strict'),path=require('node:path');
+const wf=JSON.parse(fs.readFileSync(path.join(__dirname,WF)));
+const code=wf.nodes.slice(1).map(n=>new Function('$input',n.parameters.jsCode));
+function run(mutate=()=>{}){
+ let s=code[0]()[0].json;mutate(s);const before=JSON.stringify(s.state);
+ for(let i=1;i<code.length;i++)s=code[i]({first:()=>({json:s})})[0].json;
+ assert.equal(s.external_write_permitted,false);assert.equal(s[ACTION],false);
+ if(s.status!==CREATED){assert.equal(s[OUTPUT],null);assert.equal(JSON.stringify(s.state),before);}
+ else {assert.equal(s[OUTPUT][FLAG],false);}
+ return s;
+}
+let n=0;const test=(name,fn)=>{fn();n++;console.log("PASS "+name);};
+const hold=(name,mut,reason)=>test(name,()=>{const s=run(mut);assert.equal(s.status,"HOLD");assert.equal(s.reason,reason);});
+const status=(name,mut,expected)=>test(name,()=>assert.equal(run(mut).status,expected));
+const base=run();
+test("inactive graph",()=>{assert.equal(wf.active,false);assert.equal(Object.keys(wf.connections).length,wf.nodes.length-1);});
+test("draft created",()=>assert.equal(base.status,CREATED));
+test("grounded exact subject",()=>assert.equal(base.draft.subject,"Technical review for Northstar"));
+test("grounded date and no claim",()=>assert.equal(base.draft.body,"Hi Alex, thanks for joining our demo on 2027-01-10. Would a technical review be useful? Please let us know a convenient time. Regards, your account team."));
+test("draft provenance",()=>{assert.equal(base.draft.fact_id,"F-301");assert.equal(base.draft.fact_version,1);assert.equal(base.draft.opportunity_version,3);});
+test("review required",()=>{assert.equal(base.draft.status,"REVIEW_REQUIRED");assert.equal(base.state.drafts.length,1);assert.equal(base.draft.key,"ACME:OP-301:1");});
+hold("tenant mismatch",s=>s.opportunity.tenant="OTHER","invalid_scope_or_fixture");
+hold("invalid date",s=>s.opportunity.due_date="2027-02-30","invalid_scope_or_fixture");
+hold("future last touch",s=>s.opportunity.last_contact="2027-01-16","invalid_scope_or_fixture");
+hold("untrusted name",s=>s.opportunity.contact_name="Alex\nBCC: anyone","invalid_scope_or_fixture");
+hold("closed deal",s=>s.opportunity.stage="WON","ineligible_stage_or_action");
+hold("other action",s=>s.opportunity.next_action="PAYMENT","ineligible_stage_or_action");
+hold("inactive owner",s=>s.owners[0].active=false,"owner_unavailable");
+hold("duplicate owner",s=>s.owners.push({...s.owners[0]}),"owner_unavailable");
+hold("missing permission",s=>s.permissions=[],"permission_missing_invalid_or_expired");
+hold("wrong-purpose permission",s=>s.permissions[0].purpose="NEWSLETTER","permission_missing_invalid_or_expired");
+hold("permission expiry exclusive",s=>s.permissions[0].expires=s.trusted.as_of,"permission_missing_invalid_or_expired");
+hold("denied",s=>s.permissions[0].status="DENIED","permission_missing_invalid_or_expired");
+hold("ambiguous permission",s=>s.permissions.push({...s.permissions[0]}),"permission_missing_invalid_or_expired");
+hold("suppressed",s=>s.state.suppression.push({tenant:"ACME",contact_id:"C-301"}),"suppressed");
+status("other tenant suppression not applied",s=>s.state.suppression.push({tenant:"OTHER",contact_id:"C-301"}),CREATED);
+status("future due date",s=>s.opportunity.due_date="2027-01-16","NOT_DUE");
+hold("overdue beyond review window",s=>s.opportunity.due_date="2026-12-31","overdue_review");
+status("cooldown",s=>s.opportunity.last_contact="2027-01-13","COOLDOWN");
+status("cooldown boundary",s=>s.opportunity.last_contact="2027-01-12",CREATED);
+hold("sequence limit",s=>s.opportunity.followup_sequence=3,"sequence_limit");
+hold("unknown template",s=>s.candidate.template="FREE_TEXT","unapproved_candidate");
+hold("untrusted candidate text",s=>s.candidate.body="Guarantee the sale","unapproved_candidate");
+hold("unverified fact",s=>s.facts[0].verified=false,"unverified_or_stale_fact");
+hold("wrong opportunity fact",s=>s.facts[0].opportunity_id="OP-X","unverified_or_stale_fact");
+hold("stale fact",s=>s.facts[0].date="2026-12-01","unverified_or_stale_fact");
+hold("duplicate fact",s=>s.facts.push({...s.facts[0]}),"unverified_or_stale_fact");
+status("exact replay",s=>s.state=structuredClone(base.state),"REPLAY");
+hold("changed opportunity version",s=>{s.state=structuredClone(base.state);s.opportunity.version++;},"existing_draft_changed_review");
+hold("changed fact version",s=>{s.state=structuredClone(base.state);s.facts[0].version++;},"existing_draft_changed_review");
+hold("replay permission revoked",s=>{s.state=structuredClone(base.state);s.permissions[0].status="DENIED";},"permission_missing_invalid_or_expired");
+hold("duplicate state",s=>{s.state=structuredClone(base.state);s.state.drafts.push({...s.state.drafts[0]});},"duplicate_state");
+console.log(n+" local scenarios passed. No live n8n, CRM, model or messaging.");
+console.log(JSON.stringify(base.draft,null,2));

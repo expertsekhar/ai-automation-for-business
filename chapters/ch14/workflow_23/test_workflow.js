@@ -1,0 +1,55 @@
+const WF='W23_Social_Content_Calendar.json',CREATED='SIMULATED_CALENDAR_DRAFT',OUTPUT='draft';
+const fs=require('node:fs'),assert=require('node:assert/strict'),path=require('node:path');
+const wf=JSON.parse(fs.readFileSync(path.join(__dirname,WF)));
+const code=wf.nodes.slice(1).map(n=>new Function('$input',n.parameters.jsCode));
+function run(mutate=()=>{}){
+ let s=code[0]()[0].json;mutate(s);const before=JSON.stringify(s.state);
+ for(let i=1;i<code.length;i++)s=code[i]({first:()=>({json:s})})[0].json;
+ assert.equal(s.external_write_permitted,false);assert.equal(s.publish_permitted,false);
+ if(OUTPUT==="package")assert.equal(s.send_permitted,false);
+ if(s.status!==CREATED){assert.equal(s[OUTPUT],null);assert.equal(JSON.stringify(s.state),before);}
+ else {assert.equal(s[OUTPUT].published,false);if(OUTPUT==="package")assert.equal(s.package.email.sent,false);}
+ return s;
+}
+let n=0;const test=(name,fn)=>{fn();n++;console.log("PASS "+name);};
+const hold=(name,mut,reason)=>test(name,()=>{const s=run(mut);assert.equal(s.status,"HOLD");assert.equal(s.reason,reason);});
+const status=(name,mut,expected)=>test(name,()=>assert.equal(run(mut).status,expected));
+const base=run();
+test("inactive graph",()=>{assert.equal(wf.active,false);assert.equal(Object.keys(wf.connections).length,wf.nodes.length-1);});
+test("draft created",()=>assert.equal(base.status,CREATED));
+test("exact caption",()=>assert.equal(base.draft.body,"Northstar tip for operations teams: Map the process, identify its owner, and document exceptions before automating. Start with one workflow."));
+test("slot and snapshot",()=>{assert.equal(base.draft.slot,"2027-01-20T10:00:00Z");assert.equal(base.draft.key,"ACME:P-501:1");assert.equal(base.draft.brief_version,2);assert.equal(base.draft.fact_version,1);assert.equal(base.draft.brand_version,1);assert.equal(base.draft.status,"REVIEW_REQUIRED");});
+test("channel B variant",()=>{const r=run(s=>s.request.channel="SOCIAL_B");assert.equal(r.status,CREATED);assert.equal(r.draft.body,"Workflow checklist: Map the process, identify its owner, and document exceptions before automating. - Northstar");});
+hold("wrong request tenant",s=>s.request.tenant="OTHER","invalid_scope_or_fixture");
+hold("wrong brand tenant",s=>s.brand.tenant="OTHER","invalid_scope_or_fixture");
+hold("wrong brief version",s=>s.request.brief_version=1,"invalid_scope_or_fixture");
+hold("unapproved brief",s=>s.brief.status="DRAFT","brief_not_approved");
+hold("brand channel denied",s=>s.brand.channels=["SOCIAL_B"],"channel_not_allowed");
+hold("unsupported channel",s=>s.request.channel="OTHER","channel_not_allowed");
+hold("invalid calendar date",s=>s.request.slot="2027-02-30T10:00:00Z","slot_outside_window");
+hold("non-UTC input",s=>s.request.slot="2027-01-20T10:00:00+05:30","slot_outside_window");
+hold("past slot",s=>s.request.slot="2027-01-14T09:00:00Z","slot_outside_window");
+hold("same instant",s=>s.request.slot=s.trusted.as_of,"slot_outside_window");
+hold("beyond 30 days",s=>s.request.slot="2027-02-14T09:00:01Z","slot_outside_window");
+status("30-day inclusive bound",s=>s.request.slot="2027-02-14T09:00:00Z",CREATED);
+hold("unknown template",s=>s.candidate.template="OTHER","unapproved_candidate");
+hold("free text candidate",s=>s.candidate.body="Publish now","unapproved_candidate");
+hold("fact missing",s=>s.facts=[],"fact_invalid_or_expired");
+hold("mixed tenant fact",s=>s.facts[0].tenant="OTHER","fact_invalid_or_expired");
+hold("wrong campaign fact",s=>s.facts[0].brief_id="OTHER","fact_invalid_or_expired");
+hold("duplicate fact",s=>s.facts.push({...s.facts[0]}),"fact_invalid_or_expired");
+hold("unverified fact",s=>s.facts[0].verified=false,"fact_invalid_or_expired");
+hold("fact expires on slot date",s=>s.facts[0].valid_until="2027-01-20","fact_invalid_or_expired");
+hold("unapproved embedded link",s=>s.facts[0].text="Read https://unknown.example","fact_invalid_or_expired");
+hold("channel length",s=>{s.request.channel="SOCIAL_B";s.facts[0].text="A".repeat(160);},"content_length_exceeded");
+status("exact replay",s=>s.state=structuredClone(base.state),"REPLAY");
+hold("same revision changed slot",s=>{s.state=structuredClone(base.state);s.request.slot="2027-01-20T11:00:00Z";},"revision_conflict");
+hold("approved brief revoked on replay",s=>{s.state=structuredClone(base.state);s.brief.status="DRAFT";},"brief_not_approved");
+hold("duplicate state",s=>{s.state=structuredClone(base.state);s.state.calendar.push({...base.draft});},"duplicate_state");
+hold("same brand channel slot different post",s=>{s.state=structuredClone(base.state);s.request.post_id="P-502";},"slot_collision");
+status("same slot different channel",s=>{s.state=structuredClone(base.state);s.request.post_id="P-502";s.request.channel="SOCIAL_B";},CREATED);
+test("revision preserves original",()=>{const r=run(s=>{s.state=structuredClone(base.state);s.request.revision=2;s.request.slot="2027-01-21T10:00:00Z";});assert.equal(r.status,CREATED);assert.deepEqual(r.state.calendar[0],base.draft);assert.equal(r.state.calendar.length,2);});
+hold("skipped revision",s=>{s.state=structuredClone(base.state);s.request.revision=3;},"revision_sequence");
+hold("first revision not 1",s=>s.request.revision=2,"revision_sequence");
+console.log(n+" local scenarios passed. No live n8n, social platform, model or publishing.");
+console.log(JSON.stringify(base.draft,null,2));

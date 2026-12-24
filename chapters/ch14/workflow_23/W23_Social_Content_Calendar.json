@@ -1,0 +1,119 @@
+{
+  "name": "W23 Social Content Calendar (Sandbox)",
+  "nodes": [
+    {
+      "parameters": {},
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "dcaad167-5b48-53e6-bf00-c81f173dd146"
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{json:{\n  \"trusted\": {\n    \"tenant\": \"ACME\",\n    \"as_of\": \"2027-01-15T09:00:00Z\",\n    \"policy\": \"SOCIAL-1\"\n  },\n  \"brief\": {\n    \"tenant\": \"ACME\",\n    \"id\": \"CAM-501\",\n    \"version\": 2,\n    \"status\": \"APPROVED\",\n    \"brand_id\": \"B-1\",\n    \"audience\": \"Operations teams\",\n    \"topic\": \"Workflow checklist\"\n  },\n  \"brand\": {\n    \"tenant\": \"ACME\",\n    \"id\": \"B-1\",\n    \"version\": 1,\n    \"name\": \"Northstar\",\n    \"voice\": \"PRACTICAL\",\n    \"channels\": [\n      \"SOCIAL_A\",\n      \"SOCIAL_B\"\n    ]\n  },\n  \"facts\": [\n    {\n      \"tenant\": \"ACME\",\n      \"brief_id\": \"CAM-501\",\n      \"id\": \"F-501\",\n      \"version\": 1,\n      \"type\": \"TIP\",\n      \"text\": \"Map the process, identify its owner, and document exceptions before automating.\",\n      \"verified\": true,\n      \"valid_until\": \"2027-02-20\"\n    }\n  ],\n  \"request\": {\n    \"tenant\": \"ACME\",\n    \"brief_id\": \"CAM-501\",\n    \"brief_version\": 2,\n    \"post_id\": \"P-501\",\n    \"revision\": 1,\n    \"channel\": \"SOCIAL_A\",\n    \"slot\": \"2027-01-20T10:00:00Z\"\n  },\n  \"candidate\": {\n    \"template\": \"PRACTICAL_TIP\",\n    \"fact_id\": \"F-501\"\n  },\n  \"state\": {\n    \"calendar\": []\n  }\n}}];"
+      },
+      "name": "Seed Synthetic Fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ],
+      "id": "30e84e2f-f3ce-5bf7-bcaf-528d89e10f35"
+    },
+    {
+      "parameters": {
+        "jsCode": "const s=JSON.parse(JSON.stringify($input.first().json));\nconst done=()=>[{json:s}];\nconst hold=r=>{s.status=\"HOLD\";s.reason=r;};\nconst id=x=>typeof x===\"string\"&&/^[A-Za-z0-9_-]{1,60}$/.test(x);\nconst version=x=>Number.isSafeInteger(x)&&x>0&&x<=100000;\nconst date=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x;\nconst utc=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().replace(\".000Z\",\"Z\")===x;\nconst day=(a,b)=>(Date.parse(a)-Date.parse(b))/86400000;\nconst text=(x,n)=>typeof x===\"string\"&&x.length>=1&&x.length<=n&&/^[A-Za-z0-9][A-Za-z0-9 ,.!?;()'-]*$/.test(x);\n\ns.status=\"VALIDATED\";s.reason=null;s.draft=null;s.publish_permitted=false;s.external_write_permitted=false;\nconst t=s.trusted??{},b=s.brief??{},g=s.brand??{},r=s.request??{};\nif(!id(t.tenant)||!utc(t.as_of)||t.policy!==\"SOCIAL-1\"||b.tenant!==t.tenant||g.tenant!==t.tenant||r.tenant!==t.tenant||!id(b.id)||!id(b.brand_id)||g.id!==b.brand_id||r.brief_id!==b.id||!version(b.version)||r.brief_version!==b.version||!version(g.version)||!id(r.post_id)||!version(r.revision)||!text(b.audience,60)||!text(b.topic,60)||!text(g.name,50)||g.voice!==\"PRACTICAL\"||!Array.isArray(g.channels)||!Array.isArray(s.facts)||!Array.isArray(s.state?.calendar)){hold(\"invalid_scope_or_fixture\");return done();}\nif(b.status!==\"APPROVED\"){hold(\"brief_not_approved\");return done();}\nif(![\"SOCIAL_A\",\"SOCIAL_B\"].includes(r.channel)||!g.channels.includes(r.channel)){hold(\"channel_not_allowed\");return done();}\nif(!utc(r.slot)||day(r.slot,t.as_of)<=0||day(r.slot,t.as_of)>30){hold(\"slot_outside_window\");return done();}\nreturn done();\n"
+      },
+      "name": "Validate Campaign",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ],
+      "id": "f0b60ef4-47cc-512f-b75b-e131f009a8e5"
+    },
+    {
+      "parameters": {
+        "jsCode": "const s=JSON.parse(JSON.stringify($input.first().json));\nconst done=()=>[{json:s}];\nconst hold=r=>{s.status=\"HOLD\";s.reason=r;};\nconst id=x=>typeof x===\"string\"&&/^[A-Za-z0-9_-]{1,60}$/.test(x);\nconst version=x=>Number.isSafeInteger(x)&&x>0&&x<=100000;\nconst date=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x;\nconst utc=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().replace(\".000Z\",\"Z\")===x;\nconst day=(a,b)=>(Date.parse(a)-Date.parse(b))/86400000;\nconst text=(x,n)=>typeof x===\"string\"&&x.length>=1&&x.length<=n&&/^[A-Za-z0-9][A-Za-z0-9 ,.!?;()'-]*$/.test(x);\n\nif(s.status!==\"VALIDATED\")return done();\nconst t=s.trusted,b=s.brief,g=s.brand,r=s.request,c=s.candidate??{};\nif(Object.keys(c).sort().join(\",\")!==\"fact_id,template\"||c.template!==\"PRACTICAL_TIP\"||!id(c.fact_id)){hold(\"unapproved_candidate\");return done();}\nconst fs=s.facts.filter(f=>f.tenant===t.tenant&&f.brief_id===b.id&&f.id===c.fact_id);\nif(fs.length!==1||fs[0].type!==\"TIP\"||fs[0].verified!==true||!version(fs[0].version)||!text(fs[0].text,160)||!date(fs[0].valid_until)||day(fs[0].valid_until,r.slot.slice(0,10))<=0){hold(\"fact_invalid_or_expired\");return done();}\nconst f=fs[0],body=r.channel===\"SOCIAL_A\"?g.name+\" tip for \"+b.audience.toLowerCase()+\": \"+f.text+\" Start with one workflow.\":b.topic+\": \"+f.text+\" - \"+g.name;\nconst limits={SOCIAL_A:220,SOCIAL_B:160};\nif(body.length>limits[r.channel]){hold(\"content_length_exceeded\");return done();}\ns.proposed={key:[t.tenant,r.post_id,r.revision].join(\":\"),tenant:t.tenant,post_id:r.post_id,revision:r.revision,brief_id:b.id,brief_version:b.version,brand_id:g.id,brand_version:g.version,channel:r.channel,slot:r.slot,fact_id:f.id,fact_version:f.version,policy:t.policy,body,status:\"REVIEW_REQUIRED\",published:false};\ns.status=\"DRAFTED\";return done();\n"
+      },
+      "name": "Render Social Draft",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        780,
+        0
+      ],
+      "id": "44d0362c-d5ff-5aec-bae3-c7e668819980"
+    },
+    {
+      "parameters": {
+        "jsCode": "const s=JSON.parse(JSON.stringify($input.first().json));\nconst done=()=>[{json:s}];\nconst hold=r=>{s.status=\"HOLD\";s.reason=r;};\nconst id=x=>typeof x===\"string\"&&/^[A-Za-z0-9_-]{1,60}$/.test(x);\nconst version=x=>Number.isSafeInteger(x)&&x>0&&x<=100000;\nconst date=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x;\nconst utc=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().replace(\".000Z\",\"Z\")===x;\nconst day=(a,b)=>(Date.parse(a)-Date.parse(b))/86400000;\nconst text=(x,n)=>typeof x===\"string\"&&x.length>=1&&x.length<=n&&/^[A-Za-z0-9][A-Za-z0-9 ,.!?;()'-]*$/.test(x);\n\nif(s.status!==\"DRAFTED\")return done();\nconst d=s.proposed;delete s.proposed;\nconst a=s.state.calendar.filter(x=>x.tenant===d.tenant&&x.post_id===d.post_id);\nconst prior=a.filter(x=>x.revision===d.revision);\nif(prior.length>1){hold(\"duplicate_state\");return done();}\nif(prior.length===1){\n if(JSON.stringify(prior[0])!==JSON.stringify(d)){hold(\"revision_conflict\");return done();}\n s.status=\"REPLAY\";return done();\n}\nif(a.some(x=>x.brief_id!==d.brief_id||x.brief_version>d.brief_version)){hold(\"post_scope_conflict\");return done();}\nif(d.revision!==a.reduce((m,x)=>Math.max(m,x.revision),0)+1){hold(\"revision_sequence\");return done();}\nif(s.state.calendar.some(x=>x.tenant===d.tenant&&x.brand_id===d.brand_id&&x.channel===d.channel&&x.slot===d.slot&&x.post_id!==d.post_id)){hold(\"slot_collision\");return done();}\ns.state.calendar.push(d);s.draft=d;s.status=\"SIMULATED_CALENDAR_DRAFT\";return done();\n"
+      },
+      "name": "Simulate Calendar Draft",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1040,
+        0
+      ],
+      "id": "eea7c927-df68-5e2c-8f26-4826c8b00f67"
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Seed Synthetic Fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Seed Synthetic Fixture": {
+      "main": [
+        [
+          {
+            "node": "Validate Campaign",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Campaign": {
+      "main": [
+        [
+          {
+            "node": "Render Social Draft",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Render Social Draft": {
+      "main": [
+        [
+          {
+            "node": "Simulate Calendar Draft",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

@@ -1,0 +1,9 @@
+{
+ "trusted":{"tenant":"ACME","as_of":"2027-01-15T09:00:00Z","policy":"SOCIAL-1"},
+ "brief":{"tenant":"ACME","id":"CAM-501","version":2,"status":"APPROVED","brand_id":"B-1","audience":"Operations teams","topic":"Workflow checklist"},
+ "brand":{"tenant":"ACME","id":"B-1","version":1,"name":"Northstar","voice":"PRACTICAL","channels":["SOCIAL_A","SOCIAL_B"]},
+ "facts":[{"tenant":"ACME","brief_id":"CAM-501","id":"F-501","version":1,"type":"TIP","text":"Map the process, identify its owner, and document exceptions before automating.","verified":true,"valid_until":"2027-02-20"}],
+ "request":{"tenant":"ACME","brief_id":"CAM-501","brief_version":2,"post_id":"P-501","revision":1,"channel":"SOCIAL_A","slot":"2027-01-20T10:00:00Z"},
+ "candidate":{"template":"PRACTICAL_TIP","fact_id":"F-501"},
+ "state":{"calendar":[]}
+}

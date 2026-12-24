@@ -1,0 +1,61 @@
+PASS inactive graph
+PASS created synthetic contact
+PASS canonical identity
+PASS verified enrichment
+PASS foreign same email unaffected
+PASS permission evidence retained
+PASS event ledger created
+PASS repeat returns snapshot unchanged
+PASS new event updates existing owner without duplicate
+PASS wrong tenant
+PASS unapproved source
+PASS wrong purpose
+PASS invalid date
+PASS future event
+PASS stale event
+PASS nonfixture domain
+PASS domain mismatch
+PASS invalid ID
+PASS missing permission
+PASS wrong permission tenant
+PASS wrong permission email
+PASS denial
+PASS exclusive expiry
+PASS future permission
+PASS pre-event permission record
+PASS ambiguous permission
+PASS suppressed contact
+PASS replay after suppression
+PASS event identifier reused with changed payload
+PASS ledger orphan
+PASS duplicate CRM key
+PASS ambiguous directory
+PASS missing directory enters review
+PASS stale directory enters review
+PASS foreign directory not used
+PASS contact ID collision
+36 local scenarios passed. No live n8n, CRM, model or outreach.
+{
+  "status": "SIMULATED_CREATED",
+  "contact": {
+    "id": "L-E-100",
+    "tenant": "ACME",
+    "email": "alex@northstar.example.test",
+    "company_domain": "northstar.example.test",
+    "last_event_id": "E-100",
+    "source": "DEMO_FORM",
+    "permission_id": "P-100",
+    "enrichment": {
+      "status": "VERIFIED",
+      "source_id": "D-100",
+      "verified": "2027-01-01",
+      "company": "Northstar (fictional)",
+      "industry": "SOFTWARE",
+      "size": "MID",
+      "region": "EAST"
+    },
+    "owner": null,
+    "suppressed": false
+  },
+  "events": 1
+}

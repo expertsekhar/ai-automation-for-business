@@ -1,0 +1,10 @@
+if(s.status!=="VALIDATED")return done();
+const t=s.trusted,o=s.opportunity;
+if(s.state.suppression.some(a=>a.tenant===t.tenant&&a.contact_id===o.contact_id)){stop("suppressed");return done();}
+const perm=s.permissions.filter(a=>a.tenant===t.tenant&&a.contact_id===o.contact_id&&a.purpose==="SALES_FOLLOWUP");
+if(perm.length!==1||perm[0].status!=="ALLOWED"||!date(perm[0].expires)||age(perm[0].expires,t.as_of)<=0){stop("permission_missing_invalid_or_expired");return done();}
+if(age(t.as_of,o.due_date)<0){s.status="NOT_DUE";return done();}
+if(age(t.as_of,o.due_date)>14){stop("overdue_review");return done();}
+if(age(t.as_of,o.last_contact)<3){s.status="COOLDOWN";return done();}
+if(o.followup_sequence>2){stop("sequence_limit");return done();}
+s.status="ELIGIBLE";return done();

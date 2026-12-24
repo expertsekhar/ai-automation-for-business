@@ -1,0 +1,143 @@
+{
+  "name": "W22 Quotation Proposal Preparation (Sandbox)",
+  "nodes": [
+    {
+      "parameters": {},
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "a7fab731-a1bd-5913-b789-44fbda3fa450"
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{json:{\n  \"trusted\": {\n    \"tenant\": \"ACME\",\n    \"as_of\": \"2027-01-15\",\n    \"policy\": \"QUOTE-1\",\n    \"currency\": \"USD\",\n    \"catalog_version\": \"CAT-7\",\n    \"tax_bps\": 800\n  },\n  \"request\": {\n    \"tenant\": \"ACME\",\n    \"quote_id\": \"Q-401\",\n    \"revision\": 1,\n    \"opportunity_id\": \"OP-302\",\n    \"opportunity_version\": 2,\n    \"currency\": \"USD\",\n    \"discount_bps\": 500,\n    \"items\": [\n      {\n        \"sku\": \"PLAN\",\n        \"quantity\": 3\n      },\n      {\n        \"sku\": \"ONBOARD\",\n        \"quantity\": 1\n      }\n    ]\n  },\n  \"opportunity\": {\n    \"tenant\": \"ACME\",\n    \"id\": \"OP-302\",\n    \"version\": 2,\n    \"stage\": \"PROPOSAL\",\n    \"company\": \"Northstar\",\n    \"owner_id\": \"REP-B\",\n    \"active\": true\n  },\n  \"catalog\": [\n    {\n      \"tenant\": \"ACME\",\n      \"version\": \"CAT-7\",\n      \"sku\": \"PLAN\",\n      \"label\": \"Annual plan\",\n      \"unit_minor\": 120000,\n      \"active\": true,\n      \"valid_until\": \"2027-02-01\"\n    },\n    {\n      \"tenant\": \"ACME\",\n      \"version\": \"CAT-7\",\n      \"sku\": \"ONBOARD\",\n      \"label\": \"Onboarding\",\n      \"unit_minor\": 30000,\n      \"active\": true,\n      \"valid_until\": \"2027-02-01\"\n    }\n  ],\n  \"state\": {\n    \"quotes\": []\n  }\n}}];"
+      },
+      "name": "Seed Synthetic Fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ],
+      "id": "40040e43-83e3-5977-b881-9fc9c02f618c"
+    },
+    {
+      "parameters": {
+        "jsCode": "const s=JSON.parse(JSON.stringify($input.first().json));\nconst done=()=>[{json:s}];\nconst stop=(reason)=>{s.status=\"HOLD\";s.reason=reason;};\nconst date=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x;\nconst age=(a,b)=>(Date.parse(a)-Date.parse(b))/86400000;\nconst ident=x=>typeof x===\"string\"&&/^[A-Za-z0-9_-]{1,64}$/.test(x);\nconst integer=x=>Number.isSafeInteger(x)&&x>=0&&x<=100000;\n\ns.quote=null;s.external_write_permitted=false;s.issue_permitted=false;s.status=\"VALIDATED\";s.reason=null;\nconst t=s.trusted??{},r=s.request??{},o=s.opportunity??{};\nconst string=x=>typeof x===\"string\"&&/^[A-Za-z][A-Za-z0-9 .'-]{0,79}$/.test(x);\nif(!ident(t.tenant)||!date(t.as_of)||t.policy!==\"QUOTE-1\"||t.currency!==\"USD\"||!ident(t.catalog_version)||!integer(t.tax_bps)||t.tax_bps>2500||r.tenant!==t.tenant||o.tenant!==t.tenant||!ident(r.quote_id)||!ident(r.opportunity_id)||o.id!==r.opportunity_id||!integer(r.opportunity_version)||r.opportunity_version<1||o.version!==r.opportunity_version||!integer(r.revision)||r.revision<1||r.currency!==t.currency||!string(o.company)||!ident(o.owner_id)||!Array.isArray(r.items)||r.items.length<1||r.items.length>20||!Array.isArray(s.catalog)||!Array.isArray(s.state?.quotes)){stop(\"invalid_scope_or_request\");return done();}\nif(o.stage!==\"PROPOSAL\"||o.active!==true){stop(\"opportunity_not_eligible\");return done();}\nif(!integer(r.discount_bps)||r.discount_bps>1500){stop(\"discount_outside_policy\");return done();}\nconst skus=r.items.map(i=>i.sku);\nif(new Set(skus).size!==skus.length||r.items.some(i=>Object.keys(i).sort().join(\",\")!==\"quantity,sku\"||!ident(i.sku)||!integer(i.quantity)||i.quantity<1||i.quantity>100)){stop(\"invalid_items\");return done();}\nreturn done();\n"
+      },
+      "name": "Validate Request",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ],
+      "id": "43061131-5a4b-597c-beba-452e22b945f0"
+    },
+    {
+      "parameters": {
+        "jsCode": "const s=JSON.parse(JSON.stringify($input.first().json));\nconst done=()=>[{json:s}];\nconst stop=(reason)=>{s.status=\"HOLD\";s.reason=reason;};\nconst date=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x;\nconst age=(a,b)=>(Date.parse(a)-Date.parse(b))/86400000;\nconst ident=x=>typeof x===\"string\"&&/^[A-Za-z0-9_-]{1,64}$/.test(x);\nconst integer=x=>Number.isSafeInteger(x)&&x>=0&&x<=100000;\n\nif(s.status!==\"VALIDATED\")return done();\nconst t=s.trusted,r=s.request;const lines=[];\nfor(const i of r.items){\n const rows=s.catalog.filter(c=>c.tenant===t.tenant&&c.version===t.catalog_version&&c.sku===i.sku);\n if(rows.length!==1){stop(\"catalog_missing_or_ambiguous\");return done();}\n const c=rows[0];\n if(c.active!==true||!date(c.valid_until)||age(c.valid_until,t.as_of)<=0||!Number.isSafeInteger(c.unit_minor)||c.unit_minor<1||c.unit_minor>100000000||typeof c.label!==\"string\"||!/^[A-Za-z][A-Za-z0-9 .'-]{0,79}$/.test(c.label)){stop(\"catalog_invalid_or_expired\");return done();}\n lines.push({sku:c.sku,label:c.label,qty:i.quantity,unit_minor:c.unit_minor,extended_minor:c.unit_minor*i.quantity,valid_until:c.valid_until});\n}\nconst subtotal=lines.reduce((v,l)=>v+BigInt(l.extended_minor),0n);\nconst roundBps=(amount,bps)=>(amount*BigInt(bps)+5000n)/10000n;\nconst discount=roundBps(subtotal,r.discount_bps),net=subtotal-discount,tax=roundBps(net,t.tax_bps),total=net+tax;\ns.pricing={lines,subtotal_minor:Number(subtotal),discount_minor:Number(discount),net_minor:Number(net),tax_minor:Number(tax),total_minor:Number(total)};\ns.status=\"PRICED\";return done();\n"
+      },
+      "name": "Calculate Catalog Pricing",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        780,
+        0
+      ],
+      "id": "7fbd1915-561f-53ee-b478-5a28bfc3fba9"
+    },
+    {
+      "parameters": {
+        "jsCode": "const s=JSON.parse(JSON.stringify($input.first().json));\nconst done=()=>[{json:s}];\nconst stop=(reason)=>{s.status=\"HOLD\";s.reason=reason;};\nconst date=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x;\nconst age=(a,b)=>(Date.parse(a)-Date.parse(b))/86400000;\nconst ident=x=>typeof x===\"string\"&&/^[A-Za-z0-9_-]{1,64}$/.test(x);\nconst integer=x=>Number.isSafeInteger(x)&&x>=0&&x<=100000;\n\nif(s.status!==\"PRICED\")return done();\nconst t=s.trusted,r=s.request,o=s.opportunity,p=s.pricing;\nconst money=x=>(x/100).toFixed(2);\nconst validity=new Date(Date.parse(t.as_of)+7*86400000).toISOString().slice(0,10);\nconst expires=[validity,...p.lines.map(l=>l.valid_until)].sort()[0];\ns.proposed={key:[t.tenant,r.quote_id,r.revision].join(\":\"),tenant:t.tenant,quote_id:r.quote_id,revision:r.revision,opportunity_id:o.id,opportunity_version:o.version,owner_id:o.owner_id,company:o.company,currency:t.currency,catalog_version:t.catalog_version,policy:t.policy,discount_bps:r.discount_bps,tax_bps:t.tax_bps,as_of:t.as_of,valid_until_exclusive:expires,pricing:p,approval:r.discount_bps>500?\"MANAGER_REVIEW_REQUIRED\":\"OWNER_REVIEW_REQUIRED\",narrative:\"Draft for \"+o.company+\". Proposed scope: \"+p.lines.map(l=>l.qty+\" x \"+l.label).join(\"; \")+\". Illustrative total USD \"+money(p.total_minor)+\". Subject to review; not an offer.\",issued:false};\ns.status=\"DRAFTED\";return done();\n"
+      },
+      "name": "Prepare Proposal Draft",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1040,
+        0
+      ],
+      "id": "cdbe9279-725a-5c6c-b761-cec5bfe7c696"
+    },
+    {
+      "parameters": {
+        "jsCode": "const s=JSON.parse(JSON.stringify($input.first().json));\nconst done=()=>[{json:s}];\nconst stop=(reason)=>{s.status=\"HOLD\";s.reason=reason;};\nconst date=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x;\nconst age=(a,b)=>(Date.parse(a)-Date.parse(b))/86400000;\nconst ident=x=>typeof x===\"string\"&&/^[A-Za-z0-9_-]{1,64}$/.test(x);\nconst integer=x=>Number.isSafeInteger(x)&&x>=0&&x<=100000;\n\nif(s.status!==\"DRAFTED\")return done();\nconst d=s.proposed;delete s.proposed;\nconst siblings=s.state.quotes.filter(q=>q.tenant===d.tenant&&q.quote_id===d.quote_id);\nconst prior=siblings.filter(q=>q.revision===d.revision);\nif(prior.length>1){stop(\"duplicate_state\");return done();}\nif(prior.length===1){\n if(JSON.stringify(prior[0])!==JSON.stringify(d)){stop(\"revision_conflict\");return done();}\n s.status=\"REPLAY\";return done();\n}\nif(siblings.some(q=>q.opportunity_id!==d.opportunity_id||q.opportunity_version>d.opportunity_version)){stop(\"quote_scope_conflict\");return done();}\nconst max=siblings.reduce((a,q)=>Math.max(a,q.revision),0);\nif(d.revision!==max+1){stop(\"revision_sequence\");return done();}\ns.state.quotes.push(d);s.quote=d;s.status=\"SIMULATED_QUOTE_CREATED\";return done();\n"
+      },
+      "name": "Simulate Quote Revision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1300,
+        0
+      ],
+      "id": "5f76b821-efba-5a0f-99b6-9da46d22505f"
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Seed Synthetic Fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Seed Synthetic Fixture": {
+      "main": [
+        [
+          {
+            "node": "Validate Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Request": {
+      "main": [
+        [
+          {
+            "node": "Calculate Catalog Pricing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculate Catalog Pricing": {
+      "main": [
+        [
+          {
+            "node": "Prepare Proposal Draft",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Proposal Draft": {
+      "main": [
+        [
+          {
+            "node": "Simulate Quote Revision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
