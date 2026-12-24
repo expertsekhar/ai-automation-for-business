@@ -1,0 +1,56 @@
+name: Companion offline tests
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "chapters/**"
+      - ".github/workflows/companion-tests.yml"
+  pull_request:
+    paths:
+      - "chapters/**"
+      - ".github/workflows/companion-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install pinned companion dependencies
+        run: |
+          python -m pip install -r chapters/ch11/workflow_17/workflow_17/requirements.txt
+          python -m pip install -r chapters/ch15/workflow_26/requirements.txt
+          python -m pip install -r chapters/ch16/workflow_27/requirements.txt
+      - name: Execute offline JavaScript and Python test scripts
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          python - <<'PY'
+          import os, subprocess, sys
+          from pathlib import Path
+          root = Path("chapters")
+          scripts = sorted(p for p in root.rglob("*") if p.is_file() and (
+              (p.suffix == ".js" and p.name.startswith("test_")) or
+              (p.suffix == ".py" and p.name.startswith("test_"))
+          ))
+          failed = []
+          for p in scripts:
+              cmd = ["node", p.name] if p.suffix == ".js" else [sys.executable, p.name]
+              env = dict(os.environ, PYTHONPATH=str(p.parent.resolve()) + os.pathsep + os.environ.get("PYTHONPATH", ""))
+              result = subprocess.run(cmd, cwd=p.parent, env=env, timeout=90)
+              if result.returncode:
+                  failed.append(str(p))
+          print(f"Tests: {len(scripts)}, failed: {len(failed)}")
+          if failed:
+              print("\n".join(failed))
+              sys.exit(1)
+          PY
