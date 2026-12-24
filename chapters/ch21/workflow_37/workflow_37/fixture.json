@@ -1,0 +1,302 @@
+{
+  "trusted": {
+    "tenant": "ACME",
+    "entity": "US01",
+    "as_of": "2027-01-25T09:00:00Z",
+    "role": "VENDOR_REVIEWER",
+    "active": true,
+    "expires": "2027-01-25T10:00:00Z"
+  },
+  "policy": {
+    "tenant": "ACME",
+    "entity": "US01",
+    "id": "VENDOR-POL-01",
+    "version": 1,
+    "status": "APPROVED",
+    "required_docs": [
+      "REGISTRATION",
+      "TAX_CERT",
+      "INSURANCE"
+    ],
+    "bank_max_age_days": 30
+  },
+  "snapshot": {
+    "tenant": "ACME",
+    "entity": "US01",
+    "snapshot_id": "VENDOR-SNAP-601",
+    "version": 4,
+    "as_of": "2027-01-25T08:55:00Z",
+    "existing_registry_ids": [
+      "REG-EXISTING"
+    ],
+    "applications": [
+      {
+        "tenant": "ACME",
+        "entity": "US01",
+        "application_id": "APP-A",
+        "version": 1,
+        "registry_id": "REG-APP-A",
+        "submitted_by": "SUBMITTER-01",
+        "status": "SUBMITTED",
+        "bank_evidence": {
+          "reference": "BANK-CHECK-APP-A",
+          "status": "VERIFIED",
+          "checked_by": "REVIEWER-03",
+          "checked_at": "2027-01-24T11:00:00Z"
+        },
+        "docs": [
+          {
+            "document_id": "APP-A-REGISTRATION",
+            "version": 1,
+            "kind": "REGISTRATION",
+            "source_ref": "SOURCE-APP-A-REGISTRATION",
+            "scan_status": "CLEAN",
+            "review_status": "VERIFIED",
+            "subject_registry": "REG-APP-A",
+            "issued": "2026-10-01",
+            "valid_until": null,
+            "verified_by": "REVIEWER-02",
+            "verified_at": "2027-01-24T10:00:00Z"
+          },
+          {
+            "document_id": "APP-A-TAX-CERT",
+            "version": 1,
+            "kind": "TAX_CERT",
+            "source_ref": "SOURCE-APP-A-TAX-CERT",
+            "scan_status": "CLEAN",
+            "review_status": "VERIFIED",
+            "subject_registry": "REG-APP-A",
+            "issued": "2026-10-01",
+            "valid_until": "2027-12-31",
+            "verified_by": "REVIEWER-02",
+            "verified_at": "2027-01-24T10:00:00Z"
+          },
+          {
+            "document_id": "APP-A-INSURANCE",
+            "version": 1,
+            "kind": "INSURANCE",
+            "source_ref": "SOURCE-APP-A-INSURANCE",
+            "scan_status": "CLEAN",
+            "review_status": "VERIFIED",
+            "subject_registry": "REG-APP-A",
+            "issued": "2026-10-01",
+            "valid_until": "2027-06-30",
+            "verified_by": "REVIEWER-02",
+            "verified_at": "2027-01-24T10:00:00Z"
+          }
+        ]
+      },
+      {
+        "tenant": "ACME",
+        "entity": "US01",
+        "application_id": "APP-B",
+        "version": 1,
+        "registry_id": "REG-APP-B",
+        "submitted_by": "SUBMITTER-01",
+        "status": "SUBMITTED",
+        "bank_evidence": {
+          "reference": "BANK-CHECK-APP-B",
+          "status": "VERIFIED",
+          "checked_by": "REVIEWER-03",
+          "checked_at": "2027-01-24T11:00:00Z"
+        },
+        "docs": [
+          {
+            "document_id": "APP-B-REGISTRATION",
+            "version": 1,
+            "kind": "REGISTRATION",
+            "source_ref": "SOURCE-APP-B-REGISTRATION",
+            "scan_status": "CLEAN",
+            "review_status": "VERIFIED",
+            "subject_registry": "REG-APP-B",
+            "issued": "2026-10-01",
+            "valid_until": null,
+            "verified_by": "REVIEWER-02",
+            "verified_at": "2027-01-24T10:00:00Z"
+          },
+          {
+            "document_id": "APP-B-TAX-CERT",
+            "version": 1,
+            "kind": "TAX_CERT",
+            "source_ref": "SOURCE-APP-B-TAX-CERT",
+            "scan_status": "CLEAN",
+            "review_status": "VERIFIED",
+            "subject_registry": "REG-APP-B",
+            "issued": "2026-10-01",
+            "valid_until": "2027-12-31",
+            "verified_by": "REVIEWER-02",
+            "verified_at": "2027-01-24T10:00:00Z"
+          },
+          {
+            "document_id": "APP-B-INSURANCE",
+            "version": 1,
+            "kind": "INSURANCE",
+            "source_ref": "SOURCE-APP-B-INSURANCE",
+            "scan_status": "CLEAN",
+            "review_status": "VERIFIED",
+            "subject_registry": "REG-APP-B",
+            "issued": "2026-10-01",
+            "valid_until": "2027-01-24",
+            "verified_by": "REVIEWER-02",
+            "verified_at": "2027-01-24T10:00:00Z"
+          }
+        ]
+      },
+      {
+        "tenant": "ACME",
+        "entity": "US01",
+        "application_id": "APP-C",
+        "version": 1,
+        "registry_id": "REG-APP-C",
+        "submitted_by": "SUBMITTER-01",
+        "status": "SUBMITTED",
+        "bank_evidence": {
+          "reference": "BANK-CHECK-APP-C",
+          "status": "VERIFIED",
+          "checked_by": "REVIEWER-03",
+          "checked_at": "2027-01-24T11:00:00Z"
+        },
+        "docs": [
+          {
+            "document_id": "APP-C-TAX-CERT",
+            "version": 1,
+            "kind": "TAX_CERT",
+            "source_ref": "SOURCE-APP-C-TAX-CERT",
+            "scan_status": "CLEAN",
+            "review_status": "VERIFIED",
+            "subject_registry": "REG-APP-C",
+            "issued": "2026-10-01",
+            "valid_until": "2027-12-31",
+            "verified_by": "REVIEWER-02",
+            "verified_at": "2027-01-24T10:00:00Z"
+          },
+          {
+            "document_id": "APP-C-INSURANCE",
+            "version": 1,
+            "kind": "INSURANCE",
+            "source_ref": "SOURCE-APP-C-INSURANCE",
+            "scan_status": "CLEAN",
+            "review_status": "VERIFIED",
+            "subject_registry": "REG-APP-C",
+            "issued": "2026-10-01",
+            "valid_until": "2027-06-30",
+            "verified_by": "REVIEWER-02",
+            "verified_at": "2027-01-24T10:00:00Z"
+          }
+        ]
+      },
+      {
+        "tenant": "ACME",
+        "entity": "US01",
+        "application_id": "APP-D",
+        "version": 1,
+        "registry_id": "REG-APP-D",
+        "submitted_by": "SUBMITTER-01",
+        "status": "SUBMITTED",
+        "bank_evidence": {
+          "reference": "BANK-CHECK-APP-D",
+          "status": "PENDING",
+          "checked_by": "REVIEWER-03",
+          "checked_at": "2027-01-24T11:00:00Z"
+        },
+        "docs": [
+          {
+            "document_id": "APP-D-REGISTRATION",
+            "version": 1,
+            "kind": "REGISTRATION",
+            "source_ref": "SOURCE-APP-D-REGISTRATION",
+            "scan_status": "CLEAN",
+            "review_status": "VERIFIED",
+            "subject_registry": "REG-APP-D",
+            "issued": "2026-10-01",
+            "valid_until": null,
+            "verified_by": "REVIEWER-02",
+            "verified_at": "2027-01-24T10:00:00Z"
+          },
+          {
+            "document_id": "APP-D-TAX-CERT",
+            "version": 1,
+            "kind": "TAX_CERT",
+            "source_ref": "SOURCE-APP-D-TAX-CERT",
+            "scan_status": "CLEAN",
+            "review_status": "VERIFIED",
+            "subject_registry": "REG-APP-D",
+            "issued": "2026-10-01",
+            "valid_until": "2027-12-31",
+            "verified_by": "REVIEWER-02",
+            "verified_at": "2027-01-24T10:00:00Z"
+          },
+          {
+            "document_id": "APP-D-INSURANCE",
+            "version": 1,
+            "kind": "INSURANCE",
+            "source_ref": "SOURCE-APP-D-INSURANCE",
+            "scan_status": "CLEAN",
+            "review_status": "VERIFIED",
+            "subject_registry": "REG-APP-D",
+            "issued": "2026-10-01",
+            "valid_until": "2027-06-30",
+            "verified_by": "REVIEWER-02",
+            "verified_at": "2027-01-24T10:00:00Z"
+          }
+        ]
+      },
+      {
+        "tenant": "ACME",
+        "entity": "US01",
+        "application_id": "APP-E",
+        "version": 1,
+        "registry_id": "REG-EXISTING",
+        "submitted_by": "SUBMITTER-01",
+        "status": "SUBMITTED",
+        "bank_evidence": {
+          "reference": "BANK-CHECK-APP-E",
+          "status": "VERIFIED",
+          "checked_by": "REVIEWER-03",
+          "checked_at": "2027-01-24T11:00:00Z"
+        },
+        "docs": [
+          {
+            "document_id": "APP-E-REGISTRATION",
+            "version": 1,
+            "kind": "REGISTRATION",
+            "source_ref": "SOURCE-APP-E-REGISTRATION",
+            "scan_status": "CLEAN",
+            "review_status": "VERIFIED",
+            "subject_registry": "REG-EXISTING",
+            "issued": "2026-10-01",
+            "valid_until": null,
+            "verified_by": "REVIEWER-02",
+            "verified_at": "2027-01-24T10:00:00Z"
+          },
+          {
+            "document_id": "APP-E-TAX-CERT",
+            "version": 1,
+            "kind": "TAX_CERT",
+            "source_ref": "SOURCE-APP-E-TAX-CERT",
+            "scan_status": "CLEAN",
+            "review_status": "VERIFIED",
+            "subject_registry": "REG-EXISTING",
+            "issued": "2026-10-01",
+            "valid_until": "2027-12-31",
+            "verified_by": "REVIEWER-02",
+            "verified_at": "2027-01-24T10:00:00Z"
+          },
+          {
+            "document_id": "APP-E-INSURANCE",
+            "version": 1,
+            "kind": "INSURANCE",
+            "source_ref": "SOURCE-APP-E-INSURANCE",
+            "scan_status": "CLEAN",
+            "review_status": "VERIFIED",
+            "subject_registry": "REG-EXISTING",
+            "issued": "2026-10-01",
+            "valid_until": "2027-06-30",
+            "verified_by": "REVIEWER-02",
+            "verified_at": "2027-01-24T10:00:00Z"
+          }
+        ]
+      }
+    ]
+  }
+}

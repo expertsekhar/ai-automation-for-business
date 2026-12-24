@@ -1,0 +1,3 @@
+const ready=s.status==="PENDING";
+const matched=ready&&s.comparisons.every(l=>l.status==="MATCHED");
+return [{json:{status:ready?(matched?"MATCH_REVIEW_READY":"MATCH_EXCEPTION"):"HOLD",reason:ready?null:s.reason,report:ready?{tenant:s.trusted.tenant,entity:s.trusted.entity,review_id:s.reviewed_invoice.review_id,review_version:s.reviewed_invoice.review_version,invoice_no:s.reviewed_invoice.invoice.invoice_no,po_id:s.snapshot.po.po_id,po_version:s.snapshot.po.version,snapshot_id:s.snapshot.snapshot_id,snapshot_version:s.snapshot.version,lines:s.comparisons,review_status:"HUMAN_REVIEW_REQUIRED"}:null,posted:false,payment_authorized:false,quantity_reserved:false,external_write_permitted:false}}];

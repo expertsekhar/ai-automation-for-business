@@ -1,0 +1,262 @@
+{
+  "trusted": {
+    "tenant": "ACME",
+    "entity": "US01",
+    "as_of": "2027-02-05T09:00:00Z",
+    "role": "FINANCE_REPORT_REVIEWER",
+    "active": true,
+    "expires": "2027-02-05T10:00:00Z"
+  },
+  "policy": {
+    "tenant": "ACME",
+    "entity": "US01",
+    "id": "MIS-POL-01",
+    "version": 1,
+    "status": "APPROVED",
+    "material_minor": 200000,
+    "categories": [
+      {
+        "id": "REV",
+        "kind": "REVENUE"
+      },
+      {
+        "id": "COGS",
+        "kind": "EXPENSE"
+      },
+      {
+        "id": "PAYROLL",
+        "kind": "EXPENSE"
+      },
+      {
+        "id": "OPS",
+        "kind": "EXPENSE"
+      },
+      {
+        "id": "TRAVEL",
+        "kind": "EXPENSE"
+      }
+    ]
+  },
+  "snapshot": {
+    "tenant": "ACME",
+    "entity": "US01",
+    "snapshot_id": "MIS-SNAP-101",
+    "version": 3,
+    "as_of": "2027-02-05T08:55:00Z",
+    "period": "2027-01",
+    "period_start": "2027-01-01",
+    "period_end": "2027-01-31",
+    "close_status": "CLOSED_RECONCILED",
+    "currency": "USD",
+    "basis": "MANAGEMENT_PL",
+    "budget_version": 2,
+    "actuals": [
+      {
+        "tenant": "ACME",
+        "entity": "US01",
+        "row_id": "GL-01",
+        "source_ref": "GL-REF-01",
+        "version": 1,
+        "category": "REV",
+        "period": "2027-01",
+        "currency": "USD",
+        "amount_minor": 7000000,
+        "status": "POSTED"
+      },
+      {
+        "tenant": "ACME",
+        "entity": "US01",
+        "row_id": "GL-02",
+        "source_ref": "GL-REF-02",
+        "version": 1,
+        "category": "REV",
+        "period": "2027-01",
+        "currency": "USD",
+        "amount_minor": 5000000,
+        "status": "POSTED"
+      },
+      {
+        "tenant": "ACME",
+        "entity": "US01",
+        "row_id": "GL-03",
+        "source_ref": "GL-REF-03",
+        "version": 1,
+        "category": "COGS",
+        "period": "2027-01",
+        "currency": "USD",
+        "amount_minor": 4000000,
+        "status": "POSTED"
+      },
+      {
+        "tenant": "ACME",
+        "entity": "US01",
+        "row_id": "GL-04",
+        "source_ref": "GL-REF-04",
+        "version": 1,
+        "category": "COGS",
+        "period": "2027-01",
+        "currency": "USD",
+        "amount_minor": 2500000,
+        "status": "POSTED"
+      },
+      {
+        "tenant": "ACME",
+        "entity": "US01",
+        "row_id": "GL-05",
+        "source_ref": "GL-REF-05",
+        "version": 1,
+        "category": "PAYROLL",
+        "period": "2027-01",
+        "currency": "USD",
+        "amount_minor": 1800000,
+        "status": "POSTED"
+      },
+      {
+        "tenant": "ACME",
+        "entity": "US01",
+        "row_id": "GL-06",
+        "source_ref": "GL-REF-06",
+        "version": 1,
+        "category": "PAYROLL",
+        "period": "2027-01",
+        "currency": "USD",
+        "amount_minor": 1000000,
+        "status": "POSTED"
+      },
+      {
+        "tenant": "ACME",
+        "entity": "US01",
+        "row_id": "GL-07",
+        "source_ref": "GL-REF-07",
+        "version": 1,
+        "category": "OPS",
+        "period": "2027-01",
+        "currency": "USD",
+        "amount_minor": 800000,
+        "status": "POSTED"
+      },
+      {
+        "tenant": "ACME",
+        "entity": "US01",
+        "row_id": "GL-08",
+        "source_ref": "GL-REF-08",
+        "version": 1,
+        "category": "OPS",
+        "period": "2027-01",
+        "currency": "USD",
+        "amount_minor": 400000,
+        "status": "POSTED"
+      },
+      {
+        "tenant": "ACME",
+        "entity": "US01",
+        "row_id": "GL-09",
+        "source_ref": "GL-REF-09",
+        "version": 1,
+        "category": "TRAVEL",
+        "period": "2027-01",
+        "currency": "USD",
+        "amount_minor": 100000,
+        "status": "POSTED"
+      }
+    ],
+    "budget": [
+      {
+        "tenant": "ACME",
+        "entity": "US01",
+        "row_id": "BUD-REV",
+        "source_ref": "BUD-REF-REV",
+        "version": 1,
+        "category": "REV",
+        "period": "2027-01",
+        "currency": "USD",
+        "amount_minor": 11000000,
+        "status": "APPROVED"
+      },
+      {
+        "tenant": "ACME",
+        "entity": "US01",
+        "row_id": "BUD-COGS",
+        "source_ref": "BUD-REF-COGS",
+        "version": 1,
+        "category": "COGS",
+        "period": "2027-01",
+        "currency": "USD",
+        "amount_minor": 6000000,
+        "status": "APPROVED"
+      },
+      {
+        "tenant": "ACME",
+        "entity": "US01",
+        "row_id": "BUD-PAYROLL",
+        "source_ref": "BUD-REF-PAYROLL",
+        "version": 1,
+        "category": "PAYROLL",
+        "period": "2027-01",
+        "currency": "USD",
+        "amount_minor": 2700000,
+        "status": "APPROVED"
+      },
+      {
+        "tenant": "ACME",
+        "entity": "US01",
+        "row_id": "BUD-OPS",
+        "source_ref": "BUD-REF-OPS",
+        "version": 1,
+        "category": "OPS",
+        "period": "2027-01",
+        "currency": "USD",
+        "amount_minor": 1000000,
+        "status": "APPROVED"
+      },
+      {
+        "tenant": "ACME",
+        "entity": "US01",
+        "row_id": "BUD-TRAVEL",
+        "source_ref": "BUD-REF-TRAVEL",
+        "version": 1,
+        "category": "TRAVEL",
+        "period": "2027-01",
+        "currency": "USD",
+        "amount_minor": 0,
+        "status": "APPROVED"
+      }
+    ],
+    "control": {
+      "actual_count": 9,
+      "actual_revenue_minor": 12000000,
+      "actual_expense_minor": 10600000,
+      "budget_count": 5,
+      "budget_revenue_minor": 11000000,
+      "budget_expense_minor": 9700000
+    }
+  },
+  "mock_model": {
+    "observations": [
+      {
+        "category": "REV",
+        "variance_minor": 1000000,
+        "direction": "FAVORABLE",
+        "reason": "MATERIAL"
+      },
+      {
+        "category": "COGS",
+        "variance_minor": 500000,
+        "direction": "UNFAVORABLE",
+        "reason": "MATERIAL"
+      },
+      {
+        "category": "OPS",
+        "variance_minor": 200000,
+        "direction": "UNFAVORABLE",
+        "reason": "MATERIAL"
+      },
+      {
+        "category": "TRAVEL",
+        "variance_minor": 100000,
+        "direction": "UNFAVORABLE",
+        "reason": "ZERO_BUDGET"
+      }
+    ]
+  }
+}

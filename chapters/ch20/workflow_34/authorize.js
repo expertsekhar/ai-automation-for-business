@@ -1,0 +1,10 @@
+s.status="PENDING";s.reason=null;
+const t=s.trusted,p=s.policy,b=s.snapshot;
+if(!goodContext(t,"AR_REVIEWER"))return hold("session_invalid");
+if(!scope(p,t)||!id(p.id)||!pos(p.version)||p.status!=="APPROVED"||p.grace_days!==3||p.cooldown_days!==7||p.internal_escalation_days!==61)return hold("policy_invalid");
+if(!scope(b,t)||!id(b.snapshot_id)||!pos(b.version)||!iso(b.as_of)||Date.parse(b.as_of)>Date.parse(t.as_of)||Date.parse(t.as_of)-Date.parse(b.as_of)>600000||b.currency!=="USD"||!Array.isArray(b.invoices)||b.invoices.length>100||!Array.isArray(b.customers)||b.customers.length>100)return hold("snapshot_invalid_or_stale");
+const today=t.as_of.slice(0,10);
+if(b.customers.some(c=>!scope(c,t)||!id(c.customer_id)||!pos(c.version)||!["ACTIVE","PAUSED"].includes(c.status)||!id(c.contact_id)||typeof c.reminders_allowed!=="boolean"||(c.last_contact_date!==null&&(!date(c.last_contact_date)||c.last_contact_date>today)))||new Set(b.customers.map(c=>c.customer_id)).size!==b.customers.length||new Set(b.customers.map(c=>c.contact_id)).size!==b.customers.length)return hold("customer_invalid");
+const customers=new Set(b.customers.map(c=>c.customer_id));
+if(b.invoices.some(i=>!scope(i,t)||!id(i.invoice_id)||!customers.has(i.customer_id)||!pos(i.version)||!date(i.issue_date)||i.issue_date>today||!date(i.due_date)||i.due_date<i.issue_date||i.currency!=="USD"||!pos(i.original_minor)||!int(i.paid_minor)||!int(i.credit_minor)||i.paid_minor+i.credit_minor>i.original_minor||!["OPEN","SETTLED"].includes(i.status)||(i.status==="SETTLED")!==(i.original_minor===i.paid_minor+i.credit_minor)||typeof i.disputed!=="boolean"||(i.promise_until!==null&&!date(i.promise_until)))||new Set(b.invoices.map(i=>i.invoice_id)).size!==b.invoices.length)return hold("invoice_invalid");
+return emit();

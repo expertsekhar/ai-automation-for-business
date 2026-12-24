@@ -1,0 +1,16 @@
+s.status="PENDING";s.reason=null;
+const t=s.trusted,r=s.reviewed_invoice,b=s.snapshot;
+if(!goodContext(t))return hold("session_invalid");
+if(!scope(r,t)||r.status!=="HUMAN_REVIEWED"||!id(r.review_id)||!pos(r.review_version)||!id(r.document_id)||!pos(r.document_version))return hold("review_invalid");
+const c=r.invoice;
+if(!obj(c)||!id(c.invoice_no)||!id(c.supplier_id)||!id(c.po_id)||!date(c.invoice_date)||c.invoice_date>t.as_of.slice(0,10)||c.currency!=="USD"||!Array.isArray(c.lines)||c.lines.length<1||c.lines.length>20||!pos(c.subtotal_minor)||c.tax_minor!==0||c.total_minor!==c.subtotal_minor)return hold("invoice_invalid_or_out_of_scope");
+if(c.lines.some(l=>!obj(l)||typeof l.po_line!=="string"||! /^[1-9]\d{0,5}$/.test(l.po_line)||!id(l.sku)||l.uom!=="EA"||!pos(l.qty)||!pos(l.unit_minor)||!pos(l.net_minor)||!int(l.qty*l.unit_minor)||l.qty*l.unit_minor!==l.net_minor)||new Set(c.lines.map(l=>l.po_line)).size!==c.lines.length||c.lines.reduce((n,l)=>n+l.net_minor,0)!==c.subtotal_minor)return hold("invoice_line_invalid");
+if(!scope(b,t)||!id(b.snapshot_id)||!pos(b.version)||!iso(b.as_of)||Date.parse(b.as_of)>Date.parse(t.as_of)||Date.parse(t.as_of)-Date.parse(b.as_of)>600000||!Array.isArray(b.invoice_keys)||b.invoice_keys.length>100||b.invoice_keys.some(k=>typeof k!=="string"||!/^([A-Z0-9-]{1,50}):([A-Z0-9-]{1,50})$/.test(k))||new Set(b.invoice_keys).size!==b.invoice_keys.length)return hold("snapshot_invalid_or_stale");
+if(b.invoice_keys.includes(invkey(c.supplier_id,c.invoice_no)))return hold("duplicate_invoice_key");
+const p=b.po;
+if(!scope(p,t)||p.po_id!==c.po_id||p.supplier_id!==c.supplier_id||p.currency!==c.currency||p.status!=="OPEN_APPROVED"||!pos(p.version)||!Array.isArray(p.lines)||p.lines.length<1||p.lines.length>100)return hold("po_invalid");
+if(p.lines.some(l=>!obj(l)||typeof l.po_line!=="string"||! /^[1-9]\d{0,5}$/.test(l.po_line)||!id(l.sku)||l.uom!=="EA"||!pos(l.ordered_qty)||!pos(l.unit_minor)||!int(l.prior_invoiced_qty)||l.prior_invoiced_qty>l.ordered_qty)||new Set(p.lines.map(l=>l.po_line)).size!==p.lines.length)return hold("po_line_invalid");
+if(!Array.isArray(b.receipts)||b.receipts.length>100)return hold("receipt_invalid");
+const byLine=new Map(p.lines.map(l=>[l.po_line,l]));
+if(b.receipts.some(g=>!scope(g,t)||!id(g.receipt_id)||g.po_id!==p.po_id||!byLine.has(g.po_line)||g.sku!==byLine.get(g.po_line).sku||g.uom!==byLine.get(g.po_line).uom||!pos(g.qty)||!["ACCEPTED","REJECTED","PENDING"].includes(g.status))||new Set(b.receipts.map(g=>g.receipt_id+":"+g.po_line)).size!==b.receipts.length)return hold("receipt_invalid");
+return emit();

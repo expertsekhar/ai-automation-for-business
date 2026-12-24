@@ -1,0 +1,124 @@
+{
+  "name": "Workflow 32: Invoice Extraction Validation (simulation)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "20122213-f9b1-5246-ae04-1da0f9bc1ea9",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        250,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{json:{\n  \"trusted\": {\n    \"tenant\": \"ACME\",\n    \"entity\": \"US01\",\n    \"as_of\": \"2027-01-18T09:00:00Z\",\n    \"role\": \"AP_REVIEWER\",\n    \"active\": true,\n    \"expires\": \"2027-01-18T10:00:00Z\"\n  },\n  \"document\": {\n    \"tenant\": \"ACME\",\n    \"entity\": \"US01\",\n    \"document_id\": \"DOC-0042\",\n    \"version\": 1,\n    \"status\": \"AUTHORIZED_TEXT\",\n    \"source_lines\": [\n      \"INVOICE: INV-2027-0042\",\n      \"SUPPLIER: SUP-101\",\n      \"PO: PO-2027-0100\",\n      \"DATE: 2027-01-17\",\n      \"CURRENCY: USD\",\n      \"ITEM: 10 | WIDGET-A | EA | 8 | 25.00 | 200.00\",\n      \"ITEM: 20 | WIDGET-B | EA | 2 | 40.00 | 80.00\",\n      \"SUBTOTAL: 280.00\",\n      \"TAX: 0.00\",\n      \"TOTAL: 280.00\"\n    ]\n  },\n  \"supplier_master\": [\n    {\n      \"tenant\": \"ACME\",\n      \"entity\": \"US01\",\n      \"supplier_id\": \"SUP-101\",\n      \"status\": \"ACTIVE\",\n      \"currency\": \"USD\"\n    },\n    {\n      \"tenant\": \"OTHER\",\n      \"entity\": \"US01\",\n      \"supplier_id\": \"SUP-101\",\n      \"status\": \"ACTIVE\",\n      \"currency\": \"USD\"\n    }\n  ],\n  \"invoice_index\": {\n    \"tenant\": \"ACME\",\n    \"entity\": \"US01\",\n    \"version\": 7,\n    \"as_of\": \"2027-01-18T08:55:00Z\",\n    \"keys\": [\n      \"SUP-101:INV-2027-0041\"\n    ]\n  },\n  \"mock_model\": {\n    \"invoice_no\": \"INV-2027-0042\",\n    \"supplier_id\": \"SUP-101\",\n    \"po_id\": \"PO-2027-0100\",\n    \"invoice_date\": \"2027-01-17\",\n    \"currency\": \"USD\",\n    \"lines\": [\n      {\n        \"po_line\": \"10\",\n        \"sku\": \"WIDGET-A\",\n        \"uom\": \"EA\",\n        \"qty\": 8,\n        \"unit_minor\": 2500,\n        \"net_minor\": 20000,\n        \"source_line\": 6\n      },\n      {\n        \"po_line\": \"20\",\n        \"sku\": \"WIDGET-B\",\n        \"uom\": \"EA\",\n        \"qty\": 2,\n        \"unit_minor\": 4000,\n        \"net_minor\": 8000,\n        \"source_line\": 7\n      }\n    ],\n    \"subtotal_minor\": 28000,\n    \"tax_minor\": 0,\n    \"total_minor\": 28000\n  }\n}}];"
+      },
+      "id": "5bb35748-ae90-59ad-9d95-c89953d43ea6",
+      "name": "Synthetic Fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        470,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const s=structuredClone($input.first().json);\nconst obj=x=>x!==null&&typeof x===\"object\"&&!Array.isArray(x);\nconst id=x=>typeof x===\"string\"&&/^[A-Z0-9-]{1,50}$/.test(x);\nconst int=x=>Number.isSafeInteger(x)&&x>=0&&x<=1000000000;\nconst pos=x=>int(x)&&x>0;\nconst iso=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().replace(\".000Z\",\"Z\")===x;\nconst date=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x)&&iso(x+\"T00:00:00Z\");\nconst keys=(x,allowed)=>obj(x)&&Object.keys(x).length===allowed.length&&allowed.every(k=>Object.hasOwn(x,k));\nconst canonical=x=>Array.isArray(x)?x.map(canonical):obj(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])])):x;\nconst same=(a,b)=>JSON.stringify(canonical(a))===JSON.stringify(canonical(b));\nconst emit=()=>[{json:s}];\nconst hold=r=>{s.status=\"HOLD\";s.reason=r;return emit();};\nconst scope=(x,t)=>obj(x)&&x.tenant===t.tenant&&x.entity===t.entity;\nconst goodContext=t=>obj(t)&&id(t.tenant)&&id(t.entity)&&iso(t.as_of)&&t.role===\"AP_REVIEWER\"&&t.active===true&&iso(t.expires)&&t.expires>t.as_of;\nconst invkey=(supplier,no)=>supplier+\":\"+no;\n\ns.status=\"PENDING\";s.reason=null;\nconst t=s.trusted,d=s.document,i=s.invoice_index;\nif(!goodContext(t))return hold(\"session_invalid\");\nif(!scope(d,t)||!id(d.document_id)||!pos(d.version)||d.status!==\"AUTHORIZED_TEXT\"||!Array.isArray(d.source_lines)||d.source_lines.length<9||d.source_lines.length>28||d.source_lines.some(l=>typeof l!==\"string\"||l.length>200))return hold(\"document_invalid\");\nif(!scope(i,t)||!pos(i.version)||!iso(i.as_of)||Date.parse(i.as_of)>Date.parse(t.as_of)||Date.parse(t.as_of)-Date.parse(i.as_of)>600000||!Array.isArray(i.keys)||i.keys.length>100||i.keys.some(k=>typeof k!==\"string\"||!/^([A-Z0-9-]{1,50}):([A-Z0-9-]{1,50})$/.test(k))||new Set(i.keys).size!==i.keys.length)return hold(\"invoice_index_invalid_or_stale\");\nif(!Array.isArray(s.supplier_master)||s.supplier_master.length>100)return hold(\"supplier_master_invalid\");\nreturn emit();\n"
+      },
+      "id": "24a17d29-8373-5fb5-9c66-841f34578714",
+      "name": "Validate Scope",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        690,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const s=structuredClone($input.first().json);\nconst obj=x=>x!==null&&typeof x===\"object\"&&!Array.isArray(x);\nconst id=x=>typeof x===\"string\"&&/^[A-Z0-9-]{1,50}$/.test(x);\nconst int=x=>Number.isSafeInteger(x)&&x>=0&&x<=1000000000;\nconst pos=x=>int(x)&&x>0;\nconst iso=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().replace(\".000Z\",\"Z\")===x;\nconst date=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x)&&iso(x+\"T00:00:00Z\");\nconst keys=(x,allowed)=>obj(x)&&Object.keys(x).length===allowed.length&&allowed.every(k=>Object.hasOwn(x,k));\nconst canonical=x=>Array.isArray(x)?x.map(canonical):obj(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])])):x;\nconst same=(a,b)=>JSON.stringify(canonical(a))===JSON.stringify(canonical(b));\nconst emit=()=>[{json:s}];\nconst hold=r=>{s.status=\"HOLD\";s.reason=r;return emit();};\nconst scope=(x,t)=>obj(x)&&x.tenant===t.tenant&&x.entity===t.entity;\nconst goodContext=t=>obj(t)&&id(t.tenant)&&id(t.entity)&&iso(t.as_of)&&t.role===\"AP_REVIEWER\"&&t.active===true&&iso(t.expires)&&t.expires>t.as_of;\nconst invkey=(supplier,no)=>supplier+\":\"+no;\n\nif(s.status!==\"PENDING\")return emit();\nconst a=s.document.source_lines;\nconst field=(n,key)=>{const m=a[n]?.match(new RegExp(\"^\"+key+\": (.+)$\"));return m?.[1];};\nconst money=v=>{if(typeof v!==\"string\"||!/^\\d{1,7}\\.\\d{2}$/.test(v))return null;const [w,c]=v.split(\".\");const value=Number(w)*100+Number(c);return int(value)?value:null;};\nconst invoice_no=field(0,\"INVOICE\"),supplier_id=field(1,\"SUPPLIER\"),po_id=field(2,\"PO\"),invoice_date=field(3,\"DATE\"),currency=field(4,\"CURRENCY\");\nif(!id(invoice_no)||!id(supplier_id)||!id(po_id)||!date(invoice_date)||invoice_date>s.trusted.as_of.slice(0,10)||currency!==\"USD\")return hold(\"header_invalid\");\nconst rows=[];\nfor(let k=5;k<a.length-3;k++){\n const m=a[k].match(/^ITEM: ([1-9]\\d{0,5}) \\| ([A-Z0-9-]{1,50}) \\| (EA) \\| ([1-9]\\d{0,5}) \\| (\\d{1,7}\\.\\d{2}) \\| (\\d{1,7}\\.\\d{2})$/);\n if(!m)return hold(\"line_invalid\");\n const qty=Number(m[4]),unit_minor=money(m[5]),net_minor=money(m[6]);\n if(!pos(qty)||!pos(unit_minor)||!pos(net_minor)||qty*unit_minor!==net_minor||!int(qty*unit_minor))return hold(\"line_arithmetic_invalid\");\n rows.push({po_line:m[1],sku:m[2],uom:m[3],qty,unit_minor,net_minor,source_line:k+1});\n}\nif(!rows.length||rows.length>20||new Set(rows.map(r=>r.po_line)).size!==rows.length)return hold(\"line_identity_invalid\");\nconst subtotal_minor=money(field(a.length-3,\"SUBTOTAL\")),tax_minor=money(field(a.length-2,\"TAX\")),total_minor=money(field(a.length-1,\"TOTAL\")),calculated=rows.reduce((sum,r)=>sum+r.net_minor,0);\nif(!pos(subtotal_minor)||!int(tax_minor)||!pos(total_minor)||calculated!==subtotal_minor||subtotal_minor+tax_minor!==total_minor||!int(calculated))return hold(\"totals_invalid\");\ns.canonical_invoice={invoice_no,supplier_id,po_id,invoice_date,currency,lines:rows,subtotal_minor,tax_minor,total_minor};\nreturn emit();\n"
+      },
+      "id": "37862d20-804f-52e9-bdf8-5bd86512e175",
+      "name": "Parse Source and Reconcile",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        910,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const s=structuredClone($input.first().json);\nconst obj=x=>x!==null&&typeof x===\"object\"&&!Array.isArray(x);\nconst id=x=>typeof x===\"string\"&&/^[A-Z0-9-]{1,50}$/.test(x);\nconst int=x=>Number.isSafeInteger(x)&&x>=0&&x<=1000000000;\nconst pos=x=>int(x)&&x>0;\nconst iso=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().replace(\".000Z\",\"Z\")===x;\nconst date=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x)&&iso(x+\"T00:00:00Z\");\nconst keys=(x,allowed)=>obj(x)&&Object.keys(x).length===allowed.length&&allowed.every(k=>Object.hasOwn(x,k));\nconst canonical=x=>Array.isArray(x)?x.map(canonical):obj(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])])):x;\nconst same=(a,b)=>JSON.stringify(canonical(a))===JSON.stringify(canonical(b));\nconst emit=()=>[{json:s}];\nconst hold=r=>{s.status=\"HOLD\";s.reason=r;return emit();};\nconst scope=(x,t)=>obj(x)&&x.tenant===t.tenant&&x.entity===t.entity;\nconst goodContext=t=>obj(t)&&id(t.tenant)&&id(t.entity)&&iso(t.as_of)&&t.role===\"AP_REVIEWER\"&&t.active===true&&iso(t.expires)&&t.expires>t.as_of;\nconst invkey=(supplier,no)=>supplier+\":\"+no;\n\nlet reason=s.reason,draft=null;\nif(s.status===\"PENDING\"){\n const c=s.canonical_invoice,t=s.trusted,d=s.document;\n const suppliers=s.supplier_master.filter(x=>scope(x,t)&&x.supplier_id===c.supplier_id);\n if(suppliers.length!==1||suppliers[0].status!==\"ACTIVE\"||suppliers[0].currency!==c.currency)reason=\"supplier_not_authorized\";\n else if(s.invoice_index.keys.includes(invkey(c.supplier_id,c.invoice_no)))reason=\"duplicate_invoice_key\";\n else if(!same(s.mock_model,c))reason=\"model_output_rejected\";\n else draft={tenant:t.tenant,entity:t.entity,document_id:d.document_id,document_version:d.version,index_version:s.invoice_index.version,invoice:c,review_status:\"HUMAN_REVIEW_REQUIRED\"};\n}\nreturn [{json:{status:draft?\"INVOICE_REVIEW_DRAFT\":\"HOLD\",reason:draft?null:reason,draft,model_api_called:false,posted:false,payment_authorized:false,external_write_permitted:false}}];\n"
+      },
+      "id": "cb0a2689-7c2b-5d1b-bc66-18274c459154",
+      "name": "Validate Candidate and Draft",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1130,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic Fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic Fixture": {
+      "main": [
+        [
+          {
+            "node": "Validate Scope",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Scope": {
+      "main": [
+        [
+          {
+            "node": "Parse Source and Reconcile",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Source and Reconcile": {
+      "main": [
+        [
+          {
+            "node": "Validate Candidate and Draft",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "versionId": "bd695a06-02f0-5397-b306-b239a89e9ae6"
+}

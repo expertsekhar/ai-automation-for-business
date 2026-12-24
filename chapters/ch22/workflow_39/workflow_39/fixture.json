@@ -1,0 +1,240 @@
+{
+  "trusted": {
+    "tenant": "ACME",
+    "entity": "US01",
+    "as_of": "2027-02-05T09:00:00Z",
+    "role": "EXPENSE_REVIEWER",
+    "active": true,
+    "expires": "2027-02-05T10:00:00Z"
+  },
+  "policy": {
+    "tenant": "ACME",
+    "entity": "US01",
+    "id": "EXP-POL-01",
+    "version": 1,
+    "status": "APPROVED",
+    "limits_minor": {
+      "MEAL": 5000,
+      "HOTEL": 20000,
+      "TRANSPORT": 10000
+    },
+    "submission_days": 30
+  },
+  "snapshot": {
+    "tenant": "ACME",
+    "entity": "US01",
+    "snapshot_id": "EXP-SNAP-201",
+    "version": 2,
+    "as_of": "2027-02-05T08:55:00Z",
+    "currency": "USD",
+    "claims": [
+      {
+        "tenant": "ACME",
+        "entity": "US01",
+        "claim_id": "EXP-01",
+        "source_ref": "CLAIM-01",
+        "version": 1,
+        "employee_ref": "EMP-01",
+        "category": "MEAL",
+        "amount_minor": 4500,
+        "currency": "USD",
+        "expense_date": "2027-01-24",
+        "submitted_date": "2027-01-25",
+        "status": "SUBMITTED",
+        "receipt": {
+          "reference": "REC-01",
+          "currency": "USD",
+          "amount_minor": 4500,
+          "date": "2027-01-24",
+          "merchant_id": "M-01",
+          "status": "SOURCE_VERIFIED",
+          "version": 1
+        }
+      },
+      {
+        "tenant": "ACME",
+        "entity": "US01",
+        "claim_id": "EXP-02",
+        "source_ref": "CLAIM-02",
+        "version": 1,
+        "employee_ref": "EMP-02",
+        "category": "HOTEL",
+        "amount_minor": 24000,
+        "currency": "USD",
+        "expense_date": "2027-01-24",
+        "submitted_date": "2027-01-25",
+        "status": "SUBMITTED",
+        "receipt": {
+          "reference": "REC-02",
+          "currency": "USD",
+          "amount_minor": 24000,
+          "date": "2027-01-24",
+          "merchant_id": "M-02",
+          "status": "SOURCE_VERIFIED",
+          "version": 1
+        }
+      },
+      {
+        "tenant": "ACME",
+        "entity": "US01",
+        "claim_id": "EXP-03",
+        "source_ref": "CLAIM-03",
+        "version": 1,
+        "employee_ref": "EMP-03",
+        "category": "TRANSPORT",
+        "amount_minor": 6000,
+        "currency": "USD",
+        "expense_date": "2027-01-24",
+        "submitted_date": "2027-01-25",
+        "status": "SUBMITTED",
+        "receipt": null
+      },
+      {
+        "tenant": "ACME",
+        "entity": "US01",
+        "claim_id": "EXP-04",
+        "source_ref": "CLAIM-04",
+        "version": 1,
+        "employee_ref": "EMP-04",
+        "category": "MEAL",
+        "amount_minor": 4000,
+        "currency": "USD",
+        "expense_date": "2027-01-24",
+        "submitted_date": "2027-01-25",
+        "status": "SUBMITTED",
+        "receipt": {
+          "reference": "REC-04",
+          "currency": "USD",
+          "amount_minor": 4000,
+          "date": "2027-01-24",
+          "merchant_id": "M-04",
+          "status": "SOURCE_VERIFIED",
+          "version": 1
+        }
+      },
+      {
+        "tenant": "ACME",
+        "entity": "US01",
+        "claim_id": "EXP-05",
+        "source_ref": "CLAIM-05",
+        "version": 1,
+        "employee_ref": "EMP-05",
+        "category": "MEAL",
+        "amount_minor": 4000,
+        "currency": "USD",
+        "expense_date": "2027-01-24",
+        "submitted_date": "2027-01-25",
+        "status": "SUBMITTED",
+        "receipt": {
+          "reference": "REC-04",
+          "currency": "USD",
+          "amount_minor": 4000,
+          "date": "2027-01-24",
+          "merchant_id": "M-04",
+          "status": "SOURCE_VERIFIED",
+          "version": 1
+        }
+      },
+      {
+        "tenant": "ACME",
+        "entity": "US01",
+        "claim_id": "EXP-06",
+        "source_ref": "CLAIM-06",
+        "version": 1,
+        "employee_ref": "EMP-06",
+        "category": "HOTEL",
+        "amount_minor": 18000,
+        "currency": "USD",
+        "expense_date": "2027-01-24",
+        "submitted_date": "2027-01-25",
+        "status": "SUBMITTED",
+        "receipt": {
+          "reference": "REC-06",
+          "currency": "USD",
+          "amount_minor": 17000,
+          "date": "2027-01-24",
+          "merchant_id": "M-06",
+          "status": "SOURCE_VERIFIED",
+          "version": 1
+        }
+      },
+      {
+        "tenant": "ACME",
+        "entity": "US01",
+        "claim_id": "EXP-07",
+        "source_ref": "CLAIM-07",
+        "version": 1,
+        "employee_ref": "EMP-07",
+        "category": "TRANSPORT",
+        "amount_minor": 8500,
+        "currency": "USD",
+        "expense_date": "2027-01-24",
+        "submitted_date": "2027-01-25",
+        "status": "SUBMITTED",
+        "receipt": {
+          "reference": "REC-HIST-01",
+          "currency": "USD",
+          "amount_minor": 8500,
+          "date": "2027-01-24",
+          "merchant_id": "M-07",
+          "status": "SOURCE_VERIFIED",
+          "version": 1
+        }
+      },
+      {
+        "tenant": "ACME",
+        "entity": "US01",
+        "claim_id": "EXP-08",
+        "source_ref": "CLAIM-08",
+        "version": 1,
+        "employee_ref": "EMP-08",
+        "category": "MEAL",
+        "amount_minor": 4800,
+        "currency": "USD",
+        "expense_date": "2026-12-01",
+        "submitted_date": "2027-01-31",
+        "status": "SUBMITTED",
+        "receipt": {
+          "reference": "REC-08",
+          "currency": "USD",
+          "amount_minor": 4800,
+          "date": "2026-12-01",
+          "merchant_id": "M-08",
+          "status": "SOURCE_VERIFIED",
+          "version": 1
+        }
+      },
+      {
+        "tenant": "ACME",
+        "entity": "US01",
+        "claim_id": "EXP-09",
+        "source_ref": "CLAIM-09",
+        "version": 1,
+        "employee_ref": "EMP-09",
+        "category": "HOTEL",
+        "amount_minor": 19500,
+        "currency": "USD",
+        "expense_date": "2027-01-24",
+        "submitted_date": "2027-01-25",
+        "status": "SUBMITTED",
+        "receipt": {
+          "reference": "REC-09",
+          "currency": "USD",
+          "amount_minor": 19500,
+          "date": "2027-01-24",
+          "merchant_id": "M-09",
+          "status": "SOURCE_VERIFIED",
+          "version": 1
+        }
+      }
+    ],
+    "history": [
+      {
+        "reference": "REC-HIST-01",
+        "status": "REVIEWED_PRIOR_CLAIM",
+        "source_ref": "HIST-CLAIM-01",
+        "version": 1
+      }
+    ]
+  }
+}

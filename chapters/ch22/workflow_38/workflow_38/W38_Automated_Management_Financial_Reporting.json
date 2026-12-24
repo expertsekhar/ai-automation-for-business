@@ -1,0 +1,124 @@
+{
+  "name": "Workflow 38: Automated Management Financial Reporting (simulation)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "043a9a83-6b94-560e-b9a1-66b389547c20",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        250,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{json:{\n  \"trusted\": {\n    \"tenant\": \"ACME\",\n    \"entity\": \"US01\",\n    \"as_of\": \"2027-02-05T09:00:00Z\",\n    \"role\": \"FINANCE_REPORT_REVIEWER\",\n    \"active\": true,\n    \"expires\": \"2027-02-05T10:00:00Z\"\n  },\n  \"policy\": {\n    \"tenant\": \"ACME\",\n    \"entity\": \"US01\",\n    \"id\": \"MIS-POL-01\",\n    \"version\": 1,\n    \"status\": \"APPROVED\",\n    \"material_minor\": 200000,\n    \"categories\": [\n      {\n        \"id\": \"REV\",\n        \"kind\": \"REVENUE\"\n      },\n      {\n        \"id\": \"COGS\",\n        \"kind\": \"EXPENSE\"\n      },\n      {\n        \"id\": \"PAYROLL\",\n        \"kind\": \"EXPENSE\"\n      },\n      {\n        \"id\": \"OPS\",\n        \"kind\": \"EXPENSE\"\n      },\n      {\n        \"id\": \"TRAVEL\",\n        \"kind\": \"EXPENSE\"\n      }\n    ]\n  },\n  \"snapshot\": {\n    \"tenant\": \"ACME\",\n    \"entity\": \"US01\",\n    \"snapshot_id\": \"MIS-SNAP-101\",\n    \"version\": 3,\n    \"as_of\": \"2027-02-05T08:55:00Z\",\n    \"period\": \"2027-01\",\n    \"period_start\": \"2027-01-01\",\n    \"period_end\": \"2027-01-31\",\n    \"close_status\": \"CLOSED_RECONCILED\",\n    \"currency\": \"USD\",\n    \"basis\": \"MANAGEMENT_PL\",\n    \"budget_version\": 2,\n    \"actuals\": [\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"US01\",\n        \"row_id\": \"GL-01\",\n        \"source_ref\": \"GL-REF-01\",\n        \"version\": 1,\n        \"category\": \"REV\",\n        \"period\": \"2027-01\",\n        \"currency\": \"USD\",\n        \"amount_minor\": 7000000,\n        \"status\": \"POSTED\"\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"US01\",\n        \"row_id\": \"GL-02\",\n        \"source_ref\": \"GL-REF-02\",\n        \"version\": 1,\n        \"category\": \"REV\",\n        \"period\": \"2027-01\",\n        \"currency\": \"USD\",\n        \"amount_minor\": 5000000,\n        \"status\": \"POSTED\"\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"US01\",\n        \"row_id\": \"GL-03\",\n        \"source_ref\": \"GL-REF-03\",\n        \"version\": 1,\n        \"category\": \"COGS\",\n        \"period\": \"2027-01\",\n        \"currency\": \"USD\",\n        \"amount_minor\": 4000000,\n        \"status\": \"POSTED\"\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"US01\",\n        \"row_id\": \"GL-04\",\n        \"source_ref\": \"GL-REF-04\",\n        \"version\": 1,\n        \"category\": \"COGS\",\n        \"period\": \"2027-01\",\n        \"currency\": \"USD\",\n        \"amount_minor\": 2500000,\n        \"status\": \"POSTED\"\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"US01\",\n        \"row_id\": \"GL-05\",\n        \"source_ref\": \"GL-REF-05\",\n        \"version\": 1,\n        \"category\": \"PAYROLL\",\n        \"period\": \"2027-01\",\n        \"currency\": \"USD\",\n        \"amount_minor\": 1800000,\n        \"status\": \"POSTED\"\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"US01\",\n        \"row_id\": \"GL-06\",\n        \"source_ref\": \"GL-REF-06\",\n        \"version\": 1,\n        \"category\": \"PAYROLL\",\n        \"period\": \"2027-01\",\n        \"currency\": \"USD\",\n        \"amount_minor\": 1000000,\n        \"status\": \"POSTED\"\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"US01\",\n        \"row_id\": \"GL-07\",\n        \"source_ref\": \"GL-REF-07\",\n        \"version\": 1,\n        \"category\": \"OPS\",\n        \"period\": \"2027-01\",\n        \"currency\": \"USD\",\n        \"amount_minor\": 800000,\n        \"status\": \"POSTED\"\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"US01\",\n        \"row_id\": \"GL-08\",\n        \"source_ref\": \"GL-REF-08\",\n        \"version\": 1,\n        \"category\": \"OPS\",\n        \"period\": \"2027-01\",\n        \"currency\": \"USD\",\n        \"amount_minor\": 400000,\n        \"status\": \"POSTED\"\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"US01\",\n        \"row_id\": \"GL-09\",\n        \"source_ref\": \"GL-REF-09\",\n        \"version\": 1,\n        \"category\": \"TRAVEL\",\n        \"period\": \"2027-01\",\n        \"currency\": \"USD\",\n        \"amount_minor\": 100000,\n        \"status\": \"POSTED\"\n      }\n    ],\n    \"budget\": [\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"US01\",\n        \"row_id\": \"BUD-REV\",\n        \"source_ref\": \"BUD-REF-REV\",\n        \"version\": 1,\n        \"category\": \"REV\",\n        \"period\": \"2027-01\",\n        \"currency\": \"USD\",\n        \"amount_minor\": 11000000,\n        \"status\": \"APPROVED\"\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"US01\",\n        \"row_id\": \"BUD-COGS\",\n        \"source_ref\": \"BUD-REF-COGS\",\n        \"version\": 1,\n        \"category\": \"COGS\",\n        \"period\": \"2027-01\",\n        \"currency\": \"USD\",\n        \"amount_minor\": 6000000,\n        \"status\": \"APPROVED\"\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"US01\",\n        \"row_id\": \"BUD-PAYROLL\",\n        \"source_ref\": \"BUD-REF-PAYROLL\",\n        \"version\": 1,\n        \"category\": \"PAYROLL\",\n        \"period\": \"2027-01\",\n        \"currency\": \"USD\",\n        \"amount_minor\": 2700000,\n        \"status\": \"APPROVED\"\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"US01\",\n        \"row_id\": \"BUD-OPS\",\n        \"source_ref\": \"BUD-REF-OPS\",\n        \"version\": 1,\n        \"category\": \"OPS\",\n        \"period\": \"2027-01\",\n        \"currency\": \"USD\",\n        \"amount_minor\": 1000000,\n        \"status\": \"APPROVED\"\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"US01\",\n        \"row_id\": \"BUD-TRAVEL\",\n        \"source_ref\": \"BUD-REF-TRAVEL\",\n        \"version\": 1,\n        \"category\": \"TRAVEL\",\n        \"period\": \"2027-01\",\n        \"currency\": \"USD\",\n        \"amount_minor\": 0,\n        \"status\": \"APPROVED\"\n      }\n    ],\n    \"control\": {\n      \"actual_count\": 9,\n      \"actual_revenue_minor\": 12000000,\n      \"actual_expense_minor\": 10600000,\n      \"budget_count\": 5,\n      \"budget_revenue_minor\": 11000000,\n      \"budget_expense_minor\": 9700000\n    }\n  },\n  \"mock_model\": {\n    \"observations\": [\n      {\n        \"category\": \"REV\",\n        \"variance_minor\": 1000000,\n        \"direction\": \"FAVORABLE\",\n        \"reason\": \"MATERIAL\"\n      },\n      {\n        \"category\": \"COGS\",\n        \"variance_minor\": 500000,\n        \"direction\": \"UNFAVORABLE\",\n        \"reason\": \"MATERIAL\"\n      },\n      {\n        \"category\": \"OPS\",\n        \"variance_minor\": 200000,\n        \"direction\": \"UNFAVORABLE\",\n        \"reason\": \"MATERIAL\"\n      },\n      {\n        \"category\": \"TRAVEL\",\n        \"variance_minor\": 100000,\n        \"direction\": \"UNFAVORABLE\",\n        \"reason\": \"ZERO_BUDGET\"\n      }\n    ]\n  }\n}}];"
+      },
+      "id": "bb6096ff-e944-5085-8c22-e130facd7662",
+      "name": "Synthetic Fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        470,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const s=structuredClone($input.first().json);\nconst obj=x=>x!==null&&typeof x===\"object\"&&!Array.isArray(x);\nconst id=x=>typeof x===\"string\"&&/^[A-Z0-9-]{1,50}$/.test(x);\nconst int=x=>Number.isSafeInteger(x)&&x>=0&&x<=1000000000;\nconst pos=x=>int(x)&&x>0;\nconst iso=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().replace(\".000Z\",\"Z\")===x;\nconst date=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x)&&iso(x+\"T00:00:00Z\");\nconst keys=(x,allowed)=>obj(x)&&Object.keys(x).length===allowed.length&&allowed.every(k=>Object.hasOwn(x,k));\nconst canonical=x=>Array.isArray(x)?x.map(canonical):obj(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])])):x;\nconst same=(a,b)=>JSON.stringify(canonical(a))===JSON.stringify(canonical(b));\nconst emit=()=>[{json:s}];\nconst hold=r=>{s.status=\"HOLD\";s.reason=r;return emit();};\nconst scope=(x,t)=>obj(x)&&x.tenant===t.tenant&&x.entity===t.entity;\nconst goodContext=(t,role)=>obj(t)&&id(t.tenant)&&id(t.entity)&&iso(t.as_of)&&t.role===role&&t.active===true&&iso(t.expires)&&t.expires>t.as_of;\nconst invkey=(supplier,no)=>supplier+\":\"+no;\n\ns.status=\"PENDING\";s.reason=null;\nconst t=s.trusted,p=s.policy,b=s.snapshot;\nif(!goodContext(t,\"FINANCE_REPORT_REVIEWER\"))return hold(\"session_invalid\");\nconst expected=[{id:\"REV\",kind:\"REVENUE\"},{id:\"COGS\",kind:\"EXPENSE\"},{id:\"PAYROLL\",kind:\"EXPENSE\"},{id:\"OPS\",kind:\"EXPENSE\"},{id:\"TRAVEL\",kind:\"EXPENSE\"}];\nif(!scope(p,t)||!id(p.id)||!pos(p.version)||p.status!==\"APPROVED\"||p.material_minor!==200000||!same(p.categories,expected))return hold(\"policy_invalid\");\nif(!scope(b,t)||!id(b.snapshot_id)||!pos(b.version)||!iso(b.as_of)||Date.parse(b.as_of)>Date.parse(t.as_of)||Date.parse(t.as_of)-Date.parse(b.as_of)>600000)return hold(\"snapshot_invalid_or_stale\");\nif(b.period!==\"2027-01\"||b.period_start!==\"2027-01-01\"||b.period_end!==\"2027-01-31\"||b.period_end>=b.as_of.slice(0,10)||b.close_status!==\"CLOSED_RECONCILED\"||b.currency!==\"USD\"||b.basis!==\"MANAGEMENT_PL\"||!pos(b.budget_version))return hold(\"period_or_basis_invalid\");\nconst allowed=new Set(p.categories.map(x=>x.id));\nfor(const [rows,status] of [[b.actuals,\"POSTED\"],[b.budget,\"APPROVED\"]]){\n if(!Array.isArray(rows)||rows.length>100||rows.some(r=>!scope(r,t)||!id(r.row_id)||!id(r.source_ref)||!pos(r.version)||!allowed.has(r.category)||r.period!==b.period||r.currency!==b.currency||!int(r.amount_minor)||r.status!==status))return hold(\"row_invalid\");\n}\nconst all=[...b.actuals,...b.budget];\nfor(const k of [\"row_id\",\"source_ref\"])if(new Set(all.map(r=>r[k])).size!==all.length)return hold(\"duplicate_source\");\nif(b.budget.length!==p.categories.length||new Set(b.budget.map(r=>r.category)).size!==p.categories.length)return hold(\"budget_category_coverage\");\nif(!obj(b.control)||!keys(b.control,[\"actual_count\",\"actual_revenue_minor\",\"actual_expense_minor\",\"budget_count\",\"budget_revenue_minor\",\"budget_expense_minor\"])||Object.values(b.control).some(x=>!int(x)))return hold(\"control_invalid\");\nreturn emit();\n"
+      },
+      "id": "7c4630c9-bff6-55b5-ade6-4192ae24d38f",
+      "name": "Authorize Report Snapshot",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        690,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const s=structuredClone($input.first().json);\nconst obj=x=>x!==null&&typeof x===\"object\"&&!Array.isArray(x);\nconst id=x=>typeof x===\"string\"&&/^[A-Z0-9-]{1,50}$/.test(x);\nconst int=x=>Number.isSafeInteger(x)&&x>=0&&x<=1000000000;\nconst pos=x=>int(x)&&x>0;\nconst iso=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().replace(\".000Z\",\"Z\")===x;\nconst date=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x)&&iso(x+\"T00:00:00Z\");\nconst keys=(x,allowed)=>obj(x)&&Object.keys(x).length===allowed.length&&allowed.every(k=>Object.hasOwn(x,k));\nconst canonical=x=>Array.isArray(x)?x.map(canonical):obj(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])])):x;\nconst same=(a,b)=>JSON.stringify(canonical(a))===JSON.stringify(canonical(b));\nconst emit=()=>[{json:s}];\nconst hold=r=>{s.status=\"HOLD\";s.reason=r;return emit();};\nconst scope=(x,t)=>obj(x)&&x.tenant===t.tenant&&x.entity===t.entity;\nconst goodContext=(t,role)=>obj(t)&&id(t.tenant)&&id(t.entity)&&iso(t.as_of)&&t.role===role&&t.active===true&&iso(t.expires)&&t.expires>t.as_of;\nconst invkey=(supplier,no)=>supplier+\":\"+no;\n\nif(s.status!==\"PENDING\")return emit();\nconst {snapshot:b,policy:p}=s;\nconst sum=(rows,cat)=>rows.filter(r=>r.category===cat).reduce((n,r)=>n+r.amount_minor,0);\nconst rows=p.categories.map(c=>{\n const a=sum(b.actuals,c.id),v=sum(b.budget,c.id),delta=a-v;\n const direction=delta===0?\"NEUTRAL\":(c.kind===\"REVENUE\"?delta>0:delta<0)?\"FAVORABLE\":\"UNFAVORABLE\";\n const reason=v===0&&a!==0?\"ZERO_BUDGET\":Math.abs(delta)>=p.material_minor?\"MATERIAL\":null;\n return {category:c.id,kind:c.kind,actual_minor:a,budget_minor:v,variance_minor:delta,variance_bps:v===0?null:Math.round(delta*10000/v),direction,flag:reason,actual_refs:b.actuals.filter(r=>r.category===c.id).map(r=>({source_ref:r.source_ref,version:r.version})),budget_ref:b.budget.find(r=>r.category===c.id).source_ref};\n});\nconst totals={actual_count:b.actuals.length,budget_count:b.budget.length,actual_revenue_minor:rows.filter(r=>r.kind===\"REVENUE\").reduce((n,r)=>n+r.actual_minor,0),actual_expense_minor:rows.filter(r=>r.kind===\"EXPENSE\").reduce((n,r)=>n+r.actual_minor,0),budget_revenue_minor:rows.filter(r=>r.kind===\"REVENUE\").reduce((n,r)=>n+r.budget_minor,0),budget_expense_minor:rows.filter(r=>r.kind===\"EXPENSE\").reduce((n,r)=>n+r.budget_minor,0)};\nif(Object.values(totals).some(v=>!int(v)))return hold(\"aggregate_bound\");\nif(!same(totals,b.control))return hold(\"control_reconciliation_failed\");\nconst ap=totals.actual_revenue_minor-totals.actual_expense_minor,bp=totals.budget_revenue_minor-totals.budget_expense_minor;\nconst profit={actual_minor:ap,budget_minor:bp,variance_minor:ap-bp};\ns.plan={rows,totals,profit,observations:rows.filter(r=>r.flag!==null).map(r=>({category:r.category,variance_minor:r.variance_minor,direction:r.direction,reason:r.flag}))};\nreturn emit();\n"
+      },
+      "id": "d25e2ac9-f997-5da7-9b82-ecda2112b8ba",
+      "name": "Reconcile and Calculate",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        910,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const s=structuredClone($input.first().json);\nconst obj=x=>x!==null&&typeof x===\"object\"&&!Array.isArray(x);\nconst id=x=>typeof x===\"string\"&&/^[A-Z0-9-]{1,50}$/.test(x);\nconst int=x=>Number.isSafeInteger(x)&&x>=0&&x<=1000000000;\nconst pos=x=>int(x)&&x>0;\nconst iso=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().replace(\".000Z\",\"Z\")===x;\nconst date=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x)&&iso(x+\"T00:00:00Z\");\nconst keys=(x,allowed)=>obj(x)&&Object.keys(x).length===allowed.length&&allowed.every(k=>Object.hasOwn(x,k));\nconst canonical=x=>Array.isArray(x)?x.map(canonical):obj(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])])):x;\nconst same=(a,b)=>JSON.stringify(canonical(a))===JSON.stringify(canonical(b));\nconst emit=()=>[{json:s}];\nconst hold=r=>{s.status=\"HOLD\";s.reason=r;return emit();};\nconst scope=(x,t)=>obj(x)&&x.tenant===t.tenant&&x.entity===t.entity;\nconst goodContext=(t,role)=>obj(t)&&id(t.tenant)&&id(t.entity)&&iso(t.as_of)&&t.role===role&&t.active===true&&iso(t.expires)&&t.expires>t.as_of;\nconst invkey=(supplier,no)=>supplier+\":\"+no;\n\nlet reason=s.reason,report=null;\nif(s.status===\"PENDING\"){\n if(!same(s.mock_model,{observations:s.plan.observations}))reason=\"model_output_rejected\";\n else report={tenant:s.trusted.tenant,entity:s.trusted.entity,as_of:s.trusted.as_of,snapshot_id:s.snapshot.snapshot_id,snapshot_version:s.snapshot.version,policy_id:s.policy.id,policy_version:s.policy.version,period:s.snapshot.period,budget_version:s.snapshot.budget_version,currency:s.snapshot.currency,basis:s.snapshot.basis,...s.plan,review_status:\"HUMAN_REVIEW_REQUIRED\"};\n}\nreturn [{json:{status:report?\"MANAGEMENT_REPORT_DRAFT\":\"HOLD\",reason:report?null:reason,report,model_api_called:false,report_published:false,journal_posted:false,external_write_permitted:false}}];\n"
+      },
+      "id": "6a3d8857-fa58-58f0-9ebd-25bc6cbb25b1",
+      "name": "Validate Mock and Render",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1130,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic Fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic Fixture": {
+      "main": [
+        [
+          {
+            "node": "Authorize Report Snapshot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Authorize Report Snapshot": {
+      "main": [
+        [
+          {
+            "node": "Reconcile and Calculate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reconcile and Calculate": {
+      "main": [
+        [
+          {
+            "node": "Validate Mock and Render",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "versionId": "bf9de775-a741-5138-bef4-6726007011a9"
+}

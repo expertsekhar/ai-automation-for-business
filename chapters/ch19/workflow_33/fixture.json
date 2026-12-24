@@ -1,0 +1,132 @@
+{
+  "trusted": {
+    "tenant": "ACME",
+    "entity": "US01",
+    "as_of": "2027-01-18T09:00:00Z",
+    "role": "AP_REVIEWER",
+    "active": true,
+    "expires": "2027-01-18T10:00:00Z"
+  },
+  "reviewed_invoice": {
+    "tenant": "ACME",
+    "entity": "US01",
+    "review_id": "REV-0042",
+    "review_version": 1,
+    "status": "HUMAN_REVIEWED",
+    "document_id": "DOC-0042",
+    "document_version": 1,
+    "invoice": {
+      "invoice_no": "INV-2027-0042",
+      "supplier_id": "SUP-101",
+      "po_id": "PO-2027-0100",
+      "invoice_date": "2027-01-17",
+      "currency": "USD",
+      "lines": [
+        {
+          "po_line": "10",
+          "sku": "WIDGET-A",
+          "uom": "EA",
+          "qty": 8,
+          "unit_minor": 2500,
+          "net_minor": 20000,
+          "source_line": 6
+        },
+        {
+          "po_line": "20",
+          "sku": "WIDGET-B",
+          "uom": "EA",
+          "qty": 2,
+          "unit_minor": 4000,
+          "net_minor": 8000,
+          "source_line": 7
+        }
+      ],
+      "subtotal_minor": 28000,
+      "tax_minor": 0,
+      "total_minor": 28000
+    }
+  },
+  "snapshot": {
+    "tenant": "ACME",
+    "entity": "US01",
+    "snapshot_id": "SNAP-100",
+    "version": 13,
+    "as_of": "2027-01-18T08:55:00Z",
+    "po": {
+      "tenant": "ACME",
+      "entity": "US01",
+      "po_id": "PO-2027-0100",
+      "version": 3,
+      "supplier_id": "SUP-101",
+      "currency": "USD",
+      "status": "OPEN_APPROVED",
+      "lines": [
+        {
+          "po_line": "10",
+          "sku": "WIDGET-A",
+          "uom": "EA",
+          "ordered_qty": 12,
+          "unit_minor": 2500,
+          "prior_invoiced_qty": 2
+        },
+        {
+          "po_line": "20",
+          "sku": "WIDGET-B",
+          "uom": "EA",
+          "ordered_qty": 5,
+          "unit_minor": 4000,
+          "prior_invoiced_qty": 1
+        }
+      ]
+    },
+    "receipts": [
+      {
+        "tenant": "ACME",
+        "entity": "US01",
+        "receipt_id": "GR-001",
+        "po_id": "PO-2027-0100",
+        "po_line": "10",
+        "sku": "WIDGET-A",
+        "uom": "EA",
+        "qty": 6,
+        "status": "ACCEPTED"
+      },
+      {
+        "tenant": "ACME",
+        "entity": "US01",
+        "receipt_id": "GR-002",
+        "po_id": "PO-2027-0100",
+        "po_line": "10",
+        "sku": "WIDGET-A",
+        "uom": "EA",
+        "qty": 4,
+        "status": "ACCEPTED"
+      },
+      {
+        "tenant": "ACME",
+        "entity": "US01",
+        "receipt_id": "GR-002",
+        "po_id": "PO-2027-0100",
+        "po_line": "20",
+        "sku": "WIDGET-B",
+        "uom": "EA",
+        "qty": 3,
+        "status": "ACCEPTED"
+      },
+      {
+        "tenant": "ACME",
+        "entity": "US01",
+        "receipt_id": "GR-003",
+        "po_id": "PO-2027-0100",
+        "po_line": "20",
+        "sku": "WIDGET-B",
+        "uom": "EA",
+        "qty": 1,
+        "status": "REJECTED"
+      }
+    ],
+    "invoice_keys": [
+      "SUP-101:INV-2027-0041"
+    ]
+  }
+}

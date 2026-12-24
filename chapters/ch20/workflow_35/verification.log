@@ -1,0 +1,255 @@
+PASS inactive graph
+PASS baseline review draft
+PASS raw receipts and outflows
+PASS week boundaries
+PASS scenario closing balances
+PASS minimums and dates
+PASS versioned scope and provenance
+PASS deterministic repeat
+PASS input ordering independent
+PASS integer floor rounding
+PASS first date inclusive
+PASS last date inclusive
+PASS negative opening not allowed in this contract
+PASS zero events yields flat opening and no flags
+PASS exact buffer not flagged when all equal
+PASS inactive reviewer
+PASS role mismatch
+PASS expired session
+PASS wrong policy scope
+PASS unapproved policy
+PASS wrong horizon
+PASS entirely different bps
+PASS invalid buffer
+PASS snapshot tenant mismatch
+PASS stale snapshot
+PASS future snapshot
+PASS snapshot 10 minutes allowed
+PASS unreconciled opening
+PASS opening cutoff mismatch
+PASS malformed event array
+PASS snapshot unsupported currency
+PASS event scope mismatch
+PASS event duplicate id
+PASS event duplicate source ref
+PASS event before opening
+PASS event beyond horizon
+PASS invalid event calendar date
+PASS event zero amount
+PASS negative event amount
+PASS fractional minor units
+PASS unapproved input
+PASS ambiguous cash event type
+PASS unsupported event currency
+PASS aggregate beyond bound
+PASS mock wrong date
+PASS mock removes scenario
+PASS mock adds unsupported financial action
+PASS mock extra scenario fields
+PASS mock missing
+49 tests passed. No model API call, payment authorization, transfer or external write.
+{
+  "status": "FORECAST_REVIEW_DRAFT",
+  "reason": null,
+  "report": {
+    "tenant": "ACME",
+    "entity": "US01",
+    "snapshot_id": "CF-SNAP-120",
+    "snapshot_version": 4,
+    "opening_version": 2,
+    "cutoff": "2027-01-18T00:00:00Z",
+    "currency": "USD",
+    "policy_id": "CF-POL-01",
+    "policy_version": 2,
+    "buffer_minor": 100000,
+    "raw_weeks": [
+      {
+        "start": "2027-01-18",
+        "end": "2027-01-24",
+        "expected_receipts_minor": 400000,
+        "planned_outflows_minor": 350000,
+        "source_refs": [
+          "AP-100",
+          "AR-100"
+        ]
+      },
+      {
+        "start": "2027-01-25",
+        "end": "2027-01-31",
+        "expected_receipts_minor": 300000,
+        "planned_outflows_minor": 500000,
+        "source_refs": [
+          "AR-101",
+          "PAYROLL-100"
+        ]
+      },
+      {
+        "start": "2027-02-01",
+        "end": "2027-02-07",
+        "expected_receipts_minor": 250000,
+        "planned_outflows_minor": 250000,
+        "source_refs": [
+          "AP-101",
+          "AR-102"
+        ]
+      },
+      {
+        "start": "2027-02-08",
+        "end": "2027-02-14",
+        "expected_receipts_minor": 200000,
+        "planned_outflows_minor": 300000,
+        "source_refs": [
+          "AP-102",
+          "AR-103"
+        ]
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario": "DOWNSIDE",
+        "receipt_bps": 6000,
+        "weeks": [
+          {
+            "week_start": "2027-01-18",
+            "week_end": "2027-01-24",
+            "opening_minor": 500000,
+            "scenario_receipts_minor": 240000,
+            "planned_outflows_minor": 350000,
+            "closing_minor": 390000
+          },
+          {
+            "week_start": "2027-01-25",
+            "week_end": "2027-01-31",
+            "opening_minor": 390000,
+            "scenario_receipts_minor": 180000,
+            "planned_outflows_minor": 500000,
+            "closing_minor": 70000
+          },
+          {
+            "week_start": "2027-02-01",
+            "week_end": "2027-02-07",
+            "opening_minor": 70000,
+            "scenario_receipts_minor": 150000,
+            "planned_outflows_minor": 250000,
+            "closing_minor": -30000
+          },
+          {
+            "week_start": "2027-02-08",
+            "week_end": "2027-02-14",
+            "opening_minor": -30000,
+            "scenario_receipts_minor": 120000,
+            "planned_outflows_minor": 300000,
+            "closing_minor": -210000
+          }
+        ],
+        "min_closing_minor": -210000,
+        "first_below_buffer": "2027-01-31",
+        "first_negative": "2027-02-07"
+      },
+      {
+        "scenario": "BASE",
+        "receipt_bps": 8500,
+        "weeks": [
+          {
+            "week_start": "2027-01-18",
+            "week_end": "2027-01-24",
+            "opening_minor": 500000,
+            "scenario_receipts_minor": 340000,
+            "planned_outflows_minor": 350000,
+            "closing_minor": 490000
+          },
+          {
+            "week_start": "2027-01-25",
+            "week_end": "2027-01-31",
+            "opening_minor": 490000,
+            "scenario_receipts_minor": 255000,
+            "planned_outflows_minor": 500000,
+            "closing_minor": 245000
+          },
+          {
+            "week_start": "2027-02-01",
+            "week_end": "2027-02-07",
+            "opening_minor": 245000,
+            "scenario_receipts_minor": 212500,
+            "planned_outflows_minor": 250000,
+            "closing_minor": 207500
+          },
+          {
+            "week_start": "2027-02-08",
+            "week_end": "2027-02-14",
+            "opening_minor": 207500,
+            "scenario_receipts_minor": 170000,
+            "planned_outflows_minor": 300000,
+            "closing_minor": 77500
+          }
+        ],
+        "min_closing_minor": 77500,
+        "first_below_buffer": "2027-02-14",
+        "first_negative": null
+      },
+      {
+        "scenario": "UPSIDE",
+        "receipt_bps": 10000,
+        "weeks": [
+          {
+            "week_start": "2027-01-18",
+            "week_end": "2027-01-24",
+            "opening_minor": 500000,
+            "scenario_receipts_minor": 400000,
+            "planned_outflows_minor": 350000,
+            "closing_minor": 550000
+          },
+          {
+            "week_start": "2027-01-25",
+            "week_end": "2027-01-31",
+            "opening_minor": 550000,
+            "scenario_receipts_minor": 300000,
+            "planned_outflows_minor": 500000,
+            "closing_minor": 350000
+          },
+          {
+            "week_start": "2027-02-01",
+            "week_end": "2027-02-07",
+            "opening_minor": 350000,
+            "scenario_receipts_minor": 250000,
+            "planned_outflows_minor": 250000,
+            "closing_minor": 350000
+          },
+          {
+            "week_start": "2027-02-08",
+            "week_end": "2027-02-14",
+            "opening_minor": 350000,
+            "scenario_receipts_minor": 200000,
+            "planned_outflows_minor": 300000,
+            "closing_minor": 250000
+          }
+        ],
+        "min_closing_minor": 250000,
+        "first_below_buffer": null,
+        "first_negative": null
+      }
+    ],
+    "observations": [
+      {
+        "scenario": "DOWNSIDE",
+        "first_below_buffer": "2027-01-31",
+        "first_negative": "2027-02-07"
+      },
+      {
+        "scenario": "BASE",
+        "first_below_buffer": "2027-02-14",
+        "first_negative": null
+      },
+      {
+        "scenario": "UPSIDE",
+        "first_below_buffer": null,
+        "first_negative": null
+      }
+    ],
+    "review_status": "TREASURY_REVIEW_REQUIRED"
+  },
+  "model_api_called": false,
+  "transaction_executed": false,
+  "payment_authorized": false,
+  "external_write_permitted": false
+}

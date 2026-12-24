@@ -1,0 +1,124 @@
+{
+  "name": "Workflow 39: Expense Validation and Anomaly Detection (simulation)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "4b7b96a9-72f0-5213-8f30-473e2a45dfde",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        250,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{json:{\n  \"trusted\": {\n    \"tenant\": \"ACME\",\n    \"entity\": \"US01\",\n    \"as_of\": \"2027-02-05T09:00:00Z\",\n    \"role\": \"EXPENSE_REVIEWER\",\n    \"active\": true,\n    \"expires\": \"2027-02-05T10:00:00Z\"\n  },\n  \"policy\": {\n    \"tenant\": \"ACME\",\n    \"entity\": \"US01\",\n    \"id\": \"EXP-POL-01\",\n    \"version\": 1,\n    \"status\": \"APPROVED\",\n    \"limits_minor\": {\n      \"MEAL\": 5000,\n      \"HOTEL\": 20000,\n      \"TRANSPORT\": 10000\n    },\n    \"submission_days\": 30\n  },\n  \"snapshot\": {\n    \"tenant\": \"ACME\",\n    \"entity\": \"US01\",\n    \"snapshot_id\": \"EXP-SNAP-201\",\n    \"version\": 2,\n    \"as_of\": \"2027-02-05T08:55:00Z\",\n    \"currency\": \"USD\",\n    \"claims\": [\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"US01\",\n        \"claim_id\": \"EXP-01\",\n        \"source_ref\": \"CLAIM-01\",\n        \"version\": 1,\n        \"employee_ref\": \"EMP-01\",\n        \"category\": \"MEAL\",\n        \"amount_minor\": 4500,\n        \"currency\": \"USD\",\n        \"expense_date\": \"2027-01-24\",\n        \"submitted_date\": \"2027-01-25\",\n        \"status\": \"SUBMITTED\",\n        \"receipt\": {\n          \"reference\": \"REC-01\",\n          \"currency\": \"USD\",\n          \"amount_minor\": 4500,\n          \"date\": \"2027-01-24\",\n          \"merchant_id\": \"M-01\",\n          \"status\": \"SOURCE_VERIFIED\",\n          \"version\": 1\n        }\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"US01\",\n        \"claim_id\": \"EXP-02\",\n        \"source_ref\": \"CLAIM-02\",\n        \"version\": 1,\n        \"employee_ref\": \"EMP-02\",\n        \"category\": \"HOTEL\",\n        \"amount_minor\": 24000,\n        \"currency\": \"USD\",\n        \"expense_date\": \"2027-01-24\",\n        \"submitted_date\": \"2027-01-25\",\n        \"status\": \"SUBMITTED\",\n        \"receipt\": {\n          \"reference\": \"REC-02\",\n          \"currency\": \"USD\",\n          \"amount_minor\": 24000,\n          \"date\": \"2027-01-24\",\n          \"merchant_id\": \"M-02\",\n          \"status\": \"SOURCE_VERIFIED\",\n          \"version\": 1\n        }\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"US01\",\n        \"claim_id\": \"EXP-03\",\n        \"source_ref\": \"CLAIM-03\",\n        \"version\": 1,\n        \"employee_ref\": \"EMP-03\",\n        \"category\": \"TRANSPORT\",\n        \"amount_minor\": 6000,\n        \"currency\": \"USD\",\n        \"expense_date\": \"2027-01-24\",\n        \"submitted_date\": \"2027-01-25\",\n        \"status\": \"SUBMITTED\",\n        \"receipt\": null\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"US01\",\n        \"claim_id\": \"EXP-04\",\n        \"source_ref\": \"CLAIM-04\",\n        \"version\": 1,\n        \"employee_ref\": \"EMP-04\",\n        \"category\": \"MEAL\",\n        \"amount_minor\": 4000,\n        \"currency\": \"USD\",\n        \"expense_date\": \"2027-01-24\",\n        \"submitted_date\": \"2027-01-25\",\n        \"status\": \"SUBMITTED\",\n        \"receipt\": {\n          \"reference\": \"REC-04\",\n          \"currency\": \"USD\",\n          \"amount_minor\": 4000,\n          \"date\": \"2027-01-24\",\n          \"merchant_id\": \"M-04\",\n          \"status\": \"SOURCE_VERIFIED\",\n          \"version\": 1\n        }\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"US01\",\n        \"claim_id\": \"EXP-05\",\n        \"source_ref\": \"CLAIM-05\",\n        \"version\": 1,\n        \"employee_ref\": \"EMP-05\",\n        \"category\": \"MEAL\",\n        \"amount_minor\": 4000,\n        \"currency\": \"USD\",\n        \"expense_date\": \"2027-01-24\",\n        \"submitted_date\": \"2027-01-25\",\n        \"status\": \"SUBMITTED\",\n        \"receipt\": {\n          \"reference\": \"REC-04\",\n          \"currency\": \"USD\",\n          \"amount_minor\": 4000,\n          \"date\": \"2027-01-24\",\n          \"merchant_id\": \"M-04\",\n          \"status\": \"SOURCE_VERIFIED\",\n          \"version\": 1\n        }\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"US01\",\n        \"claim_id\": \"EXP-06\",\n        \"source_ref\": \"CLAIM-06\",\n        \"version\": 1,\n        \"employee_ref\": \"EMP-06\",\n        \"category\": \"HOTEL\",\n        \"amount_minor\": 18000,\n        \"currency\": \"USD\",\n        \"expense_date\": \"2027-01-24\",\n        \"submitted_date\": \"2027-01-25\",\n        \"status\": \"SUBMITTED\",\n        \"receipt\": {\n          \"reference\": \"REC-06\",\n          \"currency\": \"USD\",\n          \"amount_minor\": 17000,\n          \"date\": \"2027-01-24\",\n          \"merchant_id\": \"M-06\",\n          \"status\": \"SOURCE_VERIFIED\",\n          \"version\": 1\n        }\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"US01\",\n        \"claim_id\": \"EXP-07\",\n        \"source_ref\": \"CLAIM-07\",\n        \"version\": 1,\n        \"employee_ref\": \"EMP-07\",\n        \"category\": \"TRANSPORT\",\n        \"amount_minor\": 8500,\n        \"currency\": \"USD\",\n        \"expense_date\": \"2027-01-24\",\n        \"submitted_date\": \"2027-01-25\",\n        \"status\": \"SUBMITTED\",\n        \"receipt\": {\n          \"reference\": \"REC-HIST-01\",\n          \"currency\": \"USD\",\n          \"amount_minor\": 8500,\n          \"date\": \"2027-01-24\",\n          \"merchant_id\": \"M-07\",\n          \"status\": \"SOURCE_VERIFIED\",\n          \"version\": 1\n        }\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"US01\",\n        \"claim_id\": \"EXP-08\",\n        \"source_ref\": \"CLAIM-08\",\n        \"version\": 1,\n        \"employee_ref\": \"EMP-08\",\n        \"category\": \"MEAL\",\n        \"amount_minor\": 4800,\n        \"currency\": \"USD\",\n        \"expense_date\": \"2026-12-01\",\n        \"submitted_date\": \"2027-01-31\",\n        \"status\": \"SUBMITTED\",\n        \"receipt\": {\n          \"reference\": \"REC-08\",\n          \"currency\": \"USD\",\n          \"amount_minor\": 4800,\n          \"date\": \"2026-12-01\",\n          \"merchant_id\": \"M-08\",\n          \"status\": \"SOURCE_VERIFIED\",\n          \"version\": 1\n        }\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"US01\",\n        \"claim_id\": \"EXP-09\",\n        \"source_ref\": \"CLAIM-09\",\n        \"version\": 1,\n        \"employee_ref\": \"EMP-09\",\n        \"category\": \"HOTEL\",\n        \"amount_minor\": 19500,\n        \"currency\": \"USD\",\n        \"expense_date\": \"2027-01-24\",\n        \"submitted_date\": \"2027-01-25\",\n        \"status\": \"SUBMITTED\",\n        \"receipt\": {\n          \"reference\": \"REC-09\",\n          \"currency\": \"USD\",\n          \"amount_minor\": 19500,\n          \"date\": \"2027-01-24\",\n          \"merchant_id\": \"M-09\",\n          \"status\": \"SOURCE_VERIFIED\",\n          \"version\": 1\n        }\n      }\n    ],\n    \"history\": [\n      {\n        \"reference\": \"REC-HIST-01\",\n        \"status\": \"REVIEWED_PRIOR_CLAIM\",\n        \"source_ref\": \"HIST-CLAIM-01\",\n        \"version\": 1\n      }\n    ]\n  }\n}}];"
+      },
+      "id": "8002fc11-b6f5-5e06-b4c8-1a754bd3595c",
+      "name": "Synthetic Fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        470,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const s=structuredClone($input.first().json);\nconst obj=x=>x!==null&&typeof x===\"object\"&&!Array.isArray(x);\nconst id=x=>typeof x===\"string\"&&/^[A-Z0-9-]{1,50}$/.test(x);\nconst int=x=>Number.isSafeInteger(x)&&x>=0&&x<=1000000000;\nconst pos=x=>int(x)&&x>0;\nconst iso=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().replace(\".000Z\",\"Z\")===x;\nconst date=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x)&&iso(x+\"T00:00:00Z\");\nconst keys=(x,allowed)=>obj(x)&&Object.keys(x).length===allowed.length&&allowed.every(k=>Object.hasOwn(x,k));\nconst canonical=x=>Array.isArray(x)?x.map(canonical):obj(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])])):x;\nconst same=(a,b)=>JSON.stringify(canonical(a))===JSON.stringify(canonical(b));\nconst emit=()=>[{json:s}];\nconst hold=r=>{s.status=\"HOLD\";s.reason=r;return emit();};\nconst scope=(x,t)=>obj(x)&&x.tenant===t.tenant&&x.entity===t.entity;\nconst goodContext=(t,role)=>obj(t)&&id(t.tenant)&&id(t.entity)&&iso(t.as_of)&&t.role===role&&t.active===true&&iso(t.expires)&&t.expires>t.as_of;\nconst invkey=(supplier,no)=>supplier+\":\"+no;\n\ns.status=\"PENDING\";s.reason=null;\nconst t=s.trusted,p=s.policy,b=s.snapshot;\nif(!goodContext(t,\"EXPENSE_REVIEWER\"))return hold(\"session_invalid\");\nif(!scope(p,t)||!id(p.id)||!pos(p.version)||p.status!==\"APPROVED\"||!same(p.limits_minor,{MEAL:5000,HOTEL:20000,TRANSPORT:10000})||p.submission_days!==30)return hold(\"policy_invalid\");\nif(!scope(b,t)||!id(b.snapshot_id)||!pos(b.version)||!iso(b.as_of)||Date.parse(b.as_of)>Date.parse(t.as_of)||Date.parse(t.as_of)-Date.parse(b.as_of)>600000||b.currency!==\"USD\"||!Array.isArray(b.claims)||b.claims.length>100||!Array.isArray(b.history)||b.history.length>100)return hold(\"snapshot_invalid_or_stale\");\nconst today=b.as_of.slice(0,10);\nif(b.history.some(h=>!obj(h)||!id(h.reference)||!id(h.source_ref)||!pos(h.version)||h.status!==\"REVIEWED_PRIOR_CLAIM\")||new Set(b.history.map(h=>h.reference)).size!==b.history.length||new Set(b.history.map(h=>h.source_ref)).size!==b.history.length)return hold(\"history_invalid\");\nfor(const c of b.claims){\n if(!scope(c,t)||!id(c.claim_id)||!id(c.source_ref)||!id(c.employee_ref)||!pos(c.version)||!Object.hasOwn(p.limits_minor,c.category)||!pos(c.amount_minor)||c.currency!==b.currency||!date(c.expense_date)||!date(c.submitted_date)||c.expense_date>c.submitted_date||c.submitted_date>today||c.status!==\"SUBMITTED\")return hold(\"claim_invalid\");\n if(c.receipt!==null){\n const r=c.receipt;\n if(!obj(r)||!id(r.reference)||!id(r.merchant_id)||!pos(r.amount_minor)||!date(r.date)||r.date>today||!pos(r.version)||typeof r.currency!==\"string\"||![\"SOURCE_VERIFIED\",\"PENDING\"].includes(r.status))return hold(\"receipt_invalid\");\n }\n}\nfor(const k of [\"claim_id\",\"source_ref\"])if(new Set(b.claims.map(c=>c[k])).size!==b.claims.length)return hold(\"duplicate_claim\");\nif(b.claims.some(c=>b.history.some(h=>h.source_ref===c.source_ref)))return hold(\"history_claim_conflict\");\nreturn emit();\n"
+      },
+      "id": "b8dba792-f783-5c1c-b1f7-359f35bba9bd",
+      "name": "Authorize Claims",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        690,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const s=structuredClone($input.first().json);\nconst obj=x=>x!==null&&typeof x===\"object\"&&!Array.isArray(x);\nconst id=x=>typeof x===\"string\"&&/^[A-Z0-9-]{1,50}$/.test(x);\nconst int=x=>Number.isSafeInteger(x)&&x>=0&&x<=1000000000;\nconst pos=x=>int(x)&&x>0;\nconst iso=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().replace(\".000Z\",\"Z\")===x;\nconst date=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x)&&iso(x+\"T00:00:00Z\");\nconst keys=(x,allowed)=>obj(x)&&Object.keys(x).length===allowed.length&&allowed.every(k=>Object.hasOwn(x,k));\nconst canonical=x=>Array.isArray(x)?x.map(canonical):obj(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])])):x;\nconst same=(a,b)=>JSON.stringify(canonical(a))===JSON.stringify(canonical(b));\nconst emit=()=>[{json:s}];\nconst hold=r=>{s.status=\"HOLD\";s.reason=r;return emit();};\nconst scope=(x,t)=>obj(x)&&x.tenant===t.tenant&&x.entity===t.entity;\nconst goodContext=(t,role)=>obj(t)&&id(t.tenant)&&id(t.entity)&&iso(t.as_of)&&t.role===role&&t.active===true&&iso(t.expires)&&t.expires>t.as_of;\nconst invkey=(supplier,no)=>supplier+\":\"+no;\n\nif(s.status!==\"PENDING\")return emit();\nconst b=s.snapshot,p=s.policy;\nconst days=(a,z)=>Math.round((Date.parse(z+\"T00:00:00Z\")-Date.parse(a+\"T00:00:00Z\"))/86400000);\nconst fp=r=>[r.merchant_id,r.date,r.currency,r.amount_minor].join(\":\");\nconst rows=b.claims.map(c=>{\n const reasons=[],r=c.receipt,age=days(c.expense_date,c.submitted_date);\n if(c.amount_minor>p.limits_minor[c.category])reasons.push(\"CATEGORY_LIMIT\");\n if(age>p.submission_days)reasons.push(\"LATE_SUBMISSION\");\n if(r===null)reasons.push(\"RECEIPT_MISSING\");\n else{\n  if(r.status!==\"SOURCE_VERIFIED\")reasons.push(\"RECEIPT_UNVERIFIED\");\n  if(r.currency!==c.currency||r.amount_minor!==c.amount_minor||r.date!==c.expense_date)reasons.push(\"RECEIPT_MISMATCH\");\n  if(b.claims.filter(x=>x.receipt?.reference===r.reference).length>1)reasons.push(\"DUPLICATE_RECEIPT_REFERENCE\");\n  if(b.claims.some(x=>x.claim_id!==c.claim_id&&x.receipt!==null&&x.receipt.reference!==r.reference&&fp(x.receipt)===fp(r)))reasons.push(\"POTENTIAL_RECEIPT_FINGERPRINT_MATCH\");\n  if(b.history.some(h=>h.reference===r.reference))reasons.push(\"PRIOR_RECEIPT_REFERENCE\");\n }\n return {claim_id:c.claim_id,claim_version:c.version,source_ref:c.source_ref,employee_ref:c.employee_ref,category:c.category,amount_minor:c.amount_minor,limit_minor:p.limits_minor[c.category],submission_days:age,receipt_ref:r?.reference??null,receipt_version:r?.version??null,prior_evidence_refs:r?b.history.filter(h=>h.reference===r.reference).map(h=>({source_ref:h.source_ref,version:h.version})):[],reasons,review_state:reasons.length?\"EXCEPTION_REVIEW\":\"READY_FOR_HUMAN_REVIEW\"};\n});\nconst ready=rows.filter(r=>r.reasons.length===0),exceptions=rows.filter(r=>r.reasons.length!==0);\nconst total=rows.reduce((n,r)=>n+r.amount_minor,0);if(!int(total))return hold(\"aggregate_bound\");\ns.plan={rows,ready_count:ready.length,exception_count:exceptions.length,total_minor:total,ready_minor:ready.reduce((n,r)=>n+r.amount_minor,0),exception_minor:exceptions.reduce((n,r)=>n+r.amount_minor,0)};\nreturn emit();\n"
+      },
+      "id": "9625c8be-4941-57d3-8374-92f31e715077",
+      "name": "Evaluate Policy and Anomalies",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        910,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const s=structuredClone($input.first().json);\nconst obj=x=>x!==null&&typeof x===\"object\"&&!Array.isArray(x);\nconst id=x=>typeof x===\"string\"&&/^[A-Z0-9-]{1,50}$/.test(x);\nconst int=x=>Number.isSafeInteger(x)&&x>=0&&x<=1000000000;\nconst pos=x=>int(x)&&x>0;\nconst iso=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().replace(\".000Z\",\"Z\")===x;\nconst date=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x)&&iso(x+\"T00:00:00Z\");\nconst keys=(x,allowed)=>obj(x)&&Object.keys(x).length===allowed.length&&allowed.every(k=>Object.hasOwn(x,k));\nconst canonical=x=>Array.isArray(x)?x.map(canonical):obj(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])])):x;\nconst same=(a,b)=>JSON.stringify(canonical(a))===JSON.stringify(canonical(b));\nconst emit=()=>[{json:s}];\nconst hold=r=>{s.status=\"HOLD\";s.reason=r;return emit();};\nconst scope=(x,t)=>obj(x)&&x.tenant===t.tenant&&x.entity===t.entity;\nconst goodContext=(t,role)=>obj(t)&&id(t.tenant)&&id(t.entity)&&iso(t.as_of)&&t.role===role&&t.active===true&&iso(t.expires)&&t.expires>t.as_of;\nconst invkey=(supplier,no)=>supplier+\":\"+no;\n\nlet report=null;\nif(s.status===\"PENDING\"){\n const {snapshot:b,trusted:t,policy:p}=s;\n report={tenant:t.tenant,entity:t.entity,as_of:t.as_of,snapshot_id:b.snapshot_id,snapshot_version:b.version,policy_id:p.id,policy_version:p.version,currency:b.currency,...s.plan,review_status:\"HUMAN_REVIEW_REQUIRED\"};\n}\nreturn [{json:{status:report?\"EXPENSE_REVIEW_QUEUE\":\"HOLD\",reason:report?null:s.reason,report,receipt_scanned:false,claim_approved:false,claim_rejected:false,payment_initiated:false,external_write_permitted:false}}];\n"
+      },
+      "id": "82bcc2dd-0573-58a4-87f5-76c1f994d303",
+      "name": "Render Review Queue",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1130,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic Fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic Fixture": {
+      "main": [
+        [
+          {
+            "node": "Authorize Claims",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Authorize Claims": {
+      "main": [
+        [
+          {
+            "node": "Evaluate Policy and Anomalies",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Evaluate Policy and Anomalies": {
+      "main": [
+        [
+          {
+            "node": "Render Review Queue",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "versionId": "a0361435-6d96-50f4-b139-cf09d03d85f1"
+}

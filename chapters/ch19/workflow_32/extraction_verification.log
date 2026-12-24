@@ -1,0 +1,13 @@
+PASS: 10 exact source lines, expected fixture order and two source-linked item lines.
+[
+  "INVOICE: INV-2027-0042",
+  "SUPPLIER: SUP-101",
+  "PO: PO-2027-0100",
+  "DATE: 2027-01-17",
+  "CURRENCY: USD",
+  "ITEM: 10 | WIDGET-A | EA | 8 | 25.00 | 200.00",
+  "ITEM: 20 | WIDGET-B | EA | 2 | 40.00 | 80.00",
+  "SUBTOTAL: 280.00",
+  "TAX: 0.00",
+  "TOTAL: 280.00"
+]

@@ -1,0 +1,231 @@
+PASS inactive graph
+PASS baseline aging and total
+PASS net balance after payment and credit
+PASS exact overdue calendar days
+PASS two grouped drafts
+PASS draft exact amounts and wording
+PASS review identity and policy versions
+PASS settled excluded
+PASS disputed customer excluded
+PASS promise active excluded
+PASS grace excluded
+PASS current excluded
+PASS contact not allowed excluded
+PASS cooldown excluded
+PASS old invoice internal review
+PASS dispute pauses other customer invoices
+PASS promise pauses other customer invoices
+PASS expired promise no longer suppresses
+PASS grace boundary 3 days
+PASS cooldown boundary 7 days
+PASS internal review boundary 61 days
+PASS all contact paused no drafts
+PASS same input repeat identical report
+PASS snapshot 10 minutes allowed
+PASS inactive session
+PASS expired session
+PASS wrong role
+PASS policy different scope
+PASS unapproved policy
+PASS changed grace policy
+PASS snapshot other tenant
+PASS snapshot stale
+PASS snapshot future
+PASS snapshot unsupported currency
+PASS customer duplicate
+PASS contact id reused
+PASS customer future contact
+PASS customer wrong scope
+PASS invalid contact permission
+PASS unknown customer
+PASS invoice scope mismatch
+PASS invoice duplicate
+PASS invalid issue date
+PASS future issue date
+PASS due before issue
+PASS overallocated payments
+PASS negative credits
+PASS fractional minor units
+PASS settled status inconsistent
+PASS unsupported invoice currency
+PASS invalid promise date
+PASS invalid dispute flag
+PASS aggregate beyond bound
+53 tests passed. No reminder sent, collection action or external write.
+{
+  "status": "REMINDER_REVIEW_DRAFTS",
+  "reason": null,
+  "report": {
+    "tenant": "ACME",
+    "entity": "US01",
+    "as_of": "2027-01-18T09:00:00Z",
+    "snapshot_id": "AR-SNAP-120",
+    "snapshot_version": 8,
+    "policy_id": "AR-POL-01",
+    "policy_version": 1,
+    "currency": "USD",
+    "aging_minor": {
+      "CURRENT": 50000,
+      "D1_30": 145000,
+      "D31_60": 175000,
+      "D61_90": 60000,
+      "D91_PLUS": 90000
+    },
+    "open_total_minor": 520000,
+    "invoice_decisions": [
+      {
+        "invoice_id": "AR-001",
+        "invoice_version": 1,
+        "customer_id": "C001",
+        "open_minor": 65000,
+        "days_overdue": 13,
+        "bucket": "D1_30",
+        "decision": "DRAFT_ELIGIBLE"
+      },
+      {
+        "invoice_id": "AR-002",
+        "invoice_version": 1,
+        "customer_id": "C001",
+        "open_minor": 40000,
+        "days_overdue": 29,
+        "bucket": "D1_30",
+        "decision": "DRAFT_ELIGIBLE"
+      },
+      {
+        "invoice_id": "AR-003",
+        "invoice_version": 1,
+        "customer_id": "C002",
+        "open_minor": 80000,
+        "days_overdue": 48,
+        "bucket": "D31_60",
+        "decision": "CUSTOMER_DISPUTE_REVIEW"
+      },
+      {
+        "invoice_id": "AR-004",
+        "invoice_version": 1,
+        "customer_id": "C003",
+        "open_minor": 30000,
+        "days_overdue": 1,
+        "bucket": "D1_30",
+        "decision": "NOT_DUE_OR_GRACE"
+      },
+      {
+        "invoice_id": "AR-005",
+        "invoice_version": 1,
+        "customer_id": "C004",
+        "open_minor": 50000,
+        "days_overdue": 0,
+        "bucket": "CURRENT",
+        "decision": "NOT_DUE_OR_GRACE"
+      },
+      {
+        "invoice_id": "AR-006",
+        "invoice_version": 1,
+        "customer_id": "C005",
+        "open_minor": 25000,
+        "days_overdue": 59,
+        "bucket": "D31_60",
+        "decision": "CUSTOMER_PROMISE_ACTIVE"
+      },
+      {
+        "invoice_id": "AR-007",
+        "invoice_version": 1,
+        "customer_id": "C006",
+        "open_minor": 0,
+        "days_overdue": 17,
+        "bucket": "D1_30",
+        "decision": "SETTLED"
+      },
+      {
+        "invoice_id": "AR-008",
+        "invoice_version": 1,
+        "customer_id": "C007",
+        "open_minor": 90000,
+        "days_overdue": 95,
+        "bucket": "D91_PLUS",
+        "decision": "CUSTOMER_CONTACT_PAUSED"
+      },
+      {
+        "invoice_id": "AR-009",
+        "invoice_version": 1,
+        "customer_id": "C008",
+        "open_minor": 10000,
+        "days_overdue": 16,
+        "bucket": "D1_30",
+        "decision": "CONTACT_COOLDOWN"
+      },
+      {
+        "invoice_id": "AR-010",
+        "invoice_version": 1,
+        "customer_id": "C009",
+        "open_minor": 60000,
+        "days_overdue": 78,
+        "bucket": "D61_90",
+        "decision": "INTERNAL_REVIEW_ONLY"
+      },
+      {
+        "invoice_id": "AR-011",
+        "invoice_version": 1,
+        "customer_id": "C010",
+        "open_minor": 70000,
+        "days_overdue": 39,
+        "bucket": "D31_60",
+        "decision": "DRAFT_ELIGIBLE"
+      }
+    ],
+    "drafts": [
+      {
+        "customer_id": "C010",
+        "contact_id": "CONTACT-C010",
+        "customer_version": 1,
+        "oldest_days": 39,
+        "total_minor": 70000,
+        "invoices": [
+          {
+            "invoice_id": "AR-011",
+            "version": 1,
+            "open_minor": 70000,
+            "due_date": "2026-12-10",
+            "days_overdue": 39
+          }
+        ],
+        "review_key": "ACME:US01:AR-SNAP-120:8:1:C010",
+        "subject": "Account statement reminder",
+        "body": "Hello, our records show the following open invoices as of 2027-01-18:\nAR-011 (due 2026-12-10): USD 700.00\nTotal open in this reminder: USD 700.00. If payment has already been made or you need to discuss an invoice, please contact your usual accounts receivable representative. Thank you.",
+        "review_status": "HUMAN_REVIEW_REQUIRED",
+        "sent": false
+      },
+      {
+        "customer_id": "C001",
+        "contact_id": "CONTACT-C001",
+        "customer_version": 1,
+        "oldest_days": 29,
+        "total_minor": 105000,
+        "invoices": [
+          {
+            "invoice_id": "AR-002",
+            "version": 1,
+            "open_minor": 40000,
+            "due_date": "2026-12-20",
+            "days_overdue": 29
+          },
+          {
+            "invoice_id": "AR-001",
+            "version": 1,
+            "open_minor": 65000,
+            "due_date": "2027-01-05",
+            "days_overdue": 13
+          }
+        ],
+        "review_key": "ACME:US01:AR-SNAP-120:8:1:C001",
+        "subject": "Account statement reminder",
+        "body": "Hello, our records show the following open invoices as of 2027-01-18:\nAR-002 (due 2026-12-20): USD 400.00\nAR-001 (due 2027-01-05): USD 650.00\nTotal open in this reminder: USD 1050.00. If payment has already been made or you need to discuss an invoice, please contact your usual accounts receivable representative. Thank you.",
+        "review_status": "HUMAN_REVIEW_REQUIRED",
+        "sent": false
+      }
+    ]
+  },
+  "sent": false,
+  "collection_action_taken": false,
+  "external_write_permitted": false
+}

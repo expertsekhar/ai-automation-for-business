@@ -1,0 +1,209 @@
+{
+  "trusted": {
+    "tenant": "ACME",
+    "entity": "US01",
+    "as_of": "2027-01-25T09:00:00Z",
+    "role": "PROCUREMENT_REVIEWER",
+    "active": true,
+    "expires": "2027-01-25T10:00:00Z"
+  },
+  "policy": {
+    "tenant": "ACME",
+    "entity": "US01",
+    "id": "RFQ-POL-01",
+    "version": 1,
+    "status": "APPROVED",
+    "max_lead_days": 14,
+    "min_warranty_months": 12
+  },
+  "snapshot": {
+    "tenant": "ACME",
+    "entity": "US01",
+    "snapshot_id": "RFQ-SNAP-501",
+    "version": 2,
+    "as_of": "2027-01-25T08:55:00Z",
+    "rfq": {
+      "id": "RFQ-501",
+      "version": 3,
+      "status": "CLOSED_FOR_REVIEW",
+      "currency": "USD",
+      "deadline": "2027-01-24T18:00:00Z",
+      "delivery_basis": "DELIVERED_SITE",
+      "tax_basis": "EXCLUDED",
+      "lines": [
+        {
+          "sku": "PUMP",
+          "quantity": 100
+        },
+        {
+          "sku": "VALVE",
+          "quantity": 20
+        }
+      ],
+      "invited_suppliers": [
+        "SUP-A",
+        "SUP-B",
+        "SUP-C",
+        "SUP-D",
+        "SUP-E"
+      ]
+    },
+    "bids": [
+      {
+        "tenant": "ACME",
+        "entity": "US01",
+        "supplier_id": "SUP-A",
+        "bid_id": "BID-SUP-A",
+        "version": 1,
+        "rfq_id": "RFQ-501",
+        "rfq_version": 3,
+        "source_ref": "QUOTE-SUP-A",
+        "currency": "USD",
+        "delivery_basis": "DELIVERED_SITE",
+        "tax_basis": "EXCLUDED",
+        "received": "2027-01-24T12:00:00Z",
+        "valid_until": "2027-02-10",
+        "lead_days": 10,
+        "warranty_months": 12,
+        "freight_minor": 15000,
+        "review_status": "SOURCE_VERIFIED",
+        "lines": [
+          {
+            "sku": "PUMP",
+            "quantity": 100,
+            "unit_minor": 2500
+          },
+          {
+            "sku": "VALVE",
+            "quantity": 20,
+            "unit_minor": 8000
+          }
+        ]
+      },
+      {
+        "tenant": "ACME",
+        "entity": "US01",
+        "supplier_id": "SUP-B",
+        "bid_id": "BID-SUP-B",
+        "version": 1,
+        "rfq_id": "RFQ-501",
+        "rfq_version": 3,
+        "source_ref": "QUOTE-SUP-B",
+        "currency": "USD",
+        "delivery_basis": "DELIVERED_SITE",
+        "tax_basis": "EXCLUDED",
+        "received": "2027-01-24T12:00:00Z",
+        "valid_until": "2027-02-10",
+        "lead_days": 8,
+        "warranty_months": 12,
+        "freight_minor": 25000,
+        "review_status": "SOURCE_VERIFIED",
+        "lines": [
+          {
+            "sku": "PUMP",
+            "quantity": 100,
+            "unit_minor": 2400
+          },
+          {
+            "sku": "VALVE",
+            "quantity": 20,
+            "unit_minor": 8300
+          }
+        ]
+      },
+      {
+        "tenant": "ACME",
+        "entity": "US01",
+        "supplier_id": "SUP-C",
+        "bid_id": "BID-SUP-C",
+        "version": 1,
+        "rfq_id": "RFQ-501",
+        "rfq_version": 3,
+        "source_ref": "QUOTE-SUP-C",
+        "currency": "USD",
+        "delivery_basis": "DELIVERED_SITE",
+        "tax_basis": "EXCLUDED",
+        "received": "2027-01-24T12:00:00Z",
+        "valid_until": "2027-02-10",
+        "lead_days": 25,
+        "warranty_months": 12,
+        "freight_minor": 10000,
+        "review_status": "SOURCE_VERIFIED",
+        "lines": [
+          {
+            "sku": "PUMP",
+            "quantity": 100,
+            "unit_minor": 2300
+          },
+          {
+            "sku": "VALVE",
+            "quantity": 20,
+            "unit_minor": 7500
+          }
+        ]
+      },
+      {
+        "tenant": "ACME",
+        "entity": "US01",
+        "supplier_id": "SUP-D",
+        "bid_id": "BID-SUP-D",
+        "version": 1,
+        "rfq_id": "RFQ-501",
+        "rfq_version": 3,
+        "source_ref": "QUOTE-SUP-D",
+        "currency": "USD",
+        "delivery_basis": "DELIVERED_SITE",
+        "tax_basis": "EXCLUDED",
+        "received": "2027-01-24T12:00:00Z",
+        "valid_until": "2027-01-24",
+        "lead_days": 9,
+        "warranty_months": 12,
+        "freight_minor": 10000,
+        "review_status": "SOURCE_VERIFIED",
+        "lines": [
+          {
+            "sku": "PUMP",
+            "quantity": 100,
+            "unit_minor": 2450
+          },
+          {
+            "sku": "VALVE",
+            "quantity": 20,
+            "unit_minor": 7900
+          }
+        ]
+      },
+      {
+        "tenant": "ACME",
+        "entity": "US01",
+        "supplier_id": "SUP-E",
+        "bid_id": "BID-SUP-E",
+        "version": 1,
+        "rfq_id": "RFQ-501",
+        "rfq_version": 3,
+        "source_ref": "QUOTE-SUP-E",
+        "currency": "USD",
+        "delivery_basis": "DELIVERED_SITE",
+        "tax_basis": "EXCLUDED",
+        "received": "2027-01-24T18:00:01Z",
+        "valid_until": "2027-02-10",
+        "lead_days": 8,
+        "warranty_months": 12,
+        "freight_minor": 10000,
+        "review_status": "SOURCE_VERIFIED",
+        "lines": [
+          {
+            "sku": "PUMP",
+            "quantity": 100,
+            "unit_minor": 2200
+          },
+          {
+            "sku": "VALVE",
+            "quantity": 20,
+            "unit_minor": 7000
+          }
+        ]
+      }
+    ]
+  }
+}

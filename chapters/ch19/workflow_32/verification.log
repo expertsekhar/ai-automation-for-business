@@ -1,0 +1,96 @@
+PASS inactive graph
+PASS baseline draft
+PASS minor units exact
+PASS provenance
+PASS same mock field ordering accepted
+PASS source tax arithmetic only
+PASS inactive reviewer
+PASS wrong role
+PASS expired session
+PASS tenant mismatch
+PASS entity mismatch
+PASS unauthorized text status
+PASS malformed source
+PASS overlength source line
+PASS wrong index scope
+PASS stale index
+PASS future index
+PASS invalid index key
+PASS duplicate stored index key
+PASS index exact threshold allowed
+PASS duplicate supplier invoice
+PASS missing scoped supplier
+PASS supplier suspended
+PASS supplier currency mismatch
+PASS multiple scoped suppliers
+PASS invalid date
+PASS future invoice
+PASS unsupported currency
+PASS unsupported invoice number
+PASS missing PO field
+PASS extra instructions
+PASS unsupported UOM
+PASS negative qty
+PASS decimal qty
+PASS ambiguous money format
+PASS incorrect line total
+PASS price zero
+PASS duplicate PO line
+PASS subtotal discrepancy
+PASS total discrepancy
+PASS missing tax
+PASS negative tax
+PASS model hallucinated total
+PASS model hallucinated supplier
+PASS model changed source ref
+PASS model inserted bank fields
+PASS model missing field
+PASS model omitted line
+PASS model absent
+49 tests passed. No posting, payment approval, external write or model API call.
+{
+  "status": "INVOICE_REVIEW_DRAFT",
+  "reason": null,
+  "draft": {
+    "tenant": "ACME",
+    "entity": "US01",
+    "document_id": "DOC-0042",
+    "document_version": 1,
+    "index_version": 7,
+    "invoice": {
+      "invoice_no": "INV-2027-0042",
+      "supplier_id": "SUP-101",
+      "po_id": "PO-2027-0100",
+      "invoice_date": "2027-01-17",
+      "currency": "USD",
+      "lines": [
+        {
+          "po_line": "10",
+          "sku": "WIDGET-A",
+          "uom": "EA",
+          "qty": 8,
+          "unit_minor": 2500,
+          "net_minor": 20000,
+          "source_line": 6
+        },
+        {
+          "po_line": "20",
+          "sku": "WIDGET-B",
+          "uom": "EA",
+          "qty": 2,
+          "unit_minor": 4000,
+          "net_minor": 8000,
+          "source_line": 7
+        }
+      ],
+      "subtotal_minor": 28000,
+      "tax_minor": 0,
+      "total_minor": 28000
+    },
+    "review_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  "model_api_called": false,
+  "posted": false,
+  "payment_authorized": false,
+  "external_write_permitted": false
+}

@@ -1,0 +1,124 @@
+{
+  "name": "Workflow 36: Automated RFQ Processing and Quotation Comparison (simulation)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "e0ab6307-fd95-5728-8ec1-c1c83067acd7",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        250,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{json:{\n  \"trusted\": {\n    \"tenant\": \"ACME\",\n    \"entity\": \"US01\",\n    \"as_of\": \"2027-01-25T09:00:00Z\",\n    \"role\": \"PROCUREMENT_REVIEWER\",\n    \"active\": true,\n    \"expires\": \"2027-01-25T10:00:00Z\"\n  },\n  \"policy\": {\n    \"tenant\": \"ACME\",\n    \"entity\": \"US01\",\n    \"id\": \"RFQ-POL-01\",\n    \"version\": 1,\n    \"status\": \"APPROVED\",\n    \"max_lead_days\": 14,\n    \"min_warranty_months\": 12\n  },\n  \"snapshot\": {\n    \"tenant\": \"ACME\",\n    \"entity\": \"US01\",\n    \"snapshot_id\": \"RFQ-SNAP-501\",\n    \"version\": 2,\n    \"as_of\": \"2027-01-25T08:55:00Z\",\n    \"rfq\": {\n      \"id\": \"RFQ-501\",\n      \"version\": 3,\n      \"status\": \"CLOSED_FOR_REVIEW\",\n      \"currency\": \"USD\",\n      \"deadline\": \"2027-01-24T18:00:00Z\",\n      \"delivery_basis\": \"DELIVERED_SITE\",\n      \"tax_basis\": \"EXCLUDED\",\n      \"lines\": [\n        {\n          \"sku\": \"PUMP\",\n          \"quantity\": 100\n        },\n        {\n          \"sku\": \"VALVE\",\n          \"quantity\": 20\n        }\n      ],\n      \"invited_suppliers\": [\n        \"SUP-A\",\n        \"SUP-B\",\n        \"SUP-C\",\n        \"SUP-D\",\n        \"SUP-E\"\n      ]\n    },\n    \"bids\": [\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"US01\",\n        \"supplier_id\": \"SUP-A\",\n        \"bid_id\": \"BID-SUP-A\",\n        \"version\": 1,\n        \"rfq_id\": \"RFQ-501\",\n        \"rfq_version\": 3,\n        \"source_ref\": \"QUOTE-SUP-A\",\n        \"currency\": \"USD\",\n        \"delivery_basis\": \"DELIVERED_SITE\",\n        \"tax_basis\": \"EXCLUDED\",\n        \"received\": \"2027-01-24T12:00:00Z\",\n        \"valid_until\": \"2027-02-10\",\n        \"lead_days\": 10,\n        \"warranty_months\": 12,\n        \"freight_minor\": 15000,\n        \"review_status\": \"SOURCE_VERIFIED\",\n        \"lines\": [\n          {\n            \"sku\": \"PUMP\",\n            \"quantity\": 100,\n            \"unit_minor\": 2500\n          },\n          {\n            \"sku\": \"VALVE\",\n            \"quantity\": 20,\n            \"unit_minor\": 8000\n          }\n        ]\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"US01\",\n        \"supplier_id\": \"SUP-B\",\n        \"bid_id\": \"BID-SUP-B\",\n        \"version\": 1,\n        \"rfq_id\": \"RFQ-501\",\n        \"rfq_version\": 3,\n        \"source_ref\": \"QUOTE-SUP-B\",\n        \"currency\": \"USD\",\n        \"delivery_basis\": \"DELIVERED_SITE\",\n        \"tax_basis\": \"EXCLUDED\",\n        \"received\": \"2027-01-24T12:00:00Z\",\n        \"valid_until\": \"2027-02-10\",\n        \"lead_days\": 8,\n        \"warranty_months\": 12,\n        \"freight_minor\": 25000,\n        \"review_status\": \"SOURCE_VERIFIED\",\n        \"lines\": [\n          {\n            \"sku\": \"PUMP\",\n            \"quantity\": 100,\n            \"unit_minor\": 2400\n          },\n          {\n            \"sku\": \"VALVE\",\n            \"quantity\": 20,\n            \"unit_minor\": 8300\n          }\n        ]\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"US01\",\n        \"supplier_id\": \"SUP-C\",\n        \"bid_id\": \"BID-SUP-C\",\n        \"version\": 1,\n        \"rfq_id\": \"RFQ-501\",\n        \"rfq_version\": 3,\n        \"source_ref\": \"QUOTE-SUP-C\",\n        \"currency\": \"USD\",\n        \"delivery_basis\": \"DELIVERED_SITE\",\n        \"tax_basis\": \"EXCLUDED\",\n        \"received\": \"2027-01-24T12:00:00Z\",\n        \"valid_until\": \"2027-02-10\",\n        \"lead_days\": 25,\n        \"warranty_months\": 12,\n        \"freight_minor\": 10000,\n        \"review_status\": \"SOURCE_VERIFIED\",\n        \"lines\": [\n          {\n            \"sku\": \"PUMP\",\n            \"quantity\": 100,\n            \"unit_minor\": 2300\n          },\n          {\n            \"sku\": \"VALVE\",\n            \"quantity\": 20,\n            \"unit_minor\": 7500\n          }\n        ]\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"US01\",\n        \"supplier_id\": \"SUP-D\",\n        \"bid_id\": \"BID-SUP-D\",\n        \"version\": 1,\n        \"rfq_id\": \"RFQ-501\",\n        \"rfq_version\": 3,\n        \"source_ref\": \"QUOTE-SUP-D\",\n        \"currency\": \"USD\",\n        \"delivery_basis\": \"DELIVERED_SITE\",\n        \"tax_basis\": \"EXCLUDED\",\n        \"received\": \"2027-01-24T12:00:00Z\",\n        \"valid_until\": \"2027-01-24\",\n        \"lead_days\": 9,\n        \"warranty_months\": 12,\n        \"freight_minor\": 10000,\n        \"review_status\": \"SOURCE_VERIFIED\",\n        \"lines\": [\n          {\n            \"sku\": \"PUMP\",\n            \"quantity\": 100,\n            \"unit_minor\": 2450\n          },\n          {\n            \"sku\": \"VALVE\",\n            \"quantity\": 20,\n            \"unit_minor\": 7900\n          }\n        ]\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"US01\",\n        \"supplier_id\": \"SUP-E\",\n        \"bid_id\": \"BID-SUP-E\",\n        \"version\": 1,\n        \"rfq_id\": \"RFQ-501\",\n        \"rfq_version\": 3,\n        \"source_ref\": \"QUOTE-SUP-E\",\n        \"currency\": \"USD\",\n        \"delivery_basis\": \"DELIVERED_SITE\",\n        \"tax_basis\": \"EXCLUDED\",\n        \"received\": \"2027-01-24T18:00:01Z\",\n        \"valid_until\": \"2027-02-10\",\n        \"lead_days\": 8,\n        \"warranty_months\": 12,\n        \"freight_minor\": 10000,\n        \"review_status\": \"SOURCE_VERIFIED\",\n        \"lines\": [\n          {\n            \"sku\": \"PUMP\",\n            \"quantity\": 100,\n            \"unit_minor\": 2200\n          },\n          {\n            \"sku\": \"VALVE\",\n            \"quantity\": 20,\n            \"unit_minor\": 7000\n          }\n        ]\n      }\n    ]\n  }\n}}];"
+      },
+      "id": "877237c6-c1a5-55d3-90d3-32298f2f1322",
+      "name": "Synthetic Fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        470,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const s=structuredClone($input.first().json);\nconst obj=x=>x!==null&&typeof x===\"object\"&&!Array.isArray(x);\nconst id=x=>typeof x===\"string\"&&/^[A-Z0-9-]{1,50}$/.test(x);\nconst int=x=>Number.isSafeInteger(x)&&x>=0&&x<=1000000000;\nconst pos=x=>int(x)&&x>0;\nconst iso=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().replace(\".000Z\",\"Z\")===x;\nconst date=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x)&&iso(x+\"T00:00:00Z\");\nconst keys=(x,allowed)=>obj(x)&&Object.keys(x).length===allowed.length&&allowed.every(k=>Object.hasOwn(x,k));\nconst canonical=x=>Array.isArray(x)?x.map(canonical):obj(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])])):x;\nconst same=(a,b)=>JSON.stringify(canonical(a))===JSON.stringify(canonical(b));\nconst emit=()=>[{json:s}];\nconst hold=r=>{s.status=\"HOLD\";s.reason=r;return emit();};\nconst scope=(x,t)=>obj(x)&&x.tenant===t.tenant&&x.entity===t.entity;\nconst goodContext=(t,role)=>obj(t)&&id(t.tenant)&&id(t.entity)&&iso(t.as_of)&&t.role===role&&t.active===true&&iso(t.expires)&&t.expires>t.as_of;\nconst invkey=(supplier,no)=>supplier+\":\"+no;\n\ns.status=\"PENDING\";s.reason=null;\nconst t=s.trusted,p=s.policy,b=s.snapshot,r=b?.rfq;\nif(!goodContext(t,\"PROCUREMENT_REVIEWER\"))return hold(\"session_invalid\");\nif(!scope(p,t)||!id(p.id)||!pos(p.version)||p.status!==\"APPROVED\"||p.max_lead_days!==14||p.min_warranty_months!==12)return hold(\"policy_invalid\");\nif(!scope(b,t)||!id(b.snapshot_id)||!pos(b.version)||!iso(b.as_of)||Date.parse(b.as_of)>Date.parse(t.as_of)||Date.parse(t.as_of)-Date.parse(b.as_of)>600000)return hold(\"snapshot_invalid_or_stale\");\nif(!obj(r)||!id(r.id)||!pos(r.version)||r.status!==\"CLOSED_FOR_REVIEW\"||r.currency!==\"USD\"||r.delivery_basis!==\"DELIVERED_SITE\"||r.tax_basis!==\"EXCLUDED\"||!iso(r.deadline)||r.deadline>b.as_of||!Array.isArray(r.lines)||r.lines.length<1||r.lines.length>20||r.lines.some(l=>!obj(l)||!id(l.sku)||!pos(l.quantity)||l.quantity>10000)||new Set(r.lines.map(l=>l.sku)).size!==r.lines.length||!Array.isArray(r.invited_suppliers)||r.invited_suppliers.length>100||r.invited_suppliers.some(x=>!id(x))||new Set(r.invited_suppliers).size!==r.invited_suppliers.length)return hold(\"rfq_invalid\");\nif(!Array.isArray(b.bids)||b.bids.length>100||b.bids.some(q=>!scope(q,t)||!id(q.bid_id)||!pos(q.version)||!r.invited_suppliers.includes(q.supplier_id)||q.rfq_id!==r.id||q.rfq_version!==r.version||!id(q.source_ref)||!iso(q.received)||q.received>b.as_of||!date(q.valid_until)||!pos(q.lead_days)||!int(q.warranty_months)||!int(q.freight_minor)||typeof q.currency!==\"string\"||typeof q.delivery_basis!==\"string\"||typeof q.tax_basis!==\"string\"||![\"SOURCE_VERIFIED\",\"PENDING\"].includes(q.review_status)||!Array.isArray(q.lines)||q.lines.length>20||q.lines.some(l=>!obj(l)||!id(l.sku)||!pos(l.quantity)||l.quantity>10000||!int(l.unit_minor))||new Set(q.lines.map(l=>l.sku)).size!==q.lines.length))return hold(\"bid_invalid\");\nfor(const key of [\"bid_id\",\"source_ref\",\"supplier_id\"])if(new Set(b.bids.map(q=>q[key])).size!==b.bids.length)return hold(\"ambiguous_bid_revision\");\nreturn emit();\n"
+      },
+      "id": "bb3427a9-f3c9-5c09-aa88-62748806f65f",
+      "name": "Authorize Snapshot",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        690,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const s=structuredClone($input.first().json);\nconst obj=x=>x!==null&&typeof x===\"object\"&&!Array.isArray(x);\nconst id=x=>typeof x===\"string\"&&/^[A-Z0-9-]{1,50}$/.test(x);\nconst int=x=>Number.isSafeInteger(x)&&x>=0&&x<=1000000000;\nconst pos=x=>int(x)&&x>0;\nconst iso=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().replace(\".000Z\",\"Z\")===x;\nconst date=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x)&&iso(x+\"T00:00:00Z\");\nconst keys=(x,allowed)=>obj(x)&&Object.keys(x).length===allowed.length&&allowed.every(k=>Object.hasOwn(x,k));\nconst canonical=x=>Array.isArray(x)?x.map(canonical):obj(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])])):x;\nconst same=(a,b)=>JSON.stringify(canonical(a))===JSON.stringify(canonical(b));\nconst emit=()=>[{json:s}];\nconst hold=r=>{s.status=\"HOLD\";s.reason=r;return emit();};\nconst scope=(x,t)=>obj(x)&&x.tenant===t.tenant&&x.entity===t.entity;\nconst goodContext=(t,role)=>obj(t)&&id(t.tenant)&&id(t.entity)&&iso(t.as_of)&&t.role===role&&t.active===true&&iso(t.expires)&&t.expires>t.as_of;\nconst invkey=(supplier,no)=>supplier+\":\"+no;\n\nif(s.status!==\"PENDING\")return emit();\nconst {rfq:r,bids}=s.snapshot,p=s.policy,t=s.trusted;\nconst rows=[];\nfor(const q of bids){\n const reasons=[];\n if(q.review_status!==\"SOURCE_VERIFIED\")reasons.push(\"SOURCE_NOT_VERIFIED\");\n if(q.received>r.deadline)reasons.push(\"LATE\");\n if(q.valid_until<t.as_of.slice(0,10))reasons.push(\"EXPIRED\");\n if(q.currency!==r.currency)reasons.push(\"CURRENCY_MISMATCH\");\n if(q.delivery_basis!==r.delivery_basis||q.tax_basis!==r.tax_basis)reasons.push(\"TERMS_MISMATCH\");\n if(q.lead_days>p.max_lead_days)reasons.push(\"LEAD_TIME\");\n if(q.warranty_months<p.min_warranty_months)reasons.push(\"WARRANTY\");\n const complete=q.lines.length===r.lines.length&&r.lines.every(l=>q.lines.some(b=>b.sku===l.sku&&b.quantity===l.quantity));\n if(!complete)reasons.push(\"SCOPE_MISMATCH\");\n let cost=null;\n if(complete&&q.currency===r.currency&&q.delivery_basis===r.delivery_basis&&q.tax_basis===r.tax_basis&&q.review_status===\"SOURCE_VERIFIED\"){\n   const subtotal=q.lines.reduce((n,l)=>n+l.quantity*l.unit_minor,0);\n   const total=subtotal+q.freight_minor;\n   if(!int(total))return hold(\"cost_bound\");\n   cost={subtotal_minor:subtotal,freight_minor:q.freight_minor,total_minor:total};\n }\n rows.push({supplier_id:q.supplier_id,bid_id:q.bid_id,bid_version:q.version,source_ref:q.source_ref,lead_days:q.lead_days,warranty_months:q.warranty_months,valid_until:q.valid_until,cost,reasons,eligible:reasons.length===0});\n}\nconst comparable=rows.filter(x=>x.eligible).sort((a,b)=>a.cost.total_minor-b.cost.total_minor||a.supplier_id.localeCompare(b.supplier_id));\nconst ranked=comparable.map(q=>({supplier_id:q.supplier_id,total_minor:q.cost.total_minor,rank:1+comparable.filter(x=>x.cost.total_minor<q.cost.total_minor).length}));\ns.plan={rows,ranked,unanswered:r.invited_suppliers.filter(x=>!bids.some(q=>q.supplier_id===x)),tie_at_lowest:ranked.length>1&&ranked[0].total_minor===ranked[1].total_minor};\nreturn emit();\n"
+      },
+      "id": "b5776164-1385-5cf1-b183-984e42004852",
+      "name": "Compare Eligible Quotes",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        910,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const s=structuredClone($input.first().json);\nconst obj=x=>x!==null&&typeof x===\"object\"&&!Array.isArray(x);\nconst id=x=>typeof x===\"string\"&&/^[A-Z0-9-]{1,50}$/.test(x);\nconst int=x=>Number.isSafeInteger(x)&&x>=0&&x<=1000000000;\nconst pos=x=>int(x)&&x>0;\nconst iso=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().replace(\".000Z\",\"Z\")===x;\nconst date=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x)&&iso(x+\"T00:00:00Z\");\nconst keys=(x,allowed)=>obj(x)&&Object.keys(x).length===allowed.length&&allowed.every(k=>Object.hasOwn(x,k));\nconst canonical=x=>Array.isArray(x)?x.map(canonical):obj(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])])):x;\nconst same=(a,b)=>JSON.stringify(canonical(a))===JSON.stringify(canonical(b));\nconst emit=()=>[{json:s}];\nconst hold=r=>{s.status=\"HOLD\";s.reason=r;return emit();};\nconst scope=(x,t)=>obj(x)&&x.tenant===t.tenant&&x.entity===t.entity;\nconst goodContext=(t,role)=>obj(t)&&id(t.tenant)&&id(t.entity)&&iso(t.as_of)&&t.role===role&&t.active===true&&iso(t.expires)&&t.expires>t.as_of;\nconst invkey=(supplier,no)=>supplier+\":\"+no;\n\nlet report=null;\nif(s.status===\"PENDING\"){\n const {snapshot:b,trusted:t,policy:p}=s;\n report={tenant:t.tenant,entity:t.entity,as_of:t.as_of,snapshot_id:b.snapshot_id,snapshot_version:b.version,policy_id:p.id,policy_version:p.version,rfq_id:b.rfq.id,rfq_version:b.rfq.version,currency:b.rfq.currency,tax_basis:b.rfq.tax_basis,delivery_basis:b.rfq.delivery_basis,...s.plan,review_status:\"HUMAN_REVIEW_REQUIRED\"};\n}\nreturn [{json:{status:report?(report.ranked.length?\"RFQ_COMPARISON_DRAFT\":\"NO_COMPARABLE_BIDS\"):\"HOLD\",reason:report?null:s.reason,report,award_created:false,po_created:false,message_sent:false,external_write_permitted:false}}];\n"
+      },
+      "id": "e2c7f723-02f1-5449-aae7-0972bc4b6603",
+      "name": "Render Review",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1130,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic Fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic Fixture": {
+      "main": [
+        [
+          {
+            "node": "Authorize Snapshot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Authorize Snapshot": {
+      "main": [
+        [
+          {
+            "node": "Compare Eligible Quotes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compare Eligible Quotes": {
+      "main": [
+        [
+          {
+            "node": "Render Review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "versionId": "66c2081c-3788-5132-a7de-5064b3c95de7"
+}

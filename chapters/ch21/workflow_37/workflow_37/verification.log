@@ -1,0 +1,211 @@
+PASS inactive graph
+PASS baseline 1 ready 4 exceptions
+PASS A ready for review only
+PASS B expired insurance
+PASS C missing registration
+PASS D bank check pending
+PASS E duplicate existing registry
+PASS validity inclusive today
+PASS quarantine not processed
+PASS pending scan
+PASS unverified source evidence
+PASS subject mismatch
+PASS document separation of duties
+PASS failed bank check
+PASS bank separation of duties
+PASS bank age exactly 30 days
+PASS bank 30 days plus second stale
+PASS duplicate pending registry flags both
+PASS no documents routes exceptions
+PASS no applications valid empty queue
+PASS same input stable
+PASS provenance retained
+PASS inactive session
+PASS expired session
+PASS wrong role
+PASS scope mismatch policy
+PASS unapproved policy
+PASS missing policy document type
+PASS stale snapshot
+PASS future snapshot
+PASS snapshot entity mismatch
+PASS duplicate existing ID
+PASS application not submitted
+PASS application wrong scope
+PASS bank check after snapshot
+PASS bank invalid status
+PASS duplicate application ID
+PASS duplicate doc kind
+PASS unknown doc kind
+PASS invalid expiry
+PASS expiry before issue
+PASS future issue
+PASS review after snapshot
+PASS document evidence reused
+PASS bank evidence reused
+45 tests passed. No live scan, bank verification, activation or external write.
+{
+  "status": "VENDOR_REVIEW_QUEUE",
+  "reason": null,
+  "report": {
+    "tenant": "ACME",
+    "entity": "US01",
+    "as_of": "2027-01-25T09:00:00Z",
+    "snapshot_id": "VENDOR-SNAP-601",
+    "snapshot_version": 4,
+    "policy_id": "VENDOR-POL-01",
+    "policy_version": 1,
+    "rows": [
+      {
+        "application_id": "APP-A",
+        "application_version": 1,
+        "registry_id": "REG-APP-A",
+        "document_refs": [
+          {
+            "kind": "REGISTRATION",
+            "document_id": "APP-A-REGISTRATION",
+            "version": 1,
+            "source_ref": "SOURCE-APP-A-REGISTRATION"
+          },
+          {
+            "kind": "TAX_CERT",
+            "document_id": "APP-A-TAX-CERT",
+            "version": 1,
+            "source_ref": "SOURCE-APP-A-TAX-CERT"
+          },
+          {
+            "kind": "INSURANCE",
+            "document_id": "APP-A-INSURANCE",
+            "version": 1,
+            "source_ref": "SOURCE-APP-A-INSURANCE"
+          }
+        ],
+        "bank_evidence_ref": "BANK-CHECK-APP-A",
+        "reasons": [],
+        "review_state": "READY_FOR_HUMAN_REVIEW"
+      },
+      {
+        "application_id": "APP-B",
+        "application_version": 1,
+        "registry_id": "REG-APP-B",
+        "document_refs": [
+          {
+            "kind": "REGISTRATION",
+            "document_id": "APP-B-REGISTRATION",
+            "version": 1,
+            "source_ref": "SOURCE-APP-B-REGISTRATION"
+          },
+          {
+            "kind": "TAX_CERT",
+            "document_id": "APP-B-TAX-CERT",
+            "version": 1,
+            "source_ref": "SOURCE-APP-B-TAX-CERT"
+          },
+          {
+            "kind": "INSURANCE",
+            "document_id": "APP-B-INSURANCE",
+            "version": 1,
+            "source_ref": "SOURCE-APP-B-INSURANCE"
+          }
+        ],
+        "bank_evidence_ref": "BANK-CHECK-APP-B",
+        "reasons": [
+          "INSURANCE:EXPIRED"
+        ],
+        "review_state": "EXCEPTION_REVIEW"
+      },
+      {
+        "application_id": "APP-C",
+        "application_version": 1,
+        "registry_id": "REG-APP-C",
+        "document_refs": [
+          {
+            "kind": "TAX_CERT",
+            "document_id": "APP-C-TAX-CERT",
+            "version": 1,
+            "source_ref": "SOURCE-APP-C-TAX-CERT"
+          },
+          {
+            "kind": "INSURANCE",
+            "document_id": "APP-C-INSURANCE",
+            "version": 1,
+            "source_ref": "SOURCE-APP-C-INSURANCE"
+          }
+        ],
+        "bank_evidence_ref": "BANK-CHECK-APP-C",
+        "reasons": [
+          "REGISTRATION:MISSING"
+        ],
+        "review_state": "EXCEPTION_REVIEW"
+      },
+      {
+        "application_id": "APP-D",
+        "application_version": 1,
+        "registry_id": "REG-APP-D",
+        "document_refs": [
+          {
+            "kind": "REGISTRATION",
+            "document_id": "APP-D-REGISTRATION",
+            "version": 1,
+            "source_ref": "SOURCE-APP-D-REGISTRATION"
+          },
+          {
+            "kind": "TAX_CERT",
+            "document_id": "APP-D-TAX-CERT",
+            "version": 1,
+            "source_ref": "SOURCE-APP-D-TAX-CERT"
+          },
+          {
+            "kind": "INSURANCE",
+            "document_id": "APP-D-INSURANCE",
+            "version": 1,
+            "source_ref": "SOURCE-APP-D-INSURANCE"
+          }
+        ],
+        "bank_evidence_ref": "BANK-CHECK-APP-D",
+        "reasons": [
+          "BANK_CHECK_PENDING_OR_FAILED"
+        ],
+        "review_state": "EXCEPTION_REVIEW"
+      },
+      {
+        "application_id": "APP-E",
+        "application_version": 1,
+        "registry_id": "REG-EXISTING",
+        "document_refs": [
+          {
+            "kind": "REGISTRATION",
+            "document_id": "APP-E-REGISTRATION",
+            "version": 1,
+            "source_ref": "SOURCE-APP-E-REGISTRATION"
+          },
+          {
+            "kind": "TAX_CERT",
+            "document_id": "APP-E-TAX-CERT",
+            "version": 1,
+            "source_ref": "SOURCE-APP-E-TAX-CERT"
+          },
+          {
+            "kind": "INSURANCE",
+            "document_id": "APP-E-INSURANCE",
+            "version": 1,
+            "source_ref": "SOURCE-APP-E-INSURANCE"
+          }
+        ],
+        "bank_evidence_ref": "BANK-CHECK-APP-E",
+        "reasons": [
+          "DUPLICATE_REGISTRY_REVIEW"
+        ],
+        "review_state": "EXCEPTION_REVIEW"
+      }
+    ],
+    "ready_count": 1,
+    "exception_count": 4,
+    "review_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  "document_scanned": false,
+  "bank_verified_live": false,
+  "vendor_created": false,
+  "vendor_activated": false,
+  "external_write_permitted": false
+}

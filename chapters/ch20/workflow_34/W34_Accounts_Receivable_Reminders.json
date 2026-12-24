@@ -1,0 +1,124 @@
+{
+  "name": "Workflow 34: Accounts Receivable Reminders (simulation)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "9d2578de-2384-5612-8d96-f02e61c84cb1",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        250,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{json:{\n  \"trusted\": {\n    \"tenant\": \"ACME\",\n    \"entity\": \"US01\",\n    \"as_of\": \"2027-01-18T09:00:00Z\",\n    \"role\": \"AR_REVIEWER\",\n    \"active\": true,\n    \"expires\": \"2027-01-18T10:00:00Z\"\n  },\n  \"policy\": {\n    \"tenant\": \"ACME\",\n    \"entity\": \"US01\",\n    \"id\": \"AR-POL-01\",\n    \"version\": 1,\n    \"status\": \"APPROVED\",\n    \"grace_days\": 3,\n    \"cooldown_days\": 7,\n    \"internal_escalation_days\": 61\n  },\n  \"snapshot\": {\n    \"tenant\": \"ACME\",\n    \"entity\": \"US01\",\n    \"snapshot_id\": \"AR-SNAP-120\",\n    \"version\": 8,\n    \"as_of\": \"2027-01-18T08:55:00Z\",\n    \"currency\": \"USD\",\n    \"invoices\": [\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"US01\",\n        \"invoice_id\": \"AR-001\",\n        \"customer_id\": \"C001\",\n        \"version\": 1,\n        \"issue_date\": \"2026-12-06\",\n        \"due_date\": \"2027-01-05\",\n        \"currency\": \"USD\",\n        \"original_minor\": 100000,\n        \"paid_minor\": 30000,\n        \"credit_minor\": 5000,\n        \"status\": \"OPEN\",\n        \"disputed\": false,\n        \"promise_until\": null\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"US01\",\n        \"invoice_id\": \"AR-002\",\n        \"customer_id\": \"C001\",\n        \"version\": 1,\n        \"issue_date\": \"2026-11-20\",\n        \"due_date\": \"2026-12-20\",\n        \"currency\": \"USD\",\n        \"original_minor\": 40000,\n        \"paid_minor\": 0,\n        \"credit_minor\": 0,\n        \"status\": \"OPEN\",\n        \"disputed\": false,\n        \"promise_until\": null\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"US01\",\n        \"invoice_id\": \"AR-003\",\n        \"customer_id\": \"C002\",\n        \"version\": 1,\n        \"issue_date\": \"2026-11-01\",\n        \"due_date\": \"2026-12-01\",\n        \"currency\": \"USD\",\n        \"original_minor\": 80000,\n        \"paid_minor\": 0,\n        \"credit_minor\": 0,\n        \"status\": \"OPEN\",\n        \"disputed\": true,\n        \"promise_until\": null\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"US01\",\n        \"invoice_id\": \"AR-004\",\n        \"customer_id\": \"C003\",\n        \"version\": 1,\n        \"issue_date\": \"2026-12-18\",\n        \"due_date\": \"2027-01-17\",\n        \"currency\": \"USD\",\n        \"original_minor\": 30000,\n        \"paid_minor\": 0,\n        \"credit_minor\": 0,\n        \"status\": \"OPEN\",\n        \"disputed\": false,\n        \"promise_until\": null\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"US01\",\n        \"invoice_id\": \"AR-005\",\n        \"customer_id\": \"C004\",\n        \"version\": 1,\n        \"issue_date\": \"2026-12-26\",\n        \"due_date\": \"2027-01-25\",\n        \"currency\": \"USD\",\n        \"original_minor\": 50000,\n        \"paid_minor\": 0,\n        \"credit_minor\": 0,\n        \"status\": \"OPEN\",\n        \"disputed\": false,\n        \"promise_until\": null\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"US01\",\n        \"invoice_id\": \"AR-006\",\n        \"customer_id\": \"C005\",\n        \"version\": 1,\n        \"issue_date\": \"2026-10-21\",\n        \"due_date\": \"2026-11-20\",\n        \"currency\": \"USD\",\n        \"original_minor\": 25000,\n        \"paid_minor\": 0,\n        \"credit_minor\": 0,\n        \"status\": \"OPEN\",\n        \"disputed\": false,\n        \"promise_until\": \"2027-01-22\"\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"US01\",\n        \"invoice_id\": \"AR-007\",\n        \"customer_id\": \"C006\",\n        \"version\": 1,\n        \"issue_date\": \"2026-12-02\",\n        \"due_date\": \"2027-01-01\",\n        \"currency\": \"USD\",\n        \"original_minor\": 12000,\n        \"paid_minor\": 12000,\n        \"credit_minor\": 0,\n        \"status\": \"SETTLED\",\n        \"disputed\": false,\n        \"promise_until\": null\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"US01\",\n        \"invoice_id\": \"AR-008\",\n        \"customer_id\": \"C007\",\n        \"version\": 1,\n        \"issue_date\": \"2026-09-15\",\n        \"due_date\": \"2026-10-15\",\n        \"currency\": \"USD\",\n        \"original_minor\": 90000,\n        \"paid_minor\": 0,\n        \"credit_minor\": 0,\n        \"status\": \"OPEN\",\n        \"disputed\": false,\n        \"promise_until\": null\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"US01\",\n        \"invoice_id\": \"AR-009\",\n        \"customer_id\": \"C008\",\n        \"version\": 1,\n        \"issue_date\": \"2026-12-03\",\n        \"due_date\": \"2027-01-02\",\n        \"currency\": \"USD\",\n        \"original_minor\": 10000,\n        \"paid_minor\": 0,\n        \"credit_minor\": 0,\n        \"status\": \"OPEN\",\n        \"disputed\": false,\n        \"promise_until\": null\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"US01\",\n        \"invoice_id\": \"AR-010\",\n        \"customer_id\": \"C009\",\n        \"version\": 1,\n        \"issue_date\": \"2026-10-02\",\n        \"due_date\": \"2026-11-01\",\n        \"currency\": \"USD\",\n        \"original_minor\": 60000,\n        \"paid_minor\": 0,\n        \"credit_minor\": 0,\n        \"status\": \"OPEN\",\n        \"disputed\": false,\n        \"promise_until\": null\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"US01\",\n        \"invoice_id\": \"AR-011\",\n        \"customer_id\": \"C010\",\n        \"version\": 1,\n        \"issue_date\": \"2026-11-10\",\n        \"due_date\": \"2026-12-10\",\n        \"currency\": \"USD\",\n        \"original_minor\": 70000,\n        \"paid_minor\": 0,\n        \"credit_minor\": 0,\n        \"status\": \"OPEN\",\n        \"disputed\": false,\n        \"promise_until\": null\n      }\n    ],\n    \"customers\": [\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"US01\",\n        \"customer_id\": \"C001\",\n        \"version\": 1,\n        \"status\": \"ACTIVE\",\n        \"contact_id\": \"CONTACT-C001\",\n        \"reminders_allowed\": true,\n        \"last_contact_date\": null\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"US01\",\n        \"customer_id\": \"C002\",\n        \"version\": 1,\n        \"status\": \"ACTIVE\",\n        \"contact_id\": \"CONTACT-C002\",\n        \"reminders_allowed\": true,\n        \"last_contact_date\": null\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"US01\",\n        \"customer_id\": \"C003\",\n        \"version\": 1,\n        \"status\": \"ACTIVE\",\n        \"contact_id\": \"CONTACT-C003\",\n        \"reminders_allowed\": true,\n        \"last_contact_date\": null\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"US01\",\n        \"customer_id\": \"C004\",\n        \"version\": 1,\n        \"status\": \"ACTIVE\",\n        \"contact_id\": \"CONTACT-C004\",\n        \"reminders_allowed\": true,\n        \"last_contact_date\": null\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"US01\",\n        \"customer_id\": \"C005\",\n        \"version\": 1,\n        \"status\": \"ACTIVE\",\n        \"contact_id\": \"CONTACT-C005\",\n        \"reminders_allowed\": true,\n        \"last_contact_date\": null\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"US01\",\n        \"customer_id\": \"C006\",\n        \"version\": 1,\n        \"status\": \"ACTIVE\",\n        \"contact_id\": \"CONTACT-C006\",\n        \"reminders_allowed\": true,\n        \"last_contact_date\": null\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"US01\",\n        \"customer_id\": \"C007\",\n        \"version\": 1,\n        \"status\": \"ACTIVE\",\n        \"contact_id\": \"CONTACT-C007\",\n        \"reminders_allowed\": false,\n        \"last_contact_date\": null\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"US01\",\n        \"customer_id\": \"C008\",\n        \"version\": 1,\n        \"status\": \"ACTIVE\",\n        \"contact_id\": \"CONTACT-C008\",\n        \"reminders_allowed\": true,\n        \"last_contact_date\": \"2027-01-15\"\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"US01\",\n        \"customer_id\": \"C009\",\n        \"version\": 1,\n        \"status\": \"ACTIVE\",\n        \"contact_id\": \"CONTACT-C009\",\n        \"reminders_allowed\": true,\n        \"last_contact_date\": null\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"US01\",\n        \"customer_id\": \"C010\",\n        \"version\": 1,\n        \"status\": \"ACTIVE\",\n        \"contact_id\": \"CONTACT-C010\",\n        \"reminders_allowed\": true,\n        \"last_contact_date\": null\n      }\n    ]\n  }\n}}];"
+      },
+      "id": "f4d160ce-2559-5403-bead-57751ff389b2",
+      "name": "Synthetic Fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        470,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const s=structuredClone($input.first().json);\nconst obj=x=>x!==null&&typeof x===\"object\"&&!Array.isArray(x);\nconst id=x=>typeof x===\"string\"&&/^[A-Z0-9-]{1,50}$/.test(x);\nconst int=x=>Number.isSafeInteger(x)&&x>=0&&x<=1000000000;\nconst pos=x=>int(x)&&x>0;\nconst iso=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().replace(\".000Z\",\"Z\")===x;\nconst date=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x)&&iso(x+\"T00:00:00Z\");\nconst keys=(x,allowed)=>obj(x)&&Object.keys(x).length===allowed.length&&allowed.every(k=>Object.hasOwn(x,k));\nconst canonical=x=>Array.isArray(x)?x.map(canonical):obj(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])])):x;\nconst same=(a,b)=>JSON.stringify(canonical(a))===JSON.stringify(canonical(b));\nconst emit=()=>[{json:s}];\nconst hold=r=>{s.status=\"HOLD\";s.reason=r;return emit();};\nconst scope=(x,t)=>obj(x)&&x.tenant===t.tenant&&x.entity===t.entity;\nconst goodContext=(t,role)=>obj(t)&&id(t.tenant)&&id(t.entity)&&iso(t.as_of)&&t.role===role&&t.active===true&&iso(t.expires)&&t.expires>t.as_of;\nconst invkey=(supplier,no)=>supplier+\":\"+no;\n\ns.status=\"PENDING\";s.reason=null;\nconst t=s.trusted,p=s.policy,b=s.snapshot;\nif(!goodContext(t,\"AR_REVIEWER\"))return hold(\"session_invalid\");\nif(!scope(p,t)||!id(p.id)||!pos(p.version)||p.status!==\"APPROVED\"||p.grace_days!==3||p.cooldown_days!==7||p.internal_escalation_days!==61)return hold(\"policy_invalid\");\nif(!scope(b,t)||!id(b.snapshot_id)||!pos(b.version)||!iso(b.as_of)||Date.parse(b.as_of)>Date.parse(t.as_of)||Date.parse(t.as_of)-Date.parse(b.as_of)>600000||b.currency!==\"USD\"||!Array.isArray(b.invoices)||b.invoices.length>100||!Array.isArray(b.customers)||b.customers.length>100)return hold(\"snapshot_invalid_or_stale\");\nconst today=t.as_of.slice(0,10);\nif(b.customers.some(c=>!scope(c,t)||!id(c.customer_id)||!pos(c.version)||![\"ACTIVE\",\"PAUSED\"].includes(c.status)||!id(c.contact_id)||typeof c.reminders_allowed!==\"boolean\"||(c.last_contact_date!==null&&(!date(c.last_contact_date)||c.last_contact_date>today)))||new Set(b.customers.map(c=>c.customer_id)).size!==b.customers.length||new Set(b.customers.map(c=>c.contact_id)).size!==b.customers.length)return hold(\"customer_invalid\");\nconst customers=new Set(b.customers.map(c=>c.customer_id));\nif(b.invoices.some(i=>!scope(i,t)||!id(i.invoice_id)||!customers.has(i.customer_id)||!pos(i.version)||!date(i.issue_date)||i.issue_date>today||!date(i.due_date)||i.due_date<i.issue_date||i.currency!==\"USD\"||!pos(i.original_minor)||!int(i.paid_minor)||!int(i.credit_minor)||i.paid_minor+i.credit_minor>i.original_minor||![\"OPEN\",\"SETTLED\"].includes(i.status)||(i.status===\"SETTLED\")!==(i.original_minor===i.paid_minor+i.credit_minor)||typeof i.disputed!==\"boolean\"||(i.promise_until!==null&&!date(i.promise_until)))||new Set(b.invoices.map(i=>i.invoice_id)).size!==b.invoices.length)return hold(\"invoice_invalid\");\nreturn emit();\n"
+      },
+      "id": "d2df7b78-bab5-5683-9639-a25c6cabb2fd",
+      "name": "Validate Scope",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        690,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const s=structuredClone($input.first().json);\nconst obj=x=>x!==null&&typeof x===\"object\"&&!Array.isArray(x);\nconst id=x=>typeof x===\"string\"&&/^[A-Z0-9-]{1,50}$/.test(x);\nconst int=x=>Number.isSafeInteger(x)&&x>=0&&x<=1000000000;\nconst pos=x=>int(x)&&x>0;\nconst iso=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().replace(\".000Z\",\"Z\")===x;\nconst date=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x)&&iso(x+\"T00:00:00Z\");\nconst keys=(x,allowed)=>obj(x)&&Object.keys(x).length===allowed.length&&allowed.every(k=>Object.hasOwn(x,k));\nconst canonical=x=>Array.isArray(x)?x.map(canonical):obj(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])])):x;\nconst same=(a,b)=>JSON.stringify(canonical(a))===JSON.stringify(canonical(b));\nconst emit=()=>[{json:s}];\nconst hold=r=>{s.status=\"HOLD\";s.reason=r;return emit();};\nconst scope=(x,t)=>obj(x)&&x.tenant===t.tenant&&x.entity===t.entity;\nconst goodContext=(t,role)=>obj(t)&&id(t.tenant)&&id(t.entity)&&iso(t.as_of)&&t.role===role&&t.active===true&&iso(t.expires)&&t.expires>t.as_of;\nconst invkey=(supplier,no)=>supplier+\":\"+no;\n\nif(s.status!==\"PENDING\")return emit();\nconst t=s.trusted,p=s.policy,b=s.snapshot,today=t.as_of.slice(0,10);\nconst days=(d)=>Math.round((Date.parse(today+\"T00:00:00Z\")-Date.parse(d+\"T00:00:00Z\"))/86400000);\nconst customerMap=new Map(b.customers.map(c=>[c.customer_id,c]));\nconst aged={CURRENT:0,D1_30:0,D31_60:0,D61_90:0,D91_PLUS:0};\nconst rows=b.invoices.map(i=>{const open=i.original_minor-i.paid_minor-i.credit_minor,d=days(i.due_date);return {...i,open_minor:open,days_overdue:Math.max(0,d),bucket:d<=0?\"CURRENT\":d<=30?\"D1_30\":d<=60?\"D31_60\":d<=90?\"D61_90\":\"D91_PLUS\"}});\nconst allOpen=rows.filter(i=>i.open_minor>0),paused=new Map();\nfor(const i of allOpen){\n if(i.disputed)paused.set(i.customer_id,\"CUSTOMER_DISPUTE_REVIEW\");\n else if(i.promise_until!==null&&i.promise_until>=today&&!paused.has(i.customer_id))paused.set(i.customer_id,\"CUSTOMER_PROMISE_ACTIVE\");\n}\nconst eligible=new Map(),decisions=[];\nfor(const i of rows){\n const c=customerMap.get(i.customer_id);\n aged[i.bucket]+=i.open_minor;\n let reason=null;\n if(i.open_minor===0)reason=\"SETTLED\";\n else if(paused.has(i.customer_id))reason=paused.get(i.customer_id);\n else if(c.status!==\"ACTIVE\"||!c.reminders_allowed)reason=\"CUSTOMER_CONTACT_PAUSED\";\n else if(i.days_overdue<p.grace_days)reason=\"NOT_DUE_OR_GRACE\";\n else if(i.days_overdue>=p.internal_escalation_days)reason=\"INTERNAL_REVIEW_ONLY\";\n else if(c.last_contact_date!==null&&days(c.last_contact_date)<p.cooldown_days)reason=\"CONTACT_COOLDOWN\";\n else {if(!eligible.has(i.customer_id))eligible.set(i.customer_id,[]);eligible.get(i.customer_id).push(i);}\n decisions.push({invoice_id:i.invoice_id,invoice_version:i.version,customer_id:i.customer_id,open_minor:i.open_minor,days_overdue:i.days_overdue,bucket:i.bucket,decision:reason||\"DRAFT_ELIGIBLE\"});\n}\nconst sum=Object.values(aged).reduce((n,v)=>n+v,0);\nif(!int(sum))return hold(\"aggregate_out_of_bounds\");\ns.plan={aging_minor:aged,open_total_minor:sum,invoice_decisions:decisions,groups:[...eligible.entries()].map(([cid,rs])=>({customer_id:cid,contact_id:customerMap.get(cid).contact_id,customer_version:customerMap.get(cid).version,oldest_days:Math.max(...rs.map(i=>i.days_overdue)),total_minor:rs.reduce((n,i)=>n+i.open_minor,0),invoices:rs.map(i=>({invoice_id:i.invoice_id,version:i.version,open_minor:i.open_minor,due_date:i.due_date,days_overdue:i.days_overdue})).sort((a,b)=>b.days_overdue-a.days_overdue||a.invoice_id.localeCompare(b.invoice_id))})).sort((a,b)=>b.oldest_days-a.oldest_days||b.total_minor-a.total_minor||a.customer_id.localeCompare(b.customer_id))};\nreturn emit();\n"
+      },
+      "id": "bdc09ed0-24fa-5d76-8469-2fb263e08e1a",
+      "name": "Age and Prioritize",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        910,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const s=structuredClone($input.first().json);\nconst obj=x=>x!==null&&typeof x===\"object\"&&!Array.isArray(x);\nconst id=x=>typeof x===\"string\"&&/^[A-Z0-9-]{1,50}$/.test(x);\nconst int=x=>Number.isSafeInteger(x)&&x>=0&&x<=1000000000;\nconst pos=x=>int(x)&&x>0;\nconst iso=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().replace(\".000Z\",\"Z\")===x;\nconst date=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x)&&iso(x+\"T00:00:00Z\");\nconst keys=(x,allowed)=>obj(x)&&Object.keys(x).length===allowed.length&&allowed.every(k=>Object.hasOwn(x,k));\nconst canonical=x=>Array.isArray(x)?x.map(canonical):obj(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])])):x;\nconst same=(a,b)=>JSON.stringify(canonical(a))===JSON.stringify(canonical(b));\nconst emit=()=>[{json:s}];\nconst hold=r=>{s.status=\"HOLD\";s.reason=r;return emit();};\nconst scope=(x,t)=>obj(x)&&x.tenant===t.tenant&&x.entity===t.entity;\nconst goodContext=(t,role)=>obj(t)&&id(t.tenant)&&id(t.entity)&&iso(t.as_of)&&t.role===role&&t.active===true&&iso(t.expires)&&t.expires>t.as_of;\nconst invkey=(supplier,no)=>supplier+\":\"+no;\n\nconst ready=s.status===\"PENDING\";\nconst fmt=n=>Math.floor(n/100)+\".\"+String(n%100).padStart(2,\"0\");\nlet report=null;\nif(ready){\n const t=s.trusted,b=s.snapshot,p=s.policy;\n const drafts=s.plan.groups.map(g=>({...g,review_key:[t.tenant,t.entity,b.snapshot_id,b.version,p.version,g.customer_id].join(\":\"),subject:\"Account statement reminder\",body:\"Hello, our records show the following open invoices as of \"+t.as_of.slice(0,10)+\":\\n\"+g.invoices.map(i=>i.invoice_id+\" (due \"+i.due_date+\"): USD \"+fmt(i.open_minor)).join(\"\\n\")+\"\\nTotal open in this reminder: USD \"+fmt(g.total_minor)+\". If payment has already been made or you need to discuss an invoice, please contact your usual accounts receivable representative. Thank you.\",review_status:\"HUMAN_REVIEW_REQUIRED\",sent:false}));\n report={tenant:t.tenant,entity:t.entity,as_of:t.as_of,snapshot_id:b.snapshot_id,snapshot_version:b.version,policy_id:p.id,policy_version:p.version,currency:b.currency,aging_minor:s.plan.aging_minor,open_total_minor:s.plan.open_total_minor,invoice_decisions:s.plan.invoice_decisions,drafts};\n}\nreturn [{json:{status:ready?(report.drafts.length?\"REMINDER_REVIEW_DRAFTS\":\"NO_DRAFTS\"):\"HOLD\",reason:ready?null:s.reason,report,sent:false,collection_action_taken:false,external_write_permitted:false}}];\n"
+      },
+      "id": "c7f5880d-ebf8-5b21-ae95-809212f1e588",
+      "name": "Render Review Drafts",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1130,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic Fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic Fixture": {
+      "main": [
+        [
+          {
+            "node": "Validate Scope",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Scope": {
+      "main": [
+        [
+          {
+            "node": "Age and Prioritize",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Age and Prioritize": {
+      "main": [
+        [
+          {
+            "node": "Render Review Drafts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "versionId": "46f72955-2eb1-58aa-a29e-c1f2cc9e54c5"
+}

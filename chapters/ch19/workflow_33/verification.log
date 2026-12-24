@@ -1,0 +1,95 @@
+PASS inactive graph
+PASS all two lines match for review
+PASS available quantities
+PASS accepted only and previous consumption
+PASS source versions
+PASS partial quantities allowed
+PASS same input same report
+PASS pending receipt is excluded
+PASS invoice price variance
+PASS receipt short after previous invoice
+PASS order short
+PASS item mismatch
+PASS unknown PO line
+PASS missing later accepted receipt
+PASS accepted becomes pending
+PASS new prior consumption
+PASS inactive session
+PASS expired session
+PASS unreviewed extraction draft
+PASS cross entity review
+PASS invalid document version
+PASS tax outside matching scope
+PASS unsupported currency
+PASS invalid invoice header date
+PASS invoice quantity decimal
+PASS invoice net line mismatch
+PASS invoice repeated PO line
+PASS subtotal inconsistency
+PASS stale snapshot
+PASS future snapshot
+PASS snapshot exact 10min allowed
+PASS scope mismatch snapshot
+PASS duplicate invoice already consumed
+PASS closed PO
+PASS PO supplier mismatch
+PASS PO currency mismatch
+PASS PO id mismatch
+PASS duplicate PO line
+PASS prior greater than order
+PASS negative prior
+PASS receipt duplicate
+PASS receipt other tenant
+PASS receipt other PO
+PASS receipt item mismatch
+PASS receipt negative qty
+PASS return unsupported
+PASS accepted greater than order
+PASS prior greater than accepted
+48 tests passed. No posting, payment approval, reservation or external write.
+{
+  "status": "MATCH_REVIEW_READY",
+  "reason": null,
+  "report": {
+    "tenant": "ACME",
+    "entity": "US01",
+    "review_id": "REV-0042",
+    "review_version": 1,
+    "invoice_no": "INV-2027-0042",
+    "po_id": "PO-2027-0100",
+    "po_version": 3,
+    "snapshot_id": "SNAP-100",
+    "snapshot_version": 13,
+    "lines": [
+      {
+        "po_line": "10",
+        "invoice_qty": 8,
+        "invoice_unit_minor": 2500,
+        "po_unit_minor": 2500,
+        "ordered_qty": 12,
+        "accepted_qty": 10,
+        "prior_invoiced_qty": 2,
+        "available_qty": 8,
+        "status": "MATCHED",
+        "reasons": []
+      },
+      {
+        "po_line": "20",
+        "invoice_qty": 2,
+        "invoice_unit_minor": 4000,
+        "po_unit_minor": 4000,
+        "ordered_qty": 5,
+        "accepted_qty": 3,
+        "prior_invoiced_qty": 1,
+        "available_qty": 2,
+        "status": "MATCHED",
+        "reasons": []
+      }
+    ],
+    "review_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  "posted": false,
+  "payment_authorized": false,
+  "quantity_reserved": false,
+  "external_write_permitted": false
+}

@@ -1,0 +1,124 @@
+{
+  "name": "Workflow 35: AI Assisted Cash Flow Forecasting (simulation)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "579d4186-c0df-5dd3-b512-1c37882b41bc",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        250,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{json:{\n  \"trusted\": {\n    \"tenant\": \"ACME\",\n    \"entity\": \"US01\",\n    \"as_of\": \"2027-01-18T09:00:00Z\",\n    \"role\": \"TREASURY_REVIEWER\",\n    \"active\": true,\n    \"expires\": \"2027-01-18T10:00:00Z\"\n  },\n  \"policy\": {\n    \"tenant\": \"ACME\",\n    \"entity\": \"US01\",\n    \"id\": \"CF-POL-01\",\n    \"version\": 2,\n    \"status\": \"APPROVED\",\n    \"horizon_weeks\": 4,\n    \"buffer_minor\": 100000,\n    \"scenarios\": [\n      {\n        \"id\": \"DOWNSIDE\",\n        \"receipt_bps\": 6000\n      },\n      {\n        \"id\": \"BASE\",\n        \"receipt_bps\": 8500\n      },\n      {\n        \"id\": \"UPSIDE\",\n        \"receipt_bps\": 10000\n      }\n    ]\n  },\n  \"snapshot\": {\n    \"tenant\": \"ACME\",\n    \"entity\": \"US01\",\n    \"snapshot_id\": \"CF-SNAP-120\",\n    \"version\": 4,\n    \"as_of\": \"2027-01-18T08:55:00Z\",\n    \"currency\": \"USD\",\n    \"opening\": {\n      \"balance_minor\": 500000,\n      \"cutoff\": \"2027-01-18T00:00:00Z\",\n      \"status\": \"RECONCILED\",\n      \"version\": 2\n    },\n    \"events\": [\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"US01\",\n        \"event_id\": \"E01\",\n        \"source_ref\": \"AR-100\",\n        \"version\": 1,\n        \"type\": \"EXPECTED_RECEIPT\",\n        \"date\": \"2027-01-20\",\n        \"amount_minor\": 400000,\n        \"currency\": \"USD\",\n        \"status\": \"APPROVED_FORECAST_INPUT\"\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"US01\",\n        \"event_id\": \"E02\",\n        \"source_ref\": \"AP-100\",\n        \"version\": 1,\n        \"type\": \"PLANNED_OUTFLOW\",\n        \"date\": \"2027-01-22\",\n        \"amount_minor\": 350000,\n        \"currency\": \"USD\",\n        \"status\": \"APPROVED_FORECAST_INPUT\"\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"US01\",\n        \"event_id\": \"E03\",\n        \"source_ref\": \"AR-101\",\n        \"version\": 1,\n        \"type\": \"EXPECTED_RECEIPT\",\n        \"date\": \"2027-01-26\",\n        \"amount_minor\": 300000,\n        \"currency\": \"USD\",\n        \"status\": \"APPROVED_FORECAST_INPUT\"\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"US01\",\n        \"event_id\": \"E04\",\n        \"source_ref\": \"PAYROLL-100\",\n        \"version\": 1,\n        \"type\": \"PLANNED_OUTFLOW\",\n        \"date\": \"2027-01-29\",\n        \"amount_minor\": 500000,\n        \"currency\": \"USD\",\n        \"status\": \"APPROVED_FORECAST_INPUT\"\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"US01\",\n        \"event_id\": \"E05\",\n        \"source_ref\": \"AR-102\",\n        \"version\": 1,\n        \"type\": \"EXPECTED_RECEIPT\",\n        \"date\": \"2027-02-03\",\n        \"amount_minor\": 250000,\n        \"currency\": \"USD\",\n        \"status\": \"APPROVED_FORECAST_INPUT\"\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"US01\",\n        \"event_id\": \"E06\",\n        \"source_ref\": \"AP-101\",\n        \"version\": 1,\n        \"type\": \"PLANNED_OUTFLOW\",\n        \"date\": \"2027-02-05\",\n        \"amount_minor\": 250000,\n        \"currency\": \"USD\",\n        \"status\": \"APPROVED_FORECAST_INPUT\"\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"US01\",\n        \"event_id\": \"E07\",\n        \"source_ref\": \"AR-103\",\n        \"version\": 1,\n        \"type\": \"EXPECTED_RECEIPT\",\n        \"date\": \"2027-02-10\",\n        \"amount_minor\": 200000,\n        \"currency\": \"USD\",\n        \"status\": \"APPROVED_FORECAST_INPUT\"\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"US01\",\n        \"event_id\": \"E08\",\n        \"source_ref\": \"AP-102\",\n        \"version\": 1,\n        \"type\": \"PLANNED_OUTFLOW\",\n        \"date\": \"2027-02-12\",\n        \"amount_minor\": 300000,\n        \"currency\": \"USD\",\n        \"status\": \"APPROVED_FORECAST_INPUT\"\n      }\n    ]\n  },\n  \"mock_model\": {\n    \"observations\": [\n      {\n        \"scenario\": \"DOWNSIDE\",\n        \"first_below_buffer\": \"2027-01-31\",\n        \"first_negative\": \"2027-02-07\"\n      },\n      {\n        \"scenario\": \"BASE\",\n        \"first_below_buffer\": \"2027-02-14\",\n        \"first_negative\": null\n      },\n      {\n        \"scenario\": \"UPSIDE\",\n        \"first_below_buffer\": null,\n        \"first_negative\": null\n      }\n    ]\n  }\n}}];"
+      },
+      "id": "7025e511-2f51-5c9f-99e3-3223e51d2ad5",
+      "name": "Synthetic Fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        470,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const s=structuredClone($input.first().json);\nconst obj=x=>x!==null&&typeof x===\"object\"&&!Array.isArray(x);\nconst id=x=>typeof x===\"string\"&&/^[A-Z0-9-]{1,50}$/.test(x);\nconst int=x=>Number.isSafeInteger(x)&&x>=0&&x<=1000000000;\nconst pos=x=>int(x)&&x>0;\nconst iso=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().replace(\".000Z\",\"Z\")===x;\nconst date=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x)&&iso(x+\"T00:00:00Z\");\nconst keys=(x,allowed)=>obj(x)&&Object.keys(x).length===allowed.length&&allowed.every(k=>Object.hasOwn(x,k));\nconst canonical=x=>Array.isArray(x)?x.map(canonical):obj(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])])):x;\nconst same=(a,b)=>JSON.stringify(canonical(a))===JSON.stringify(canonical(b));\nconst emit=()=>[{json:s}];\nconst hold=r=>{s.status=\"HOLD\";s.reason=r;return emit();};\nconst scope=(x,t)=>obj(x)&&x.tenant===t.tenant&&x.entity===t.entity;\nconst goodContext=(t,role)=>obj(t)&&id(t.tenant)&&id(t.entity)&&iso(t.as_of)&&t.role===role&&t.active===true&&iso(t.expires)&&t.expires>t.as_of;\nconst invkey=(supplier,no)=>supplier+\":\"+no;\n\ns.status=\"PENDING\";s.reason=null;\nconst t=s.trusted,p=s.policy,b=s.snapshot;\nif(!goodContext(t,\"TREASURY_REVIEWER\"))return hold(\"session_invalid\");\nif(!scope(p,t)||!id(p.id)||!pos(p.version)||p.status!==\"APPROVED\"||p.horizon_weeks!==4||!int(p.buffer_minor)||!same(p.scenarios,[{id:\"DOWNSIDE\",receipt_bps:6000},{id:\"BASE\",receipt_bps:8500},{id:\"UPSIDE\",receipt_bps:10000}]))return hold(\"policy_invalid\");\nif(!scope(b,t)||!id(b.snapshot_id)||!pos(b.version)||!iso(b.as_of)||Date.parse(b.as_of)>Date.parse(t.as_of)||Date.parse(t.as_of)-Date.parse(b.as_of)>600000||b.currency!==\"USD\"||!obj(b.opening)||!int(b.opening.balance_minor)||b.opening.status!==\"RECONCILED\"||!pos(b.opening.version)||b.opening.cutoff!==t.as_of.slice(0,10)+\"T00:00:00Z\"||!Array.isArray(b.events)||b.events.length>100)return hold(\"snapshot_invalid_or_stale\");\nconst start=Date.parse(b.opening.cutoff),end=start+28*86400000;\nif(b.events.some(e=>!scope(e,t)||!id(e.event_id)||!id(e.source_ref)||!pos(e.version)||![\"EXPECTED_RECEIPT\",\"PLANNED_OUTFLOW\"].includes(e.type)||!date(e.date)||Date.parse(e.date+\"T00:00:00Z\")<start||Date.parse(e.date+\"T00:00:00Z\")>=end||!pos(e.amount_minor)||e.currency!==\"USD\"||e.status!==\"APPROVED_FORECAST_INPUT\")||new Set(b.events.map(e=>e.event_id)).size!==b.events.length||new Set(b.events.map(e=>e.source_ref)).size!==b.events.length)return hold(\"event_invalid_or_duplicate\");\nif(b.events.reduce((n,e)=>n+e.amount_minor,0)+b.opening.balance_minor>1000000000)return hold(\"aggregate_out_of_bounds\");\nreturn emit();\n"
+      },
+      "id": "080a4cf9-0daf-5014-b836-fd8316555de0",
+      "name": "Validate Forecast Inputs",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        690,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const s=structuredClone($input.first().json);\nconst obj=x=>x!==null&&typeof x===\"object\"&&!Array.isArray(x);\nconst id=x=>typeof x===\"string\"&&/^[A-Z0-9-]{1,50}$/.test(x);\nconst int=x=>Number.isSafeInteger(x)&&x>=0&&x<=1000000000;\nconst pos=x=>int(x)&&x>0;\nconst iso=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().replace(\".000Z\",\"Z\")===x;\nconst date=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x)&&iso(x+\"T00:00:00Z\");\nconst keys=(x,allowed)=>obj(x)&&Object.keys(x).length===allowed.length&&allowed.every(k=>Object.hasOwn(x,k));\nconst canonical=x=>Array.isArray(x)?x.map(canonical):obj(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])])):x;\nconst same=(a,b)=>JSON.stringify(canonical(a))===JSON.stringify(canonical(b));\nconst emit=()=>[{json:s}];\nconst hold=r=>{s.status=\"HOLD\";s.reason=r;return emit();};\nconst scope=(x,t)=>obj(x)&&x.tenant===t.tenant&&x.entity===t.entity;\nconst goodContext=(t,role)=>obj(t)&&id(t.tenant)&&id(t.entity)&&iso(t.as_of)&&t.role===role&&t.active===true&&iso(t.expires)&&t.expires>t.as_of;\nconst invkey=(supplier,no)=>supplier+\":\"+no;\n\nif(s.status!==\"PENDING\")return emit();\nconst p=s.policy,b=s.snapshot,start=Date.parse(b.opening.cutoff),day=86400000;\nconst ymd=x=>new Date(x).toISOString().slice(0,10);\nconst weeks=Array.from({length:4},(_,i)=>({start:ymd(start+i*7*day),end:ymd(start+(i*7+6)*day),expected_receipts_minor:0,planned_outflows_minor:0,source_refs:[]}));\nfor(const e of b.events){\n const i=Math.floor((Date.parse(e.date+\"T00:00:00Z\")-start)/(7*day)),w=weeks[i];\n w[e.type===\"EXPECTED_RECEIPT\"?\"expected_receipts_minor\":\"planned_outflows_minor\"]+=e.amount_minor;w.source_refs.push(e.source_ref);\n}\nfor(const w of weeks)w.source_refs.sort();\nconst scenarios=p.scenarios.map(sc=>{\n let opening=b.opening.balance_minor;\n const rows=weeks.map(w=>{\n  const receipts=Math.floor(w.expected_receipts_minor*sc.receipt_bps/10000);\n  const closing=opening+receipts-w.planned_outflows_minor;\n  const row={week_start:w.start,week_end:w.end,opening_minor:opening,scenario_receipts_minor:receipts,planned_outflows_minor:w.planned_outflows_minor,closing_minor:closing};\n  opening=closing;return row;\n });\n return {scenario:sc.id,receipt_bps:sc.receipt_bps,weeks:rows,min_closing_minor:Math.min(...rows.map(x=>x.closing_minor)),first_below_buffer:rows.find(w=>w.closing_minor<p.buffer_minor)?.week_end??null,first_negative:rows.find(w=>w.closing_minor<0)?.week_end??null};\n});\ns.plan={raw_weeks:weeks,scenarios,observations:scenarios.map(({scenario,first_below_buffer,first_negative})=>({scenario,first_below_buffer,first_negative}))};\nreturn emit();\n"
+      },
+      "id": "cd244484-c98d-5246-bde6-41fa98b9e7ef",
+      "name": "Calculate Scenarios",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        910,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const s=structuredClone($input.first().json);\nconst obj=x=>x!==null&&typeof x===\"object\"&&!Array.isArray(x);\nconst id=x=>typeof x===\"string\"&&/^[A-Z0-9-]{1,50}$/.test(x);\nconst int=x=>Number.isSafeInteger(x)&&x>=0&&x<=1000000000;\nconst pos=x=>int(x)&&x>0;\nconst iso=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().replace(\".000Z\",\"Z\")===x;\nconst date=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x)&&iso(x+\"T00:00:00Z\");\nconst keys=(x,allowed)=>obj(x)&&Object.keys(x).length===allowed.length&&allowed.every(k=>Object.hasOwn(x,k));\nconst canonical=x=>Array.isArray(x)?x.map(canonical):obj(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])])):x;\nconst same=(a,b)=>JSON.stringify(canonical(a))===JSON.stringify(canonical(b));\nconst emit=()=>[{json:s}];\nconst hold=r=>{s.status=\"HOLD\";s.reason=r;return emit();};\nconst scope=(x,t)=>obj(x)&&x.tenant===t.tenant&&x.entity===t.entity;\nconst goodContext=(t,role)=>obj(t)&&id(t.tenant)&&id(t.entity)&&iso(t.as_of)&&t.role===role&&t.active===true&&iso(t.expires)&&t.expires>t.as_of;\nconst invkey=(supplier,no)=>supplier+\":\"+no;\n\nlet reason=s.reason,report=null;\nif(s.status===\"PENDING\"){\n if(!same(s.mock_model,{observations:s.plan.observations}))reason=\"model_output_rejected\";\n else report={tenant:s.trusted.tenant,entity:s.trusted.entity,snapshot_id:s.snapshot.snapshot_id,snapshot_version:s.snapshot.version,opening_version:s.snapshot.opening.version,cutoff:s.snapshot.opening.cutoff,currency:s.snapshot.currency,policy_id:s.policy.id,policy_version:s.policy.version,buffer_minor:s.policy.buffer_minor,raw_weeks:s.plan.raw_weeks,scenarios:s.plan.scenarios,observations:s.plan.observations,review_status:\"TREASURY_REVIEW_REQUIRED\"};\n}\nreturn [{json:{status:report?\"FORECAST_REVIEW_DRAFT\":\"HOLD\",reason:report?null:reason,report,model_api_called:false,transaction_executed:false,payment_authorized:false,external_write_permitted:false}}];\n"
+      },
+      "id": "1d994eb6-f532-5ee6-af60-55b5def69302",
+      "name": "Validate Mock and Render",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1130,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic Fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic Fixture": {
+      "main": [
+        [
+          {
+            "node": "Validate Forecast Inputs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Forecast Inputs": {
+      "main": [
+        [
+          {
+            "node": "Calculate Scenarios",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculate Scenarios": {
+      "main": [
+        [
+          {
+            "node": "Validate Mock and Render",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "versionId": "c1164ba6-d91f-549b-9fa0-248a4078f705"
+}

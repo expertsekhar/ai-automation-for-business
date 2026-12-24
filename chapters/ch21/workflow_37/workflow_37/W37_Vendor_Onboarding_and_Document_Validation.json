@@ -1,0 +1,124 @@
+{
+  "name": "Workflow 37: Vendor Onboarding and Document Validation (simulation)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "6328f6af-9445-5367-96bb-434a180feee9",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        250,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{json:{\n  \"trusted\": {\n    \"tenant\": \"ACME\",\n    \"entity\": \"US01\",\n    \"as_of\": \"2027-01-25T09:00:00Z\",\n    \"role\": \"VENDOR_REVIEWER\",\n    \"active\": true,\n    \"expires\": \"2027-01-25T10:00:00Z\"\n  },\n  \"policy\": {\n    \"tenant\": \"ACME\",\n    \"entity\": \"US01\",\n    \"id\": \"VENDOR-POL-01\",\n    \"version\": 1,\n    \"status\": \"APPROVED\",\n    \"required_docs\": [\n      \"REGISTRATION\",\n      \"TAX_CERT\",\n      \"INSURANCE\"\n    ],\n    \"bank_max_age_days\": 30\n  },\n  \"snapshot\": {\n    \"tenant\": \"ACME\",\n    \"entity\": \"US01\",\n    \"snapshot_id\": \"VENDOR-SNAP-601\",\n    \"version\": 4,\n    \"as_of\": \"2027-01-25T08:55:00Z\",\n    \"existing_registry_ids\": [\n      \"REG-EXISTING\"\n    ],\n    \"applications\": [\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"US01\",\n        \"application_id\": \"APP-A\",\n        \"version\": 1,\n        \"registry_id\": \"REG-APP-A\",\n        \"submitted_by\": \"SUBMITTER-01\",\n        \"status\": \"SUBMITTED\",\n        \"bank_evidence\": {\n          \"reference\": \"BANK-CHECK-APP-A\",\n          \"status\": \"VERIFIED\",\n          \"checked_by\": \"REVIEWER-03\",\n          \"checked_at\": \"2027-01-24T11:00:00Z\"\n        },\n        \"docs\": [\n          {\n            \"document_id\": \"APP-A-REGISTRATION\",\n            \"version\": 1,\n            \"kind\": \"REGISTRATION\",\n            \"source_ref\": \"SOURCE-APP-A-REGISTRATION\",\n            \"scan_status\": \"CLEAN\",\n            \"review_status\": \"VERIFIED\",\n            \"subject_registry\": \"REG-APP-A\",\n            \"issued\": \"2026-10-01\",\n            \"valid_until\": null,\n            \"verified_by\": \"REVIEWER-02\",\n            \"verified_at\": \"2027-01-24T10:00:00Z\"\n          },\n          {\n            \"document_id\": \"APP-A-TAX-CERT\",\n            \"version\": 1,\n            \"kind\": \"TAX_CERT\",\n            \"source_ref\": \"SOURCE-APP-A-TAX-CERT\",\n            \"scan_status\": \"CLEAN\",\n            \"review_status\": \"VERIFIED\",\n            \"subject_registry\": \"REG-APP-A\",\n            \"issued\": \"2026-10-01\",\n            \"valid_until\": \"2027-12-31\",\n            \"verified_by\": \"REVIEWER-02\",\n            \"verified_at\": \"2027-01-24T10:00:00Z\"\n          },\n          {\n            \"document_id\": \"APP-A-INSURANCE\",\n            \"version\": 1,\n            \"kind\": \"INSURANCE\",\n            \"source_ref\": \"SOURCE-APP-A-INSURANCE\",\n            \"scan_status\": \"CLEAN\",\n            \"review_status\": \"VERIFIED\",\n            \"subject_registry\": \"REG-APP-A\",\n            \"issued\": \"2026-10-01\",\n            \"valid_until\": \"2027-06-30\",\n            \"verified_by\": \"REVIEWER-02\",\n            \"verified_at\": \"2027-01-24T10:00:00Z\"\n          }\n        ]\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"US01\",\n        \"application_id\": \"APP-B\",\n        \"version\": 1,\n        \"registry_id\": \"REG-APP-B\",\n        \"submitted_by\": \"SUBMITTER-01\",\n        \"status\": \"SUBMITTED\",\n        \"bank_evidence\": {\n          \"reference\": \"BANK-CHECK-APP-B\",\n          \"status\": \"VERIFIED\",\n          \"checked_by\": \"REVIEWER-03\",\n          \"checked_at\": \"2027-01-24T11:00:00Z\"\n        },\n        \"docs\": [\n          {\n            \"document_id\": \"APP-B-REGISTRATION\",\n            \"version\": 1,\n            \"kind\": \"REGISTRATION\",\n            \"source_ref\": \"SOURCE-APP-B-REGISTRATION\",\n            \"scan_status\": \"CLEAN\",\n            \"review_status\": \"VERIFIED\",\n            \"subject_registry\": \"REG-APP-B\",\n            \"issued\": \"2026-10-01\",\n            \"valid_until\": null,\n            \"verified_by\": \"REVIEWER-02\",\n            \"verified_at\": \"2027-01-24T10:00:00Z\"\n          },\n          {\n            \"document_id\": \"APP-B-TAX-CERT\",\n            \"version\": 1,\n            \"kind\": \"TAX_CERT\",\n            \"source_ref\": \"SOURCE-APP-B-TAX-CERT\",\n            \"scan_status\": \"CLEAN\",\n            \"review_status\": \"VERIFIED\",\n            \"subject_registry\": \"REG-APP-B\",\n            \"issued\": \"2026-10-01\",\n            \"valid_until\": \"2027-12-31\",\n            \"verified_by\": \"REVIEWER-02\",\n            \"verified_at\": \"2027-01-24T10:00:00Z\"\n          },\n          {\n            \"document_id\": \"APP-B-INSURANCE\",\n            \"version\": 1,\n            \"kind\": \"INSURANCE\",\n            \"source_ref\": \"SOURCE-APP-B-INSURANCE\",\n            \"scan_status\": \"CLEAN\",\n            \"review_status\": \"VERIFIED\",\n            \"subject_registry\": \"REG-APP-B\",\n            \"issued\": \"2026-10-01\",\n            \"valid_until\": \"2027-01-24\",\n            \"verified_by\": \"REVIEWER-02\",\n            \"verified_at\": \"2027-01-24T10:00:00Z\"\n          }\n        ]\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"US01\",\n        \"application_id\": \"APP-C\",\n        \"version\": 1,\n        \"registry_id\": \"REG-APP-C\",\n        \"submitted_by\": \"SUBMITTER-01\",\n        \"status\": \"SUBMITTED\",\n        \"bank_evidence\": {\n          \"reference\": \"BANK-CHECK-APP-C\",\n          \"status\": \"VERIFIED\",\n          \"checked_by\": \"REVIEWER-03\",\n          \"checked_at\": \"2027-01-24T11:00:00Z\"\n        },\n        \"docs\": [\n          {\n            \"document_id\": \"APP-C-TAX-CERT\",\n            \"version\": 1,\n            \"kind\": \"TAX_CERT\",\n            \"source_ref\": \"SOURCE-APP-C-TAX-CERT\",\n            \"scan_status\": \"CLEAN\",\n            \"review_status\": \"VERIFIED\",\n            \"subject_registry\": \"REG-APP-C\",\n            \"issued\": \"2026-10-01\",\n            \"valid_until\": \"2027-12-31\",\n            \"verified_by\": \"REVIEWER-02\",\n            \"verified_at\": \"2027-01-24T10:00:00Z\"\n          },\n          {\n            \"document_id\": \"APP-C-INSURANCE\",\n            \"version\": 1,\n            \"kind\": \"INSURANCE\",\n            \"source_ref\": \"SOURCE-APP-C-INSURANCE\",\n            \"scan_status\": \"CLEAN\",\n            \"review_status\": \"VERIFIED\",\n            \"subject_registry\": \"REG-APP-C\",\n            \"issued\": \"2026-10-01\",\n            \"valid_until\": \"2027-06-30\",\n            \"verified_by\": \"REVIEWER-02\",\n            \"verified_at\": \"2027-01-24T10:00:00Z\"\n          }\n        ]\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"US01\",\n        \"application_id\": \"APP-D\",\n        \"version\": 1,\n        \"registry_id\": \"REG-APP-D\",\n        \"submitted_by\": \"SUBMITTER-01\",\n        \"status\": \"SUBMITTED\",\n        \"bank_evidence\": {\n          \"reference\": \"BANK-CHECK-APP-D\",\n          \"status\": \"PENDING\",\n          \"checked_by\": \"REVIEWER-03\",\n          \"checked_at\": \"2027-01-24T11:00:00Z\"\n        },\n        \"docs\": [\n          {\n            \"document_id\": \"APP-D-REGISTRATION\",\n            \"version\": 1,\n            \"kind\": \"REGISTRATION\",\n            \"source_ref\": \"SOURCE-APP-D-REGISTRATION\",\n            \"scan_status\": \"CLEAN\",\n            \"review_status\": \"VERIFIED\",\n            \"subject_registry\": \"REG-APP-D\",\n            \"issued\": \"2026-10-01\",\n            \"valid_until\": null,\n            \"verified_by\": \"REVIEWER-02\",\n            \"verified_at\": \"2027-01-24T10:00:00Z\"\n          },\n          {\n            \"document_id\": \"APP-D-TAX-CERT\",\n            \"version\": 1,\n            \"kind\": \"TAX_CERT\",\n            \"source_ref\": \"SOURCE-APP-D-TAX-CERT\",\n            \"scan_status\": \"CLEAN\",\n            \"review_status\": \"VERIFIED\",\n            \"subject_registry\": \"REG-APP-D\",\n            \"issued\": \"2026-10-01\",\n            \"valid_until\": \"2027-12-31\",\n            \"verified_by\": \"REVIEWER-02\",\n            \"verified_at\": \"2027-01-24T10:00:00Z\"\n          },\n          {\n            \"document_id\": \"APP-D-INSURANCE\",\n            \"version\": 1,\n            \"kind\": \"INSURANCE\",\n            \"source_ref\": \"SOURCE-APP-D-INSURANCE\",\n            \"scan_status\": \"CLEAN\",\n            \"review_status\": \"VERIFIED\",\n            \"subject_registry\": \"REG-APP-D\",\n            \"issued\": \"2026-10-01\",\n            \"valid_until\": \"2027-06-30\",\n            \"verified_by\": \"REVIEWER-02\",\n            \"verified_at\": \"2027-01-24T10:00:00Z\"\n          }\n        ]\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"US01\",\n        \"application_id\": \"APP-E\",\n        \"version\": 1,\n        \"registry_id\": \"REG-EXISTING\",\n        \"submitted_by\": \"SUBMITTER-01\",\n        \"status\": \"SUBMITTED\",\n        \"bank_evidence\": {\n          \"reference\": \"BANK-CHECK-APP-E\",\n          \"status\": \"VERIFIED\",\n          \"checked_by\": \"REVIEWER-03\",\n          \"checked_at\": \"2027-01-24T11:00:00Z\"\n        },\n        \"docs\": [\n          {\n            \"document_id\": \"APP-E-REGISTRATION\",\n            \"version\": 1,\n            \"kind\": \"REGISTRATION\",\n            \"source_ref\": \"SOURCE-APP-E-REGISTRATION\",\n            \"scan_status\": \"CLEAN\",\n            \"review_status\": \"VERIFIED\",\n            \"subject_registry\": \"REG-EXISTING\",\n            \"issued\": \"2026-10-01\",\n            \"valid_until\": null,\n            \"verified_by\": \"REVIEWER-02\",\n            \"verified_at\": \"2027-01-24T10:00:00Z\"\n          },\n          {\n            \"document_id\": \"APP-E-TAX-CERT\",\n            \"version\": 1,\n            \"kind\": \"TAX_CERT\",\n            \"source_ref\": \"SOURCE-APP-E-TAX-CERT\",\n            \"scan_status\": \"CLEAN\",\n            \"review_status\": \"VERIFIED\",\n            \"subject_registry\": \"REG-EXISTING\",\n            \"issued\": \"2026-10-01\",\n            \"valid_until\": \"2027-12-31\",\n            \"verified_by\": \"REVIEWER-02\",\n            \"verified_at\": \"2027-01-24T10:00:00Z\"\n          },\n          {\n            \"document_id\": \"APP-E-INSURANCE\",\n            \"version\": 1,\n            \"kind\": \"INSURANCE\",\n            \"source_ref\": \"SOURCE-APP-E-INSURANCE\",\n            \"scan_status\": \"CLEAN\",\n            \"review_status\": \"VERIFIED\",\n            \"subject_registry\": \"REG-EXISTING\",\n            \"issued\": \"2026-10-01\",\n            \"valid_until\": \"2027-06-30\",\n            \"verified_by\": \"REVIEWER-02\",\n            \"verified_at\": \"2027-01-24T10:00:00Z\"\n          }\n        ]\n      }\n    ]\n  }\n}}];"
+      },
+      "id": "b8ae5c16-03d0-541f-95c0-753839214533",
+      "name": "Synthetic Fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        470,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const s=structuredClone($input.first().json);\nconst obj=x=>x!==null&&typeof x===\"object\"&&!Array.isArray(x);\nconst id=x=>typeof x===\"string\"&&/^[A-Z0-9-]{1,50}$/.test(x);\nconst int=x=>Number.isSafeInteger(x)&&x>=0&&x<=1000000000;\nconst pos=x=>int(x)&&x>0;\nconst iso=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().replace(\".000Z\",\"Z\")===x;\nconst date=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x)&&iso(x+\"T00:00:00Z\");\nconst keys=(x,allowed)=>obj(x)&&Object.keys(x).length===allowed.length&&allowed.every(k=>Object.hasOwn(x,k));\nconst canonical=x=>Array.isArray(x)?x.map(canonical):obj(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])])):x;\nconst same=(a,b)=>JSON.stringify(canonical(a))===JSON.stringify(canonical(b));\nconst emit=()=>[{json:s}];\nconst hold=r=>{s.status=\"HOLD\";s.reason=r;return emit();};\nconst scope=(x,t)=>obj(x)&&x.tenant===t.tenant&&x.entity===t.entity;\nconst goodContext=(t,role)=>obj(t)&&id(t.tenant)&&id(t.entity)&&iso(t.as_of)&&t.role===role&&t.active===true&&iso(t.expires)&&t.expires>t.as_of;\nconst invkey=(supplier,no)=>supplier+\":\"+no;\n\ns.status=\"PENDING\";s.reason=null;\nconst t=s.trusted,p=s.policy,b=s.snapshot;\nif(!goodContext(t,\"VENDOR_REVIEWER\"))return hold(\"session_invalid\");\nif(!scope(p,t)||!id(p.id)||!pos(p.version)||p.status!==\"APPROVED\"||!same(p.required_docs,[\"REGISTRATION\",\"TAX_CERT\",\"INSURANCE\"])||p.bank_max_age_days!==30)return hold(\"policy_invalid\");\nif(!scope(b,t)||!id(b.snapshot_id)||!pos(b.version)||!iso(b.as_of)||Date.parse(b.as_of)>Date.parse(t.as_of)||Date.parse(t.as_of)-Date.parse(b.as_of)>600000||!Array.isArray(b.applications)||b.applications.length>100||!Array.isArray(b.existing_registry_ids)||b.existing_registry_ids.some(x=>!id(x))||new Set(b.existing_registry_ids).size!==b.existing_registry_ids.length)return hold(\"snapshot_invalid_or_stale\");\nconst today=t.as_of.slice(0,10);\nfor(const a of b.applications){\n if(!scope(a,t)||!id(a.application_id)||!pos(a.version)||!id(a.registry_id)||!id(a.submitted_by)||a.status!==\"SUBMITTED\"||!obj(a.bank_evidence)||!id(a.bank_evidence.reference)||![\"VERIFIED\",\"PENDING\",\"FAILED\"].includes(a.bank_evidence.status)||!id(a.bank_evidence.checked_by)||!iso(a.bank_evidence.checked_at)||a.bank_evidence.checked_at>b.as_of||!Array.isArray(a.docs)||a.docs.length>10)return hold(\"application_invalid\");\n if(a.docs.some(d=>!obj(d)||!id(d.document_id)||!pos(d.version)||!p.required_docs.includes(d.kind)||!id(d.source_ref)||![\"CLEAN\",\"PENDING\",\"QUARANTINED\"].includes(d.scan_status)||![\"VERIFIED\",\"PENDING\",\"FAILED\"].includes(d.review_status)||!id(d.subject_registry)||!date(d.issued)||d.issued>today||(d.kind===\"REGISTRATION\"?d.valid_until!==null:!date(d.valid_until)||d.valid_until<d.issued)||!id(d.verified_by)||!iso(d.verified_at)||d.verified_at>b.as_of||d.verified_at.slice(0,10)<d.issued)||new Set(a.docs.map(d=>d.kind)).size!==a.docs.length)return hold(\"document_invalid_or_ambiguous\");\n}\nfor(const key of [\"application_id\"])if(new Set(b.applications.map(a=>a[key])).size!==b.applications.length)return hold(\"duplicate_application\");\nconst docs=b.applications.flatMap(a=>a.docs);\nfor(const key of [\"document_id\",\"source_ref\"])if(new Set(docs.map(d=>d[key])).size!==docs.length)return hold(\"duplicate_document_evidence\");\nif(new Set(b.applications.map(a=>a.bank_evidence.reference)).size!==b.applications.length)return hold(\"duplicate_bank_evidence\");\nreturn emit();\n"
+      },
+      "id": "2c0d428a-4611-5025-ab4b-0af410859323",
+      "name": "Authorize Snapshot",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        690,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const s=structuredClone($input.first().json);\nconst obj=x=>x!==null&&typeof x===\"object\"&&!Array.isArray(x);\nconst id=x=>typeof x===\"string\"&&/^[A-Z0-9-]{1,50}$/.test(x);\nconst int=x=>Number.isSafeInteger(x)&&x>=0&&x<=1000000000;\nconst pos=x=>int(x)&&x>0;\nconst iso=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().replace(\".000Z\",\"Z\")===x;\nconst date=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x)&&iso(x+\"T00:00:00Z\");\nconst keys=(x,allowed)=>obj(x)&&Object.keys(x).length===allowed.length&&allowed.every(k=>Object.hasOwn(x,k));\nconst canonical=x=>Array.isArray(x)?x.map(canonical):obj(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])])):x;\nconst same=(a,b)=>JSON.stringify(canonical(a))===JSON.stringify(canonical(b));\nconst emit=()=>[{json:s}];\nconst hold=r=>{s.status=\"HOLD\";s.reason=r;return emit();};\nconst scope=(x,t)=>obj(x)&&x.tenant===t.tenant&&x.entity===t.entity;\nconst goodContext=(t,role)=>obj(t)&&id(t.tenant)&&id(t.entity)&&iso(t.as_of)&&t.role===role&&t.active===true&&iso(t.expires)&&t.expires>t.as_of;\nconst invkey=(supplier,no)=>supplier+\":\"+no;\n\nif(s.status!==\"PENDING\")return emit();\nconst b=s.snapshot,p=s.policy,t=s.trusted,today=t.as_of.slice(0,10);\nconst rows=b.applications.map(a=>{\n const reasons=[];\n if(b.existing_registry_ids.includes(a.registry_id)||b.applications.filter(x=>x.registry_id===a.registry_id).length>1)reasons.push(\"DUPLICATE_REGISTRY_REVIEW\");\n for(const kind of p.required_docs){\n   const d=a.docs.find(x=>x.kind===kind);\n   if(!d){reasons.push(kind+\":MISSING\");continue}\n   if(d.scan_status!==\"CLEAN\"){reasons.push(kind+\":QUARANTINE_OR_PENDING\");continue}\n   if(d.review_status!==\"VERIFIED\")reasons.push(kind+\":UNVERIFIED\");\n   if(d.subject_registry!==a.registry_id)reasons.push(kind+\":IDENTITY_MISMATCH\");\n   if(d.verified_by===a.submitted_by)reasons.push(kind+\":REVIEWER_CONFLICT\");\n   if(d.valid_until!==null&&d.valid_until<today)reasons.push(kind+\":EXPIRED\");\n }\n const bank=a.bank_evidence;\n if(bank.status!==\"VERIFIED\")reasons.push(\"BANK_CHECK_PENDING_OR_FAILED\");\n if(bank.checked_by===a.submitted_by)reasons.push(\"BANK_REVIEWER_CONFLICT\");\n if(Date.parse(t.as_of)-Date.parse(bank.checked_at)>p.bank_max_age_days*86400000)reasons.push(\"BANK_CHECK_STALE\");\n return {application_id:a.application_id,application_version:a.version,registry_id:a.registry_id,document_refs:a.docs.map(d=>({kind:d.kind,document_id:d.document_id,version:d.version,source_ref:d.source_ref})),bank_evidence_ref:bank.reference,reasons,review_state:reasons.length?\"EXCEPTION_REVIEW\":\"READY_FOR_HUMAN_REVIEW\"};\n});\ns.plan={rows,ready_count:rows.filter(r=>!r.reasons.length).length,exception_count:rows.filter(r=>r.reasons.length).length};\nreturn emit();\n"
+      },
+      "id": "e2a88855-12a0-5180-8916-ac64d2eae3f7",
+      "name": "Evaluate Evidence",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        910,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const s=structuredClone($input.first().json);\nconst obj=x=>x!==null&&typeof x===\"object\"&&!Array.isArray(x);\nconst id=x=>typeof x===\"string\"&&/^[A-Z0-9-]{1,50}$/.test(x);\nconst int=x=>Number.isSafeInteger(x)&&x>=0&&x<=1000000000;\nconst pos=x=>int(x)&&x>0;\nconst iso=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().replace(\".000Z\",\"Z\")===x;\nconst date=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x)&&iso(x+\"T00:00:00Z\");\nconst keys=(x,allowed)=>obj(x)&&Object.keys(x).length===allowed.length&&allowed.every(k=>Object.hasOwn(x,k));\nconst canonical=x=>Array.isArray(x)?x.map(canonical):obj(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])])):x;\nconst same=(a,b)=>JSON.stringify(canonical(a))===JSON.stringify(canonical(b));\nconst emit=()=>[{json:s}];\nconst hold=r=>{s.status=\"HOLD\";s.reason=r;return emit();};\nconst scope=(x,t)=>obj(x)&&x.tenant===t.tenant&&x.entity===t.entity;\nconst goodContext=(t,role)=>obj(t)&&id(t.tenant)&&id(t.entity)&&iso(t.as_of)&&t.role===role&&t.active===true&&iso(t.expires)&&t.expires>t.as_of;\nconst invkey=(supplier,no)=>supplier+\":\"+no;\n\nlet report=null;\nif(s.status===\"PENDING\"){\n const {snapshot:b,trusted:t,policy:p}=s;\n report={tenant:t.tenant,entity:t.entity,as_of:t.as_of,snapshot_id:b.snapshot_id,snapshot_version:b.version,policy_id:p.id,policy_version:p.version,...s.plan,review_status:\"HUMAN_REVIEW_REQUIRED\"};\n}\nreturn [{json:{status:report?\"VENDOR_REVIEW_QUEUE\":\"HOLD\",reason:report?null:s.reason,report,document_scanned:false,bank_verified_live:false,vendor_created:false,vendor_activated:false,external_write_permitted:false}}];\n"
+      },
+      "id": "5b3c3ac3-9a2e-556b-a8de-129c1f798073",
+      "name": "Render Review Queue",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1130,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic Fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic Fixture": {
+      "main": [
+        [
+          {
+            "node": "Authorize Snapshot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Authorize Snapshot": {
+      "main": [
+        [
+          {
+            "node": "Evaluate Evidence",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Evaluate Evidence": {
+      "main": [
+        [
+          {
+            "node": "Render Review Queue",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "versionId": "6c6730e5-bfc2-59e6-acfb-fe570f2446f4"
+}

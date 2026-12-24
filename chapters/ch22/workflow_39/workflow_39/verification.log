@@ -1,0 +1,230 @@
+PASS inactive graph
+PASS baseline counts and amounts
+PASS EXP-01 ready
+PASS EXP-02 cap exception
+PASS EXP-03 missing receipt
+PASS EXP-04 and EXP-05 duplicate
+PASS EXP-06 amount mismatch
+PASS EXP-07 historical receipt
+PASS EXP-08 late
+PASS EXP-09 ready
+PASS exact category cap passes
+PASS one cent above cap routes
+PASS submission exactly 30 days passes
+PASS 31 days late
+PASS pending review
+PASS date mismatch
+PASS currency mismatch
+PASS different receipt ref same fingerprint flags both
+PASS distinct fingerprint resolves duplicate signal
+PASS multiple reasons retained
+PASS empty queue reconciles zero
+PASS deterministic replay
+PASS provenance
+PASS inactive session
+PASS expired session
+PASS wrong role
+PASS wrong scope policy
+PASS policy not approved
+PASS changed cap
+PASS stale snapshot
+PASS future snapshot
+PASS snapshot other entity
+PASS history ambiguous duplicate
+PASS history invalid status
+PASS claim wrong scope
+PASS unknown category
+PASS negative amount
+PASS fraction cents
+PASS submit before expense
+PASS future submission
+PASS invalid calendar date
+PASS already approved claim
+PASS receipt date after cutoff
+PASS receipt missing reference
+PASS duplicate claim ID
+PASS duplicate claim source
+PASS history claim source conflict
+PASS aggregate out of bound
+48 tests passed. No receipt scanning, claim approval/rejection, payment or external write.
+{
+  "status": "EXPENSE_REVIEW_QUEUE",
+  "reason": null,
+  "report": {
+    "tenant": "ACME",
+    "entity": "US01",
+    "as_of": "2027-02-05T09:00:00Z",
+    "snapshot_id": "EXP-SNAP-201",
+    "snapshot_version": 2,
+    "policy_id": "EXP-POL-01",
+    "policy_version": 1,
+    "currency": "USD",
+    "rows": [
+      {
+        "claim_id": "EXP-01",
+        "claim_version": 1,
+        "source_ref": "CLAIM-01",
+        "employee_ref": "EMP-01",
+        "category": "MEAL",
+        "amount_minor": 4500,
+        "limit_minor": 5000,
+        "submission_days": 1,
+        "receipt_ref": "REC-01",
+        "receipt_version": 1,
+        "prior_evidence_refs": [],
+        "reasons": [],
+        "review_state": "READY_FOR_HUMAN_REVIEW"
+      },
+      {
+        "claim_id": "EXP-02",
+        "claim_version": 1,
+        "source_ref": "CLAIM-02",
+        "employee_ref": "EMP-02",
+        "category": "HOTEL",
+        "amount_minor": 24000,
+        "limit_minor": 20000,
+        "submission_days": 1,
+        "receipt_ref": "REC-02",
+        "receipt_version": 1,
+        "prior_evidence_refs": [],
+        "reasons": [
+          "CATEGORY_LIMIT"
+        ],
+        "review_state": "EXCEPTION_REVIEW"
+      },
+      {
+        "claim_id": "EXP-03",
+        "claim_version": 1,
+        "source_ref": "CLAIM-03",
+        "employee_ref": "EMP-03",
+        "category": "TRANSPORT",
+        "amount_minor": 6000,
+        "limit_minor": 10000,
+        "submission_days": 1,
+        "receipt_ref": null,
+        "receipt_version": null,
+        "prior_evidence_refs": [],
+        "reasons": [
+          "RECEIPT_MISSING"
+        ],
+        "review_state": "EXCEPTION_REVIEW"
+      },
+      {
+        "claim_id": "EXP-04",
+        "claim_version": 1,
+        "source_ref": "CLAIM-04",
+        "employee_ref": "EMP-04",
+        "category": "MEAL",
+        "amount_minor": 4000,
+        "limit_minor": 5000,
+        "submission_days": 1,
+        "receipt_ref": "REC-04",
+        "receipt_version": 1,
+        "prior_evidence_refs": [],
+        "reasons": [
+          "DUPLICATE_RECEIPT_REFERENCE"
+        ],
+        "review_state": "EXCEPTION_REVIEW"
+      },
+      {
+        "claim_id": "EXP-05",
+        "claim_version": 1,
+        "source_ref": "CLAIM-05",
+        "employee_ref": "EMP-05",
+        "category": "MEAL",
+        "amount_minor": 4000,
+        "limit_minor": 5000,
+        "submission_days": 1,
+        "receipt_ref": "REC-04",
+        "receipt_version": 1,
+        "prior_evidence_refs": [],
+        "reasons": [
+          "DUPLICATE_RECEIPT_REFERENCE"
+        ],
+        "review_state": "EXCEPTION_REVIEW"
+      },
+      {
+        "claim_id": "EXP-06",
+        "claim_version": 1,
+        "source_ref": "CLAIM-06",
+        "employee_ref": "EMP-06",
+        "category": "HOTEL",
+        "amount_minor": 18000,
+        "limit_minor": 20000,
+        "submission_days": 1,
+        "receipt_ref": "REC-06",
+        "receipt_version": 1,
+        "prior_evidence_refs": [],
+        "reasons": [
+          "RECEIPT_MISMATCH"
+        ],
+        "review_state": "EXCEPTION_REVIEW"
+      },
+      {
+        "claim_id": "EXP-07",
+        "claim_version": 1,
+        "source_ref": "CLAIM-07",
+        "employee_ref": "EMP-07",
+        "category": "TRANSPORT",
+        "amount_minor": 8500,
+        "limit_minor": 10000,
+        "submission_days": 1,
+        "receipt_ref": "REC-HIST-01",
+        "receipt_version": 1,
+        "prior_evidence_refs": [
+          {
+            "source_ref": "HIST-CLAIM-01",
+            "version": 1
+          }
+        ],
+        "reasons": [
+          "PRIOR_RECEIPT_REFERENCE"
+        ],
+        "review_state": "EXCEPTION_REVIEW"
+      },
+      {
+        "claim_id": "EXP-08",
+        "claim_version": 1,
+        "source_ref": "CLAIM-08",
+        "employee_ref": "EMP-08",
+        "category": "MEAL",
+        "amount_minor": 4800,
+        "limit_minor": 5000,
+        "submission_days": 61,
+        "receipt_ref": "REC-08",
+        "receipt_version": 1,
+        "prior_evidence_refs": [],
+        "reasons": [
+          "LATE_SUBMISSION"
+        ],
+        "review_state": "EXCEPTION_REVIEW"
+      },
+      {
+        "claim_id": "EXP-09",
+        "claim_version": 1,
+        "source_ref": "CLAIM-09",
+        "employee_ref": "EMP-09",
+        "category": "HOTEL",
+        "amount_minor": 19500,
+        "limit_minor": 20000,
+        "submission_days": 1,
+        "receipt_ref": "REC-09",
+        "receipt_version": 1,
+        "prior_evidence_refs": [],
+        "reasons": [],
+        "review_state": "READY_FOR_HUMAN_REVIEW"
+      }
+    ],
+    "ready_count": 2,
+    "exception_count": 7,
+    "total_minor": 93300,
+    "ready_minor": 24000,
+    "exception_minor": 69300,
+    "review_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  "receipt_scanned": false,
+  "claim_approved": false,
+  "claim_rejected": false,
+  "payment_initiated": false,
+  "external_write_permitted": false
+}

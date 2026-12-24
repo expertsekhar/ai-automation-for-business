@@ -1,0 +1,173 @@
+PASS inactive graph
+PASS baseline ranked costs
+PASS A subtotal and freight
+PASS B subtotal and freight
+PASS lower cost but lead time exception
+PASS expired quote
+PASS late quote
+PASS valid through today
+PASS received exactly at deadline
+PASS lead time boundary
+PASS warranty gate
+PASS mismatched currency no cost
+PASS mismatched basis no cost
+PASS tax basis mismatch
+PASS incomplete line no cost
+PASS quantity mismatch
+PASS unverified quote no cost
+PASS ties retained equally
+PASS missing supplier response
+PASS no comparable bids
+PASS no bids
+PASS deterministic repeat
+PASS source scope version
+PASS inactive session
+PASS expired session
+PASS wrong role
+PASS scope mismatch policy
+PASS unapproved policy
+PASS changed policy rule
+PASS stale snapshot
+PASS snapshot future
+PASS snapshot wrong entity
+PASS RFQ not closed
+PASS RFQ deadline after snapshot
+PASS duplicate RFQ item
+PASS zero quantity RFQ
+PASS uninvited supplier
+PASS wrong RFQ version
+PASS future received beyond snapshot
+PASS bid wrong entity
+PASS negative price
+PASS fraction cents
+PASS duplicate bid line
+PASS invalid date
+PASS duplicate supplier revision
+PASS duplicate source
+PASS cost bound
+47 tests passed. No award, PO, message or external write.
+{
+  "status": "RFQ_COMPARISON_DRAFT",
+  "reason": null,
+  "report": {
+    "tenant": "ACME",
+    "entity": "US01",
+    "as_of": "2027-01-25T09:00:00Z",
+    "snapshot_id": "RFQ-SNAP-501",
+    "snapshot_version": 2,
+    "policy_id": "RFQ-POL-01",
+    "policy_version": 1,
+    "rfq_id": "RFQ-501",
+    "rfq_version": 3,
+    "currency": "USD",
+    "tax_basis": "EXCLUDED",
+    "delivery_basis": "DELIVERED_SITE",
+    "rows": [
+      {
+        "supplier_id": "SUP-A",
+        "bid_id": "BID-SUP-A",
+        "bid_version": 1,
+        "source_ref": "QUOTE-SUP-A",
+        "lead_days": 10,
+        "warranty_months": 12,
+        "valid_until": "2027-02-10",
+        "cost": {
+          "subtotal_minor": 410000,
+          "freight_minor": 15000,
+          "total_minor": 425000
+        },
+        "reasons": [],
+        "eligible": true
+      },
+      {
+        "supplier_id": "SUP-B",
+        "bid_id": "BID-SUP-B",
+        "bid_version": 1,
+        "source_ref": "QUOTE-SUP-B",
+        "lead_days": 8,
+        "warranty_months": 12,
+        "valid_until": "2027-02-10",
+        "cost": {
+          "subtotal_minor": 406000,
+          "freight_minor": 25000,
+          "total_minor": 431000
+        },
+        "reasons": [],
+        "eligible": true
+      },
+      {
+        "supplier_id": "SUP-C",
+        "bid_id": "BID-SUP-C",
+        "bid_version": 1,
+        "source_ref": "QUOTE-SUP-C",
+        "lead_days": 25,
+        "warranty_months": 12,
+        "valid_until": "2027-02-10",
+        "cost": {
+          "subtotal_minor": 380000,
+          "freight_minor": 10000,
+          "total_minor": 390000
+        },
+        "reasons": [
+          "LEAD_TIME"
+        ],
+        "eligible": false
+      },
+      {
+        "supplier_id": "SUP-D",
+        "bid_id": "BID-SUP-D",
+        "bid_version": 1,
+        "source_ref": "QUOTE-SUP-D",
+        "lead_days": 9,
+        "warranty_months": 12,
+        "valid_until": "2027-01-24",
+        "cost": {
+          "subtotal_minor": 403000,
+          "freight_minor": 10000,
+          "total_minor": 413000
+        },
+        "reasons": [
+          "EXPIRED"
+        ],
+        "eligible": false
+      },
+      {
+        "supplier_id": "SUP-E",
+        "bid_id": "BID-SUP-E",
+        "bid_version": 1,
+        "source_ref": "QUOTE-SUP-E",
+        "lead_days": 8,
+        "warranty_months": 12,
+        "valid_until": "2027-02-10",
+        "cost": {
+          "subtotal_minor": 360000,
+          "freight_minor": 10000,
+          "total_minor": 370000
+        },
+        "reasons": [
+          "LATE"
+        ],
+        "eligible": false
+      }
+    ],
+    "ranked": [
+      {
+        "supplier_id": "SUP-A",
+        "total_minor": 425000,
+        "rank": 1
+      },
+      {
+        "supplier_id": "SUP-B",
+        "total_minor": 431000,
+        "rank": 2
+      }
+    ],
+    "unanswered": [],
+    "tie_at_lowest": false,
+    "review_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  "award_created": false,
+  "po_created": false,
+  "message_sent": false,
+  "external_write_permitted": false
+}

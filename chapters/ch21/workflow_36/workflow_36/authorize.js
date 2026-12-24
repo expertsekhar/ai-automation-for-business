@@ -1,0 +1,9 @@
+s.status="PENDING";s.reason=null;
+const t=s.trusted,p=s.policy,b=s.snapshot,r=b?.rfq;
+if(!goodContext(t,"PROCUREMENT_REVIEWER"))return hold("session_invalid");
+if(!scope(p,t)||!id(p.id)||!pos(p.version)||p.status!=="APPROVED"||p.max_lead_days!==14||p.min_warranty_months!==12)return hold("policy_invalid");
+if(!scope(b,t)||!id(b.snapshot_id)||!pos(b.version)||!iso(b.as_of)||Date.parse(b.as_of)>Date.parse(t.as_of)||Date.parse(t.as_of)-Date.parse(b.as_of)>600000)return hold("snapshot_invalid_or_stale");
+if(!obj(r)||!id(r.id)||!pos(r.version)||r.status!=="CLOSED_FOR_REVIEW"||r.currency!=="USD"||r.delivery_basis!=="DELIVERED_SITE"||r.tax_basis!=="EXCLUDED"||!iso(r.deadline)||r.deadline>b.as_of||!Array.isArray(r.lines)||r.lines.length<1||r.lines.length>20||r.lines.some(l=>!obj(l)||!id(l.sku)||!pos(l.quantity)||l.quantity>10000)||new Set(r.lines.map(l=>l.sku)).size!==r.lines.length||!Array.isArray(r.invited_suppliers)||r.invited_suppliers.length>100||r.invited_suppliers.some(x=>!id(x))||new Set(r.invited_suppliers).size!==r.invited_suppliers.length)return hold("rfq_invalid");
+if(!Array.isArray(b.bids)||b.bids.length>100||b.bids.some(q=>!scope(q,t)||!id(q.bid_id)||!pos(q.version)||!r.invited_suppliers.includes(q.supplier_id)||q.rfq_id!==r.id||q.rfq_version!==r.version||!id(q.source_ref)||!iso(q.received)||q.received>b.as_of||!date(q.valid_until)||!pos(q.lead_days)||!int(q.warranty_months)||!int(q.freight_minor)||typeof q.currency!=="string"||typeof q.delivery_basis!=="string"||typeof q.tax_basis!=="string"||!["SOURCE_VERIFIED","PENDING"].includes(q.review_status)||!Array.isArray(q.lines)||q.lines.length>20||q.lines.some(l=>!obj(l)||!id(l.sku)||!pos(l.quantity)||l.quantity>10000||!int(l.unit_minor))||new Set(q.lines.map(l=>l.sku)).size!==q.lines.length))return hold("bid_invalid");
+for(const key of ["bid_id","source_ref","supplier_id"])if(new Set(b.bids.map(q=>q[key])).size!==b.bids.length)return hold("ambiguous_bid_revision");
+return emit();

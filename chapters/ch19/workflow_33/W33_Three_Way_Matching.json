@@ -1,0 +1,124 @@
+{
+  "name": "Workflow 33: Three Way Matching (simulation)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b56a19af-47cf-5822-a586-ea3343844e50",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        250,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{json:{\n  \"trusted\": {\n    \"tenant\": \"ACME\",\n    \"entity\": \"US01\",\n    \"as_of\": \"2027-01-18T09:00:00Z\",\n    \"role\": \"AP_REVIEWER\",\n    \"active\": true,\n    \"expires\": \"2027-01-18T10:00:00Z\"\n  },\n  \"reviewed_invoice\": {\n    \"tenant\": \"ACME\",\n    \"entity\": \"US01\",\n    \"review_id\": \"REV-0042\",\n    \"review_version\": 1,\n    \"status\": \"HUMAN_REVIEWED\",\n    \"document_id\": \"DOC-0042\",\n    \"document_version\": 1,\n    \"invoice\": {\n      \"invoice_no\": \"INV-2027-0042\",\n      \"supplier_id\": \"SUP-101\",\n      \"po_id\": \"PO-2027-0100\",\n      \"invoice_date\": \"2027-01-17\",\n      \"currency\": \"USD\",\n      \"lines\": [\n        {\n          \"po_line\": \"10\",\n          \"sku\": \"WIDGET-A\",\n          \"uom\": \"EA\",\n          \"qty\": 8,\n          \"unit_minor\": 2500,\n          \"net_minor\": 20000,\n          \"source_line\": 6\n        },\n        {\n          \"po_line\": \"20\",\n          \"sku\": \"WIDGET-B\",\n          \"uom\": \"EA\",\n          \"qty\": 2,\n          \"unit_minor\": 4000,\n          \"net_minor\": 8000,\n          \"source_line\": 7\n        }\n      ],\n      \"subtotal_minor\": 28000,\n      \"tax_minor\": 0,\n      \"total_minor\": 28000\n    }\n  },\n  \"snapshot\": {\n    \"tenant\": \"ACME\",\n    \"entity\": \"US01\",\n    \"snapshot_id\": \"SNAP-100\",\n    \"version\": 13,\n    \"as_of\": \"2027-01-18T08:55:00Z\",\n    \"po\": {\n      \"tenant\": \"ACME\",\n      \"entity\": \"US01\",\n      \"po_id\": \"PO-2027-0100\",\n      \"version\": 3,\n      \"supplier_id\": \"SUP-101\",\n      \"currency\": \"USD\",\n      \"status\": \"OPEN_APPROVED\",\n      \"lines\": [\n        {\n          \"po_line\": \"10\",\n          \"sku\": \"WIDGET-A\",\n          \"uom\": \"EA\",\n          \"ordered_qty\": 12,\n          \"unit_minor\": 2500,\n          \"prior_invoiced_qty\": 2\n        },\n        {\n          \"po_line\": \"20\",\n          \"sku\": \"WIDGET-B\",\n          \"uom\": \"EA\",\n          \"ordered_qty\": 5,\n          \"unit_minor\": 4000,\n          \"prior_invoiced_qty\": 1\n        }\n      ]\n    },\n    \"receipts\": [\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"US01\",\n        \"receipt_id\": \"GR-001\",\n        \"po_id\": \"PO-2027-0100\",\n        \"po_line\": \"10\",\n        \"sku\": \"WIDGET-A\",\n        \"uom\": \"EA\",\n        \"qty\": 6,\n        \"status\": \"ACCEPTED\"\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"US01\",\n        \"receipt_id\": \"GR-002\",\n        \"po_id\": \"PO-2027-0100\",\n        \"po_line\": \"10\",\n        \"sku\": \"WIDGET-A\",\n        \"uom\": \"EA\",\n        \"qty\": 4,\n        \"status\": \"ACCEPTED\"\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"US01\",\n        \"receipt_id\": \"GR-002\",\n        \"po_id\": \"PO-2027-0100\",\n        \"po_line\": \"20\",\n        \"sku\": \"WIDGET-B\",\n        \"uom\": \"EA\",\n        \"qty\": 3,\n        \"status\": \"ACCEPTED\"\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"US01\",\n        \"receipt_id\": \"GR-003\",\n        \"po_id\": \"PO-2027-0100\",\n        \"po_line\": \"20\",\n        \"sku\": \"WIDGET-B\",\n        \"uom\": \"EA\",\n        \"qty\": 1,\n        \"status\": \"REJECTED\"\n      }\n    ],\n    \"invoice_keys\": [\n      \"SUP-101:INV-2027-0041\"\n    ]\n  }\n}}];"
+      },
+      "id": "53a0b68a-f22a-539f-97f8-35059bd8f4dc",
+      "name": "Synthetic Fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        470,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const s=structuredClone($input.first().json);\nconst obj=x=>x!==null&&typeof x===\"object\"&&!Array.isArray(x);\nconst id=x=>typeof x===\"string\"&&/^[A-Z0-9-]{1,50}$/.test(x);\nconst int=x=>Number.isSafeInteger(x)&&x>=0&&x<=1000000000;\nconst pos=x=>int(x)&&x>0;\nconst iso=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().replace(\".000Z\",\"Z\")===x;\nconst date=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x)&&iso(x+\"T00:00:00Z\");\nconst keys=(x,allowed)=>obj(x)&&Object.keys(x).length===allowed.length&&allowed.every(k=>Object.hasOwn(x,k));\nconst canonical=x=>Array.isArray(x)?x.map(canonical):obj(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])])):x;\nconst same=(a,b)=>JSON.stringify(canonical(a))===JSON.stringify(canonical(b));\nconst emit=()=>[{json:s}];\nconst hold=r=>{s.status=\"HOLD\";s.reason=r;return emit();};\nconst scope=(x,t)=>obj(x)&&x.tenant===t.tenant&&x.entity===t.entity;\nconst goodContext=t=>obj(t)&&id(t.tenant)&&id(t.entity)&&iso(t.as_of)&&t.role===\"AP_REVIEWER\"&&t.active===true&&iso(t.expires)&&t.expires>t.as_of;\nconst invkey=(supplier,no)=>supplier+\":\"+no;\n\ns.status=\"PENDING\";s.reason=null;\nconst t=s.trusted,r=s.reviewed_invoice,b=s.snapshot;\nif(!goodContext(t))return hold(\"session_invalid\");\nif(!scope(r,t)||r.status!==\"HUMAN_REVIEWED\"||!id(r.review_id)||!pos(r.review_version)||!id(r.document_id)||!pos(r.document_version))return hold(\"review_invalid\");\nconst c=r.invoice;\nif(!obj(c)||!id(c.invoice_no)||!id(c.supplier_id)||!id(c.po_id)||!date(c.invoice_date)||c.invoice_date>t.as_of.slice(0,10)||c.currency!==\"USD\"||!Array.isArray(c.lines)||c.lines.length<1||c.lines.length>20||!pos(c.subtotal_minor)||c.tax_minor!==0||c.total_minor!==c.subtotal_minor)return hold(\"invoice_invalid_or_out_of_scope\");\nif(c.lines.some(l=>!obj(l)||typeof l.po_line!==\"string\"||! /^[1-9]\\d{0,5}$/.test(l.po_line)||!id(l.sku)||l.uom!==\"EA\"||!pos(l.qty)||!pos(l.unit_minor)||!pos(l.net_minor)||!int(l.qty*l.unit_minor)||l.qty*l.unit_minor!==l.net_minor)||new Set(c.lines.map(l=>l.po_line)).size!==c.lines.length||c.lines.reduce((n,l)=>n+l.net_minor,0)!==c.subtotal_minor)return hold(\"invoice_line_invalid\");\nif(!scope(b,t)||!id(b.snapshot_id)||!pos(b.version)||!iso(b.as_of)||Date.parse(b.as_of)>Date.parse(t.as_of)||Date.parse(t.as_of)-Date.parse(b.as_of)>600000||!Array.isArray(b.invoice_keys)||b.invoice_keys.length>100||b.invoice_keys.some(k=>typeof k!==\"string\"||!/^([A-Z0-9-]{1,50}):([A-Z0-9-]{1,50})$/.test(k))||new Set(b.invoice_keys).size!==b.invoice_keys.length)return hold(\"snapshot_invalid_or_stale\");\nif(b.invoice_keys.includes(invkey(c.supplier_id,c.invoice_no)))return hold(\"duplicate_invoice_key\");\nconst p=b.po;\nif(!scope(p,t)||p.po_id!==c.po_id||p.supplier_id!==c.supplier_id||p.currency!==c.currency||p.status!==\"OPEN_APPROVED\"||!pos(p.version)||!Array.isArray(p.lines)||p.lines.length<1||p.lines.length>100)return hold(\"po_invalid\");\nif(p.lines.some(l=>!obj(l)||typeof l.po_line!==\"string\"||! /^[1-9]\\d{0,5}$/.test(l.po_line)||!id(l.sku)||l.uom!==\"EA\"||!pos(l.ordered_qty)||!pos(l.unit_minor)||!int(l.prior_invoiced_qty)||l.prior_invoiced_qty>l.ordered_qty)||new Set(p.lines.map(l=>l.po_line)).size!==p.lines.length)return hold(\"po_line_invalid\");\nif(!Array.isArray(b.receipts)||b.receipts.length>100)return hold(\"receipt_invalid\");\nconst byLine=new Map(p.lines.map(l=>[l.po_line,l]));\nif(b.receipts.some(g=>!scope(g,t)||!id(g.receipt_id)||g.po_id!==p.po_id||!byLine.has(g.po_line)||g.sku!==byLine.get(g.po_line).sku||g.uom!==byLine.get(g.po_line).uom||!pos(g.qty)||![\"ACCEPTED\",\"REJECTED\",\"PENDING\"].includes(g.status))||new Set(b.receipts.map(g=>g.receipt_id+\":\"+g.po_line)).size!==b.receipts.length)return hold(\"receipt_invalid\");\nreturn emit();\n"
+      },
+      "id": "c72df9b3-4b6d-5329-b4f6-f1fc11470677",
+      "name": "Validate Reviewed Invoice and Snapshot",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        690,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const s=structuredClone($input.first().json);\nconst obj=x=>x!==null&&typeof x===\"object\"&&!Array.isArray(x);\nconst id=x=>typeof x===\"string\"&&/^[A-Z0-9-]{1,50}$/.test(x);\nconst int=x=>Number.isSafeInteger(x)&&x>=0&&x<=1000000000;\nconst pos=x=>int(x)&&x>0;\nconst iso=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().replace(\".000Z\",\"Z\")===x;\nconst date=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x)&&iso(x+\"T00:00:00Z\");\nconst keys=(x,allowed)=>obj(x)&&Object.keys(x).length===allowed.length&&allowed.every(k=>Object.hasOwn(x,k));\nconst canonical=x=>Array.isArray(x)?x.map(canonical):obj(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])])):x;\nconst same=(a,b)=>JSON.stringify(canonical(a))===JSON.stringify(canonical(b));\nconst emit=()=>[{json:s}];\nconst hold=r=>{s.status=\"HOLD\";s.reason=r;return emit();};\nconst scope=(x,t)=>obj(x)&&x.tenant===t.tenant&&x.entity===t.entity;\nconst goodContext=t=>obj(t)&&id(t.tenant)&&id(t.entity)&&iso(t.as_of)&&t.role===\"AP_REVIEWER\"&&t.active===true&&iso(t.expires)&&t.expires>t.as_of;\nconst invkey=(supplier,no)=>supplier+\":\"+no;\n\nif(s.status!==\"PENDING\")return emit();\nconst b=s.snapshot,c=s.reviewed_invoice.invoice,p=b.po;\nconst byLine=new Map(p.lines.map(l=>[l.po_line,l]));\nconst accepted=new Map(p.lines.map(l=>[l.po_line,0]));\nfor(const g of b.receipts)if(g.status===\"ACCEPTED\")accepted.set(g.po_line,accepted.get(g.po_line)+g.qty);\nif(p.lines.some(l=>!int(accepted.get(l.po_line))||accepted.get(l.po_line)>l.ordered_qty||l.prior_invoiced_qty>accepted.get(l.po_line)))return hold(\"snapshot_quantity_inconsistent\");\nconst comparisons=[];\nfor(const l of c.lines){\n const q=byLine.get(l.po_line);\n if(!q){comparisons.push({po_line:l.po_line,status:\"EXCEPTION\",reasons:[\"PO_LINE_NOT_FOUND\"]});continue;}\n const received=accepted.get(q.po_line),open_order=q.ordered_qty-q.prior_invoiced_qty,open_receipt=received-q.prior_invoiced_qty,available=Math.min(open_order,open_receipt);\n const reasons=[];\n if(l.sku!==q.sku||l.uom!==q.uom)reasons.push(\"ITEM_OR_UOM_MISMATCH\");\n if(l.unit_minor!==q.unit_minor)reasons.push(\"UNIT_PRICE_MISMATCH\");\n if(l.qty>open_order)reasons.push(\"ORDER_QUANTITY_EXCEEDED\");\n if(l.qty>open_receipt)reasons.push(\"RECEIPT_QUANTITY_EXCEEDED\");\n comparisons.push({po_line:l.po_line,invoice_qty:l.qty,invoice_unit_minor:l.unit_minor,po_unit_minor:q.unit_minor,ordered_qty:q.ordered_qty,accepted_qty:received,prior_invoiced_qty:q.prior_invoiced_qty,available_qty:available,status:reasons.length?\"EXCEPTION\":\"MATCHED\",reasons});\n}\ns.comparisons=comparisons;\nreturn emit();\n"
+      },
+      "id": "845013cc-1dee-586b-bf43-4dff1dacfd04",
+      "name": "Compare PO and Accepted Receipts",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        910,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const s=structuredClone($input.first().json);\nconst obj=x=>x!==null&&typeof x===\"object\"&&!Array.isArray(x);\nconst id=x=>typeof x===\"string\"&&/^[A-Z0-9-]{1,50}$/.test(x);\nconst int=x=>Number.isSafeInteger(x)&&x>=0&&x<=1000000000;\nconst pos=x=>int(x)&&x>0;\nconst iso=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().replace(\".000Z\",\"Z\")===x;\nconst date=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x)&&iso(x+\"T00:00:00Z\");\nconst keys=(x,allowed)=>obj(x)&&Object.keys(x).length===allowed.length&&allowed.every(k=>Object.hasOwn(x,k));\nconst canonical=x=>Array.isArray(x)?x.map(canonical):obj(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])])):x;\nconst same=(a,b)=>JSON.stringify(canonical(a))===JSON.stringify(canonical(b));\nconst emit=()=>[{json:s}];\nconst hold=r=>{s.status=\"HOLD\";s.reason=r;return emit();};\nconst scope=(x,t)=>obj(x)&&x.tenant===t.tenant&&x.entity===t.entity;\nconst goodContext=t=>obj(t)&&id(t.tenant)&&id(t.entity)&&iso(t.as_of)&&t.role===\"AP_REVIEWER\"&&t.active===true&&iso(t.expires)&&t.expires>t.as_of;\nconst invkey=(supplier,no)=>supplier+\":\"+no;\n\nconst ready=s.status===\"PENDING\";\nconst matched=ready&&s.comparisons.every(l=>l.status===\"MATCHED\");\nreturn [{json:{status:ready?(matched?\"MATCH_REVIEW_READY\":\"MATCH_EXCEPTION\"):\"HOLD\",reason:ready?null:s.reason,report:ready?{tenant:s.trusted.tenant,entity:s.trusted.entity,review_id:s.reviewed_invoice.review_id,review_version:s.reviewed_invoice.review_version,invoice_no:s.reviewed_invoice.invoice.invoice_no,po_id:s.snapshot.po.po_id,po_version:s.snapshot.po.version,snapshot_id:s.snapshot.snapshot_id,snapshot_version:s.snapshot.version,lines:s.comparisons,review_status:\"HUMAN_REVIEW_REQUIRED\"}:null,posted:false,payment_authorized:false,quantity_reserved:false,external_write_permitted:false}}];\n"
+      },
+      "id": "eff2c995-4c95-5714-9ac5-dd54f99d754e",
+      "name": "Render Match Review",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1130,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic Fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic Fixture": {
+      "main": [
+        [
+          {
+            "node": "Validate Reviewed Invoice and Snapshot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Reviewed Invoice and Snapshot": {
+      "main": [
+        [
+          {
+            "node": "Compare PO and Accepted Receipts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compare PO and Accepted Receipts": {
+      "main": [
+        [
+          {
+            "node": "Render Match Review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "versionId": "ff584ec6-62c1-5e8a-93d1-ce0a94f98738"
+}

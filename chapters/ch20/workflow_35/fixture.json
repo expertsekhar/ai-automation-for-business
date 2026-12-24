@@ -1,0 +1,164 @@
+{
+  "trusted": {
+    "tenant": "ACME",
+    "entity": "US01",
+    "as_of": "2027-01-18T09:00:00Z",
+    "role": "TREASURY_REVIEWER",
+    "active": true,
+    "expires": "2027-01-18T10:00:00Z"
+  },
+  "policy": {
+    "tenant": "ACME",
+    "entity": "US01",
+    "id": "CF-POL-01",
+    "version": 2,
+    "status": "APPROVED",
+    "horizon_weeks": 4,
+    "buffer_minor": 100000,
+    "scenarios": [
+      {
+        "id": "DOWNSIDE",
+        "receipt_bps": 6000
+      },
+      {
+        "id": "BASE",
+        "receipt_bps": 8500
+      },
+      {
+        "id": "UPSIDE",
+        "receipt_bps": 10000
+      }
+    ]
+  },
+  "snapshot": {
+    "tenant": "ACME",
+    "entity": "US01",
+    "snapshot_id": "CF-SNAP-120",
+    "version": 4,
+    "as_of": "2027-01-18T08:55:00Z",
+    "currency": "USD",
+    "opening": {
+      "balance_minor": 500000,
+      "cutoff": "2027-01-18T00:00:00Z",
+      "status": "RECONCILED",
+      "version": 2
+    },
+    "events": [
+      {
+        "tenant": "ACME",
+        "entity": "US01",
+        "event_id": "E01",
+        "source_ref": "AR-100",
+        "version": 1,
+        "type": "EXPECTED_RECEIPT",
+        "date": "2027-01-20",
+        "amount_minor": 400000,
+        "currency": "USD",
+        "status": "APPROVED_FORECAST_INPUT"
+      },
+      {
+        "tenant": "ACME",
+        "entity": "US01",
+        "event_id": "E02",
+        "source_ref": "AP-100",
+        "version": 1,
+        "type": "PLANNED_OUTFLOW",
+        "date": "2027-01-22",
+        "amount_minor": 350000,
+        "currency": "USD",
+        "status": "APPROVED_FORECAST_INPUT"
+      },
+      {
+        "tenant": "ACME",
+        "entity": "US01",
+        "event_id": "E03",
+        "source_ref": "AR-101",
+        "version": 1,
+        "type": "EXPECTED_RECEIPT",
+        "date": "2027-01-26",
+        "amount_minor": 300000,
+        "currency": "USD",
+        "status": "APPROVED_FORECAST_INPUT"
+      },
+      {
+        "tenant": "ACME",
+        "entity": "US01",
+        "event_id": "E04",
+        "source_ref": "PAYROLL-100",
+        "version": 1,
+        "type": "PLANNED_OUTFLOW",
+        "date": "2027-01-29",
+        "amount_minor": 500000,
+        "currency": "USD",
+        "status": "APPROVED_FORECAST_INPUT"
+      },
+      {
+        "tenant": "ACME",
+        "entity": "US01",
+        "event_id": "E05",
+        "source_ref": "AR-102",
+        "version": 1,
+        "type": "EXPECTED_RECEIPT",
+        "date": "2027-02-03",
+        "amount_minor": 250000,
+        "currency": "USD",
+        "status": "APPROVED_FORECAST_INPUT"
+      },
+      {
+        "tenant": "ACME",
+        "entity": "US01",
+        "event_id": "E06",
+        "source_ref": "AP-101",
+        "version": 1,
+        "type": "PLANNED_OUTFLOW",
+        "date": "2027-02-05",
+        "amount_minor": 250000,
+        "currency": "USD",
+        "status": "APPROVED_FORECAST_INPUT"
+      },
+      {
+        "tenant": "ACME",
+        "entity": "US01",
+        "event_id": "E07",
+        "source_ref": "AR-103",
+        "version": 1,
+        "type": "EXPECTED_RECEIPT",
+        "date": "2027-02-10",
+        "amount_minor": 200000,
+        "currency": "USD",
+        "status": "APPROVED_FORECAST_INPUT"
+      },
+      {
+        "tenant": "ACME",
+        "entity": "US01",
+        "event_id": "E08",
+        "source_ref": "AP-102",
+        "version": 1,
+        "type": "PLANNED_OUTFLOW",
+        "date": "2027-02-12",
+        "amount_minor": 300000,
+        "currency": "USD",
+        "status": "APPROVED_FORECAST_INPUT"
+      }
+    ]
+  },
+  "mock_model": {
+    "observations": [
+      {
+        "scenario": "DOWNSIDE",
+        "first_below_buffer": "2027-01-31",
+        "first_negative": "2027-02-07"
+      },
+      {
+        "scenario": "BASE",
+        "first_below_buffer": "2027-02-14",
+        "first_negative": null
+      },
+      {
+        "scenario": "UPSIDE",
+        "first_below_buffer": null,
+        "first_negative": null
+      }
+    ]
+  }
+}
