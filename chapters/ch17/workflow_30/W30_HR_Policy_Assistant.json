@@ -1,0 +1,124 @@
+{
+  "name": "Workflow 30: HR Policy Assistant (simulation)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "12619766-0753-5980-8b30-8b1d490c6939",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        250,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{json:{\n  \"trusted\": {\n    \"tenant\": \"ACME\",\n    \"as_of\": \"2027-01-18T09:00:00Z\",\n    \"session\": {\n      \"tenant\": \"ACME\",\n      \"subject_id\": \"EMP-301\",\n      \"role\": \"EMPLOYEE\",\n      \"region\": \"IN\",\n      \"active\": true,\n      \"expires\": \"2027-01-18T10:00:00Z\"\n    }\n  },\n  \"request\": {\n    \"tenant\": \"ACME\",\n    \"question\": \"How do I request annual leave?\"\n  },\n  \"policy_catalog\": [\n    {\n      \"tenant\": \"ACME\",\n      \"id\": \"LEAVE-01\",\n      \"version\": 2,\n      \"section\": \"2.1\",\n      \"topic\": \"LEAVE-REQUEST\",\n      \"status\": \"PUBLISHED\",\n      \"effective\": \"2027-01-01\",\n      \"retire\": \"2028-01-01\",\n      \"region\": \"IN\",\n      \"audience\": [\n        \"EMPLOYEE\"\n      ],\n      \"excerpt\": \"Submit an annual leave request through the employee self-service portal. Your manager reviews it; a submitted request is not an approval.\"\n    },\n    {\n      \"tenant\": \"ACME\",\n      \"id\": \"LEAVE-01\",\n      \"version\": 1,\n      \"section\": \"2.1\",\n      \"topic\": \"LEAVE-REQUEST\",\n      \"status\": \"PUBLISHED\",\n      \"effective\": \"2026-01-01\",\n      \"retire\": \"2027-01-01\",\n      \"region\": \"IN\",\n      \"audience\": [\n        \"EMPLOYEE\"\n      ],\n      \"excerpt\": \"Use the legacy leave form.\"\n    },\n    {\n      \"tenant\": \"ACME\",\n      \"id\": \"TRAIN-01\",\n      \"version\": 1,\n      \"section\": \"1.2\",\n      \"topic\": \"TRAINING\",\n      \"status\": \"PUBLISHED\",\n      \"effective\": \"2027-01-01\",\n      \"retire\": \"2028-01-01\",\n      \"region\": \"IN\",\n      \"audience\": [\n        \"EMPLOYEE\"\n      ],\n      \"excerpt\": \"Open the learning catalogue and select your assigned induction module. Contact Learning and Development for assignment corrections.\"\n    },\n    {\n      \"tenant\": \"ACME\",\n      \"id\": \"HR-OPS\",\n      \"version\": 1,\n      \"section\": \"3.1\",\n      \"topic\": \"HR-CONTACT\",\n      \"status\": \"PUBLISHED\",\n      \"effective\": \"2027-01-01\",\n      \"retire\": \"2028-01-01\",\n      \"region\": \"IN\",\n      \"audience\": [\n        \"EMPLOYEE\"\n      ],\n      \"excerpt\": \"Open an HR service request using the employee portal. Do not include sensitive documents in the request description.\"\n    },\n    {\n      \"tenant\": \"ACME\",\n      \"id\": \"HR-PRIVATE\",\n      \"version\": 1,\n      \"section\": \"2\",\n      \"topic\": \"LEAVE-REQUEST\",\n      \"status\": \"PUBLISHED\",\n      \"effective\": \"2027-01-01\",\n      \"retire\": \"2028-01-01\",\n      \"region\": \"IN\",\n      \"audience\": [\n        \"HR\"\n      ],\n      \"excerpt\": \"RESTRICTED SAMPLE INTERNAL CONTENT.\"\n    },\n    {\n      \"tenant\": \"OTHER\",\n      \"id\": \"LEAVE-01\",\n      \"version\": 2,\n      \"section\": \"2.1\",\n      \"topic\": \"LEAVE-REQUEST\",\n      \"status\": \"PUBLISHED\",\n      \"effective\": \"2027-01-01\",\n      \"retire\": \"2028-01-01\",\n      \"region\": \"IN\",\n      \"audience\": [\n        \"EMPLOYEE\"\n      ],\n      \"excerpt\": \"OTHER TENANT SAMPLE CONTENT.\"\n    }\n  ],\n  \"mock_model\": {\n    \"citations\": [\n      \"LEAVE-01:v2:2.1\"\n    ]\n  }\n}}];"
+      },
+      "id": "30c39cd6-6315-54db-8a24-9547df0ed749",
+      "name": "Synthetic Fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        470,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const s=structuredClone($input.first().json);\nconst obj=x=>x!==null && typeof x===\"object\" && !Array.isArray(x);\nconst id=x=>typeof x===\"string\" && /^[A-Z0-9-]{1,40}$/.test(x);\nconst integer=x=>Number.isSafeInteger(x)&&x>0;\nconst iso=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().replace(\".000Z\",\"Z\")===x;\nconst date=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x)&&iso(x+\"T00:00:00Z\");\nconst same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);\nconst emit=()=>[{json:s}];\n\ns.status=\"PENDING\";s.reason=null;s.topic=null;s.allowed=[];s.external_write_permitted=false;\nconst hold=r=>{s.status=\"HOLD\";s.reason=r;return emit();};\nconst t=s.trusted,r=s.request,a=t?.session;\nif(!obj(t)||!id(t.tenant)||!iso(t.as_of)||!obj(a)||a.tenant!==t.tenant||!id(a.subject_id)||a.role!==\"EMPLOYEE\"||!id(a.region)||a.active!==true||!iso(a.expires)||a.expires<=t.as_of)return hold(\"session_invalid\");\nif(!obj(r)||r.tenant!==t.tenant||typeof r.question!==\"string\"||r.question.length>160)return hold(\"invalid_request\");\nconst q=r.question.trim().toLowerCase().replace(/\\s+/g,\" \").replace(/\\?$/,\"\");\nconst intents=new Map([[\"how do i request annual leave\",\"LEAVE-REQUEST\"],[\"where do i submit leave\",\"LEAVE-REQUEST\"],[\"where is my induction training\",\"TRAINING\"],[\"how do i contact hr\",\"HR-CONTACT\"]]);\nif(!intents.has(q))return hold(\"unsupported_question_contact_hr\");\ns.topic=intents.get(q);\nreturn emit();\n"
+      },
+      "id": "96670918-ca62-56f9-a091-d48425a76cab",
+      "name": "Authorize and Route",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        690,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const s=structuredClone($input.first().json);\nconst obj=x=>x!==null && typeof x===\"object\" && !Array.isArray(x);\nconst id=x=>typeof x===\"string\" && /^[A-Z0-9-]{1,40}$/.test(x);\nconst integer=x=>Number.isSafeInteger(x)&&x>0;\nconst iso=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().replace(\".000Z\",\"Z\")===x;\nconst date=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x)&&iso(x+\"T00:00:00Z\");\nconst same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);\nconst emit=()=>[{json:s}];\n\nif(s.status!==\"PENDING\")return emit();\nconst hold=r=>{s.status=\"HOLD\";s.reason=r;return emit();};\nconst t=s.trusted,a=t.session,today=t.as_of.slice(0,10);\nif(!Array.isArray(s.policy_catalog)||s.policy_catalog.length>100)return hold(\"catalog_invalid\");\nconst applicable=s.policy_catalog.filter(p=>obj(p)&&p.tenant===t.tenant&&p.region===a.region&&Array.isArray(p.audience)&&p.audience.includes(a.role)&&p.topic===s.topic&&p.status===\"PUBLISHED\");\nif(applicable.some(p=>!id(p.id)||!integer(p.version)||typeof p.section!==\"string\"||!/^\\d+(\\.\\d+)*$/.test(p.section)||!date(p.effective)||!date(p.retire)||p.effective>=p.retire||typeof p.excerpt!==\"string\"||p.excerpt.length<1||p.excerpt.length>500))return hold(\"catalog_invalid\");\nconst live=applicable.filter(p=>p.effective<=today&&today<p.retire);\nif(!live.length)return hold(\"no_current_authorized_policy\");\nif(live.length!==1)return hold(\"ambiguous_policy_contact_hr\");\ns.allowed=live.map(p=>({citation:p.id+\":v\"+p.version+\":\"+p.section,excerpt:p.excerpt,effective:p.effective,retire:p.retire}));\ns.model_input={instruction:\"Select the citation ID from the supplied applicable policy. Never generate policy text. Return only a citations array.\",topic:s.topic,excerpts:s.allowed.map(p=>({citation:p.citation,excerpt:p.excerpt}))};\nreturn emit();\n"
+      },
+      "id": "d0ed2b55-6048-5c05-a079-e12e65b5ab8f",
+      "name": "Retrieve Authorized Policy",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        910,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const s=structuredClone($input.first().json);\nconst obj=x=>x!==null && typeof x===\"object\" && !Array.isArray(x);\nconst id=x=>typeof x===\"string\" && /^[A-Z0-9-]{1,40}$/.test(x);\nconst integer=x=>Number.isSafeInteger(x)&&x>0;\nconst iso=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().replace(\".000Z\",\"Z\")===x;\nconst date=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x)&&iso(x+\"T00:00:00Z\");\nconst same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);\nconst emit=()=>[{json:s}];\n\n// Simulated untrusted model output: no API call. Return only approved excerpt.\nlet reason=s.reason,answer=null,citations=[];\nif(s.status===\"PENDING\"){\n const m=s.mock_model;\n if(!obj(m)||Object.keys(m).length!==1||!Array.isArray(m.citations)||m.citations.length!==1||typeof m.citations[0]!==\"string\"||s.allowed.length!==1||m.citations[0]!==s.allowed[0].citation)reason=\"model_output_rejected\";\n else {const p=s.allowed[0];answer=p.excerpt;citations=[{id:p.citation,effective:p.effective,retire:p.retire}];}\n}\nreturn [{json:{status:answer===null?\"ESCALATE\":\"GROUNDED_POLICY_EXCERPT\",reason:answer===null?reason:null,answer,citations,disclaimer:\"General fictional policy information only; contact HR for a case-specific answer.\",external_write_permitted:false,decision:null,api_called:false}}];\n"
+      },
+      "id": "6a8b016c-b20a-594f-9a20-938a82645c64",
+      "name": "Validate Mock and Render",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1130,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic Fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic Fixture": {
+      "main": [
+        [
+          {
+            "node": "Authorize and Route",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Authorize and Route": {
+      "main": [
+        [
+          {
+            "node": "Retrieve Authorized Policy",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Retrieve Authorized Policy": {
+      "main": [
+        [
+          {
+            "node": "Validate Mock and Render",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "versionId": "45250819-12c5-522c-bd33-33d9179aad4a"
+}

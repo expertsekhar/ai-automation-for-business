@@ -1,0 +1,11 @@
+s.status="PENDING";s.reason=null;s.draft=null;s.external_write_permitted=false;s.provision_permitted=false;
+const hold=r=>{s.status="HOLD";s.reason=r;return emit();};
+const t=s.trusted,r=s.request,a=s.approval,d=s.document_status,p=s.template;
+if(!obj(t)||!id(t.tenant)||!iso(t.as_of)||!obj(r)||r.tenant!==t.tenant||!id(r.journey_id)||!id(r.employee_id)||!integer(r.revision)||!date(r.start_date)||!id(r.template_id)||!integer(r.template_version))return hold("invalid_request");
+const start=Date.parse(r.start_date+"T00:00:00Z"),now=Date.parse(t.as_of);
+if(start<now||start-now>90*86400000)return hold("start_outside_window");
+if(!obj(a)||a.tenant!==r.tenant||a.journey_id!==r.journey_id||a.employee_id!==r.employee_id||a.start_date!==r.start_date||a.template_id!==r.template_id||a.template_version!==r.template_version||a.revision!==r.revision||a.status!=="HR_APPROVED"||!id(a.approval_id)||!integer(a.version)||!iso(a.expires)||a.expires<=t.as_of)return hold("approval_missing_or_expired");
+if(!obj(d)||d.tenant!==r.tenant||d.employee_id!==r.employee_id||!id(d.evidence_id)||!integer(d.version)||d.status!=="HUMAN_VERIFIED"||!iso(d.valid_until)||d.valid_until<=t.as_of)return hold("document_review_required");
+if(!obj(p)||p.tenant!==r.tenant||p.id!==r.template_id||p.version!==r.template_version||p.status!=="PUBLISHED"||!Array.isArray(p.tasks)||p.tasks.length<1||p.tasks.length>20)return hold("invalid_template");
+if(!obj(s.state)||!Array.isArray(s.state.journeys)||s.state.journeys.some(j=>!obj(j)||!id(j.tenant)||!id(j.journey_id)||!integer(j.revision)||!id(j.employee_id)))return hold("invalid_state");
+return emit();

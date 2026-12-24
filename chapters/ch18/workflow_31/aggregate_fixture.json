@@ -1,0 +1,72 @@
+[
+  {
+    "tenant": "ACME",
+    "course": "AUTO-201",
+    "cohort": "COHORT-A",
+    "learner": "COHORT-A-1",
+    "status": "COMPLETED"
+  },
+  {
+    "tenant": "ACME",
+    "course": "AUTO-201",
+    "cohort": "COHORT-A",
+    "learner": "COHORT-A-2",
+    "status": "COMPLETED"
+  },
+  {
+    "tenant": "ACME",
+    "course": "AUTO-201",
+    "cohort": "COHORT-A",
+    "learner": "COHORT-A-3",
+    "status": "COMPLETED"
+  },
+  {
+    "tenant": "ACME",
+    "course": "AUTO-201",
+    "cohort": "COHORT-A",
+    "learner": "COHORT-A-4",
+    "status": "COMPLETED"
+  },
+  {
+    "tenant": "ACME",
+    "course": "AUTO-201",
+    "cohort": "COHORT-A",
+    "learner": "COHORT-A-5",
+    "status": "ASSIGNED"
+  },
+  {
+    "tenant": "ACME",
+    "course": "AUTO-201",
+    "cohort": "COHORT-A",
+    "learner": "COHORT-A-6",
+    "status": "ASSIGNED"
+  },
+  {
+    "tenant": "ACME",
+    "course": "AUTO-201",
+    "cohort": "COHORT-B",
+    "learner": "COHORT-B-1",
+    "status": "COMPLETED"
+  },
+  {
+    "tenant": "ACME",
+    "course": "AUTO-201",
+    "cohort": "COHORT-B",
+    "learner": "COHORT-B-2",
+    "status": "COMPLETED"
+  },
+  {
+    "tenant": "ACME",
+    "course": "AUTO-201",
+    "cohort": "COHORT-B",
+    "learner": "COHORT-B-3",
+    "status": "ASSIGNED"
+  },
+  {
+    "tenant": "ACME",
+    "course": "AUTO-201",
+    "cohort": "COHORT-B",
+    "learner": "COHORT-B-4",
+    "status": "ASSIGNED"
+  }
+]

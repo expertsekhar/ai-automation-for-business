@@ -1,0 +1,139 @@
+PASS inactive graph
+PASS dashboard created
+PASS exact sums and rounded KPIs
+PASS channel Search
+PASS channel Social
+PASS review alert only
+PASS CPA alert
+PASS zero denominator null
+PASS zero click and positive impression yields zero CTR
+PASS tenant mismatch
+PASS invalid date
+PASS future incomplete day
+PASS stale snapshot window
+PASS unsupported channel list
+PASS row tenant mismatch
+PASS campaign mismatch
+PASS snapshot mismatch
+PASS currency mismatch
+PASS mixed attribution
+PASS mixed conversion definition
+PASS unverified source
+PASS outside report dates
+PASS negative metric
+PASS fractional count
+PASS clicks exceed impressions
+PASS conversions exceed clicks
+PASS value but no conversion
+PASS duplicate grain
+PASS missing row
+PASS exact replay
+PASS reordered input same replay
+PASS changed input same revision
+PASS next revision retains original
+PASS skipped revision
+PASS duplicate stored state
+PASS first revision not 1
+36 local scenarios passed; no live ad platform, BI, or budget change.
+{
+  "key": "ACME:R-701:1",
+  "tenant": "ACME",
+  "report_id": "R-701",
+  "revision": 1,
+  "campaign_id": "CAM-701",
+  "snapshot_id": "SN-701",
+  "snapshot_version": 1,
+  "start": "2027-01-15",
+  "end_exclusive": "2027-01-17",
+  "as_of": "2027-01-17",
+  "currency": "USD",
+  "attribution": "LAST_CLICK_DEMO",
+  "conversion": "QUALIFIED_ACTION",
+  "policy": "METRICS-1",
+  "input_rows": [
+    {
+      "date": "2027-01-15",
+      "channel": "SEARCH",
+      "impressions": 10000,
+      "clicks": 500,
+      "conversions": 25,
+      "spend_minor": 100000,
+      "value_minor": 300000
+    },
+    {
+      "date": "2027-01-15",
+      "channel": "SOCIAL",
+      "impressions": 5000,
+      "clicks": 100,
+      "conversions": 5,
+      "spend_minor": 20000,
+      "value_minor": 60000
+    },
+    {
+      "date": "2027-01-16",
+      "channel": "SEARCH",
+      "impressions": 8000,
+      "clicks": 320,
+      "conversions": 16,
+      "spend_minor": 64000,
+      "value_minor": 192000
+    },
+    {
+      "date": "2027-01-16",
+      "channel": "SOCIAL",
+      "impressions": 4000,
+      "clicks": 120,
+      "conversions": 6,
+      "spend_minor": 24000,
+      "value_minor": 72000
+    }
+  ],
+  "totals": {
+    "impressions": 27000,
+    "clicks": 1040,
+    "conversions": 52,
+    "spend_minor": 208000,
+    "value_minor": 624000,
+    "ctr_bps": 385,
+    "cvr_bps": 500,
+    "cpc_minor": 200,
+    "cpa_minor": 4000,
+    "roas_hundredths": 300
+  },
+  "channels": [
+    {
+      "channel": "SEARCH",
+      "impressions": 18000,
+      "clicks": 820,
+      "conversions": 41,
+      "spend_minor": 164000,
+      "value_minor": 492000,
+      "ctr_bps": 456,
+      "cvr_bps": 500,
+      "cpc_minor": 200,
+      "cpa_minor": 4000,
+      "roas_hundredths": 300
+    },
+    {
+      "channel": "SOCIAL",
+      "impressions": 9000,
+      "clicks": 220,
+      "conversions": 11,
+      "spend_minor": 44000,
+      "value_minor": 132000,
+      "ctr_bps": 244,
+      "cvr_bps": 500,
+      "cpc_minor": 200,
+      "cpa_minor": 4000,
+      "roas_hundredths": 300
+    }
+  ],
+  "alerts": [
+    {
+      "channel": "SOCIAL",
+      "reason": "CTR_BELOW_3_PERCENT"
+    }
+  ],
+  "status": "REVIEW_REQUIRED",
+  "budget_changed": false
+}

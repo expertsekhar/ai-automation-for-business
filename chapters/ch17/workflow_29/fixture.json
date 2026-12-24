@@ -1,0 +1,83 @@
+{
+  "trusted": {
+    "tenant": "ACME",
+    "as_of": "2027-01-18T09:00:00Z"
+  },
+  "request": {
+    "tenant": "ACME",
+    "journey_id": "JRN-301",
+    "employee_id": "EMP-301",
+    "revision": 1,
+    "start_date": "2027-02-01",
+    "template_id": "NEW-START",
+    "template_version": 3
+  },
+  "approval": {
+    "tenant": "ACME",
+    "journey_id": "JRN-301",
+    "employee_id": "EMP-301",
+    "start_date": "2027-02-01",
+    "template_id": "NEW-START",
+    "template_version": 3,
+    "revision": 1,
+    "status": "HR_APPROVED",
+    "approval_id": "HR-2027",
+    "version": 1,
+    "expires": "2027-01-25T09:00:00Z"
+  },
+  "document_status": {
+    "tenant": "ACME",
+    "employee_id": "EMP-301",
+    "evidence_id": "DOC-301",
+    "version": 1,
+    "status": "HUMAN_VERIFIED",
+    "valid_until": "2027-01-25T09:00:00Z"
+  },
+  "template": {
+    "tenant": "ACME",
+    "id": "NEW-START",
+    "version": 3,
+    "status": "PUBLISHED",
+    "tasks": [
+      {
+        "id": "PROFILE",
+        "owner": "HR",
+        "offset_days": -5,
+        "depends_on": []
+      },
+      {
+        "id": "IT-REQUEST",
+        "owner": "IT",
+        "offset_days": -3,
+        "depends_on": [
+          "PROFILE"
+        ]
+      },
+      {
+        "id": "WELCOME",
+        "owner": "MANAGER",
+        "offset_days": 0,
+        "depends_on": []
+      },
+      {
+        "id": "TRAINING",
+        "owner": "LND",
+        "offset_days": 2,
+        "depends_on": [
+          "WELCOME"
+        ]
+      },
+      {
+        "id": "CHECKIN",
+        "owner": "HR",
+        "offset_days": 7,
+        "depends_on": [
+          "TRAINING"
+        ]
+      }
+    ]
+  },
+  "state": {
+    "journeys": []
+  }
+}

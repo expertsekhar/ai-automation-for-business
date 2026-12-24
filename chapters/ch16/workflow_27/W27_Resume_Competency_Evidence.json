@@ -1,0 +1,119 @@
+{
+  "name": "W27 Resume Competency Evidence (Sandbox)",
+  "nodes": [
+    {
+      "parameters": {},
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "b119c14a-d356-5985-8d99-f67a7efa43b4"
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{json:{\n  \"trusted\": {\n    \"tenant\": \"ACME\",\n    \"as_of\": \"2027-01-17\",\n    \"policy\": \"EVIDENCE-1\",\n    \"purpose\": \"APPLICATION_REVIEW\"\n  },\n  \"request\": {\n    \"tenant\": \"ACME\",\n    \"summary_id\": \"SUM-901\",\n    \"revision\": 1,\n    \"application_id\": \"APP-901\",\n    \"document_id\": \"DOC-901\",\n    \"document_version\": 1\n  },\n  \"document\": {\n    \"tenant\": \"ACME\",\n    \"application_id\": \"APP-901\",\n    \"id\": \"DOC-901\",\n    \"version\": 1,\n    \"authorized\": true,\n    \"format\": \"REDACTED_TEXT_DEMO\",\n    \"submitted\": \"2027-01-15\",\n    \"lines\": [\n      {\n        \"line\": 1,\n        \"text\": \"Skill: Python | Evidence: Built a CSV validation script.\"\n      },\n      {\n        \"line\": 2,\n        \"text\": \"Skill: SQL | Evidence: Wrote queries for invoice reconciliation.\"\n      },\n      {\n        \"line\": 3,\n        \"text\": \"Skill: n8n | Evidence: Created a test workflow.\"\n      },\n      {\n        \"line\": 4,\n        \"text\": \"Skill: Docker | Evidence: Used a local container for testing.\"\n      }\n    ]\n  },\n  \"taxonomy\": {\n    \"tenant\": \"ACME\",\n    \"version\": 1,\n    \"aliases\": {\n      \"python\": \"PYTHON\",\n      \"sql\": \"SQL\",\n      \"n8n\": \"N8N\"\n    }\n  },\n  \"state\": {\n    \"summaries\": []\n  }\n}}];"
+      },
+      "name": "Seed Synthetic Fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ],
+      "id": "322cb0b0-1e0d-5263-aaea-f5af57dbb01c"
+    },
+    {
+      "parameters": {
+        "jsCode": "const s=JSON.parse(JSON.stringify($input.first().json));\nconst done=()=>[{json:s}];\nconst hold=r=>{s.status=\"HOLD\";s.reason=r;};\nconst id=x=>typeof x===\"string\"&&/^[A-Za-z0-9_-]{1,60}$/.test(x);\nconst version=x=>Number.isSafeInteger(x)&&x>0&&x<=100000;\nconst date=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x;\nconst utc=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().replace(\".000Z\",\"Z\")===x;\nconst day=(a,b)=>(Date.parse(a)-Date.parse(b))/86400000;\nconst text=(x,n)=>typeof x===\"string\"&&x.length>=1&&x.length<=n&&/^[A-Za-z0-9][A-Za-z0-9 ,.!?;()'-]*$/.test(x);\n\ns.status=\"VALIDATED\";s.reason=null;s.summary=null;s.external_write_permitted=false;s.selection_permitted=false;\nconst t=s.trusted??{},r=s.request??{},d=s.document??{},tax=s.taxonomy??{};\nconst approved={python:\"PYTHON\",sql:\"SQL\",n8n:\"N8N\"};\nif(!id(t.tenant)||!date(t.as_of)||t.policy!==\"EVIDENCE-1\"||t.purpose!==\"APPLICATION_REVIEW\"||r.tenant!==t.tenant||!id(r.summary_id)||!version(r.revision)||!id(r.application_id)||!id(r.document_id)||!version(r.document_version)||d.tenant!==t.tenant||d.application_id!==r.application_id||d.id!==r.document_id||d.version!==r.document_version||tax.tenant!==t.tenant||!version(tax.version)||!tax.aliases||JSON.stringify(Object.entries(tax.aliases).sort())!==JSON.stringify(Object.entries(approved).sort())||!Array.isArray(d.lines)||d.lines.length<1||d.lines.length>50||!Array.isArray(s.state?.summaries)){hold(\"invalid_scope_or_fixture\");return done();}\nif(d.authorized!==true||d.format!==\"REDACTED_TEXT_DEMO\"||!date(d.submitted)||day(t.as_of,d.submitted)<0||day(t.as_of,d.submitted)>30){hold(\"document_not_available_for_review\");return done();}\nconst seen=new Set();\nfor(const x of d.lines){\n if(!version(x.line)||seen.has(x.line)||typeof x.text!==\"string\"||x.text.length<1||x.text.length>220){hold(\"invalid_document_line\");return done();}seen.add(x.line);\n}\nreturn done();\n"
+      },
+      "name": "Validate Document",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ],
+      "id": "8d7d8aa1-fed2-501b-9e21-92c787b30bc0"
+    },
+    {
+      "parameters": {
+        "jsCode": "const s=JSON.parse(JSON.stringify($input.first().json));\nconst done=()=>[{json:s}];\nconst hold=r=>{s.status=\"HOLD\";s.reason=r;};\nconst id=x=>typeof x===\"string\"&&/^[A-Za-z0-9_-]{1,60}$/.test(x);\nconst version=x=>Number.isSafeInteger(x)&&x>0&&x<=100000;\nconst date=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x;\nconst utc=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().replace(\".000Z\",\"Z\")===x;\nconst day=(a,b)=>(Date.parse(a)-Date.parse(b))/86400000;\nconst text=(x,n)=>typeof x===\"string\"&&x.length>=1&&x.length<=n&&/^[A-Za-z0-9][A-Za-z0-9 ,.!?;()'-]*$/.test(x);\n\nif(s.status!==\"VALIDATED\")return done();\nconst t=s.trusted,r=s.request,d=s.document,tax=s.taxonomy;\nconst evidence=[],unparsed_line_refs=[];\nfor(const x of d.lines.slice().sort((a,b)=>a.line-b.line)){\n const m=/^Skill: ([A-Za-z][A-Za-z0-9 +#.-]{0,39}) \\| Evidence: ([A-Za-z0-9][A-Za-z0-9 ,.;()'-]{0,159})$/.exec(x.text);\n if(!m){unparsed_line_refs.push(x.line);continue;}\n const skill=m[1].trim(),alias=skill.toLowerCase();\n const normalized=Object.hasOwn(tax.aliases,alias)?tax.aliases[alias]:null;\n evidence.push({line:x.line,skill_as_submitted:skill,normalized_skill:normalized,evidence_as_submitted:m[2],claim_status:\"SELF_REPORTED_UNVERIFIED\"});\n}\ns.proposed={key:[t.tenant,r.summary_id,r.revision].join(\":\"),tenant:t.tenant,summary_id:r.summary_id,revision:r.revision,application_id:r.application_id,document_id:r.document_id,document_version:r.document_version,taxonomy_version:tax.version,policy:t.policy,evidence,unparsed_line_refs,status:\"REVIEW_REQUIRED\",selection_decision:null};\ns.status=\"EXTRACTED\";return done();\n"
+      },
+      "name": "Extract Source Evidence",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        780,
+        0
+      ],
+      "id": "a4048668-e6ad-5dc3-bb00-0ea86b2aacf1"
+    },
+    {
+      "parameters": {
+        "jsCode": "const s=JSON.parse(JSON.stringify($input.first().json));\nconst done=()=>[{json:s}];\nconst hold=r=>{s.status=\"HOLD\";s.reason=r;};\nconst id=x=>typeof x===\"string\"&&/^[A-Za-z0-9_-]{1,60}$/.test(x);\nconst version=x=>Number.isSafeInteger(x)&&x>0&&x<=100000;\nconst date=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x;\nconst utc=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().replace(\".000Z\",\"Z\")===x;\nconst day=(a,b)=>(Date.parse(a)-Date.parse(b))/86400000;\nconst text=(x,n)=>typeof x===\"string\"&&x.length>=1&&x.length<=n&&/^[A-Za-z0-9][A-Za-z0-9 ,.!?;()'-]*$/.test(x);\n\nif(s.status!==\"EXTRACTED\")return done();const d=s.proposed;delete s.proposed;\nconst a=s.state.summaries.filter(x=>x.tenant===d.tenant&&x.summary_id===d.summary_id),prior=a.filter(x=>x.revision===d.revision);\nif(prior.length>1){hold(\"duplicate_state\");return done();}\nif(prior.length===1){if(JSON.stringify(prior[0])!==JSON.stringify(d)){hold(\"revision_conflict\");return done();}s.status=\"REPLAY\";return done();}\nif(a.some(x=>x.application_id!==d.application_id||x.document_id!==d.document_id||x.document_version>d.document_version)){hold(\"summary_scope_conflict\");return done();}\nif(d.revision!==a.reduce((m,x)=>Math.max(m,x.revision),0)+1){hold(\"revision_sequence\");return done();}\ns.state.summaries.push(d);s.summary=d;s.status=\"SIMULATED_EVIDENCE_SUMMARY\";return done();\n"
+      },
+      "name": "Simulate Review Summary",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1040,
+        0
+      ],
+      "id": "e6419959-40aa-508c-90ae-053f17557c1b"
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Seed Synthetic Fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Seed Synthetic Fixture": {
+      "main": [
+        [
+          {
+            "node": "Validate Document",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Document": {
+      "main": [
+        [
+          {
+            "node": "Extract Source Evidence",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Source Evidence": {
+      "main": [
+        [
+          {
+            "node": "Simulate Review Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

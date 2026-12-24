@@ -1,0 +1,63 @@
+PASS inactive graph
+PASS draft created
+PASS preferred first available slot
+PASS draft explicit not confirmed
+PASS panel provenance
+PASS first preference free
+PASS touching busy endpoint allowed
+PASS candidate preference order preserved
+PASS tenant mismatch
+PASS unsupported duration
+PASS not human authorized
+PASS authorization wrong application
+PASS expired authorization
+PASS candidate opt-out
+PASS candidate wrong scope
+PASS duplicate candidate slot
+PASS no candidate preferences
+PASS invalid UTC input
+PASS panel expired
+PASS panel older than 2 hours
+PASS panel 2 hours inclusive
+PASS panel wrong requisition
+PASS duplicate panel ID
+PASS invalid interval
+PASS panel not available
+PASS no slot meets notice
+PASS outside scheduling window
+PASS no option within authorization
+PASS existing panel reservation conflicts
+PASS malformed stored draft
+PASS exact replay
+PASS same revision changed slot
+PASS revoke authorization before replay
+PASS valid next revision preserves prior
+PASS skipped revision
+PASS duplicate stored state
+PASS first revision not 1
+37 tests passed. No candidate decision, calendar booking, message or external write.
+{
+  "key": "ACME:INT-902:1",
+  "tenant": "ACME",
+  "interview_id": "INT-902",
+  "revision": 1,
+  "application_id": "APP-902",
+  "requisition_id": "REQ-902",
+  "round": "TECHNICAL_DISCUSSION",
+  "authorization_version": 1,
+  "availability_version": 1,
+  "panel_snapshot_id": "CAL-902",
+  "panel_snapshot_version": 1,
+  "panel_ids": [
+    "PANEL-A",
+    "PANEL-B"
+  ],
+  "start": "2027-01-21T10:00:00Z",
+  "end": "2027-01-21T10:45:00Z",
+  "policy": "INTERVIEW-1",
+  "subject": "Proposed interview time",
+  "body": "We would like to propose a technical discussion from 2027-01-21T10:00:00Z to 2027-01-21T10:45:00Z. Please confirm the time or request an alternative or accessible arrangement through the recruitment team. This is a proposed time, not a confirmed booking.",
+  "status": "REVIEW_REQUIRED",
+  "booked": false,
+  "sent": false
+}

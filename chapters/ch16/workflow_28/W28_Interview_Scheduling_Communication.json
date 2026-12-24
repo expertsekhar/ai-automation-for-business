@@ -1,0 +1,119 @@
+{
+  "name": "W28 Interview Scheduling Communication (Sandbox)",
+  "nodes": [
+    {
+      "parameters": {},
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "c40189d9-9cf4-5811-9814-a4dfbba83e66"
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{json:{\n  \"trusted\": {\n    \"tenant\": \"ACME\",\n    \"as_of\": \"2027-01-17T09:00:00Z\",\n    \"policy\": \"INTERVIEW-1\",\n    \"purpose\": \"INTERVIEW_COORDINATION\"\n  },\n  \"request\": {\n    \"tenant\": \"ACME\",\n    \"interview_id\": \"INT-902\",\n    \"revision\": 1,\n    \"application_id\": \"APP-902\",\n    \"requisition_id\": \"REQ-902\",\n    \"round\": \"TECHNICAL_DISCUSSION\",\n    \"duration_min\": 45\n  },\n  \"authorization\": {\n    \"tenant\": \"ACME\",\n    \"application_id\": \"APP-902\",\n    \"requisition_id\": \"REQ-902\",\n    \"round\": \"TECHNICAL_DISCUSSION\",\n    \"status\": \"HUMAN_AUTHORIZED\",\n    \"authorized_by\": \"HR-01\",\n    \"version\": 1,\n    \"expires\": \"2027-01-30T00:00:00Z\"\n  },\n  \"candidate\": {\n    \"tenant\": \"ACME\",\n    \"application_id\": \"APP-902\",\n    \"opt_in\": true,\n    \"version\": 1,\n    \"preferred_slots\": [\n      \"2027-01-20T10:00:00Z\",\n      \"2027-01-21T10:00:00Z\",\n      \"2027-01-22T10:00:00Z\"\n    ]\n  },\n  \"panel\": {\n    \"tenant\": \"ACME\",\n    \"requisition_id\": \"REQ-902\",\n    \"round\": \"TECHNICAL_DISCUSSION\",\n    \"snapshot_id\": \"CAL-902\",\n    \"version\": 1,\n    \"as_of\": \"2027-01-17T08:30:00Z\",\n    \"valid_until\": \"2027-01-17T10:00:00Z\",\n    \"members\": [\n      {\n        \"id\": \"PANEL-A\",\n        \"available\": [\n          {\n            \"start\": \"2027-01-20T09:00:00Z\",\n            \"end\": \"2027-01-20T12:00:00Z\"\n          },\n          {\n            \"start\": \"2027-01-21T09:00:00Z\",\n            \"end\": \"2027-01-21T12:00:00Z\"\n          }\n        ],\n        \"busy\": [\n          {\n            \"start\": \"2027-01-20T10:15:00Z\",\n            \"end\": \"2027-01-20T10:30:00Z\"\n          }\n        ]\n      },\n      {\n        \"id\": \"PANEL-B\",\n        \"available\": [\n          {\n            \"start\": \"2027-01-20T09:00:00Z\",\n            \"end\": \"2027-01-20T12:00:00Z\"\n          },\n          {\n            \"start\": \"2027-01-21T09:00:00Z\",\n            \"end\": \"2027-01-21T12:00:00Z\"\n          }\n        ],\n        \"busy\": []\n      }\n    ]\n  },\n  \"state\": {\n    \"drafts\": []\n  }\n}}];"
+      },
+      "name": "Seed Synthetic Fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ],
+      "id": "e42e6644-d10c-5711-869b-a260fd47f1ad"
+    },
+    {
+      "parameters": {
+        "jsCode": "const s=JSON.parse(JSON.stringify($input.first().json));\nconst done=()=>[{json:s}];\nconst hold=r=>{s.status=\"HOLD\";s.reason=r;};\nconst id=x=>typeof x===\"string\"&&/^[A-Za-z0-9_-]{1,60}$/.test(x);\nconst version=x=>Number.isSafeInteger(x)&&x>0&&x<=100000;\nconst date=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x;\nconst utc=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().replace(\".000Z\",\"Z\")===x;\nconst day=(a,b)=>(Date.parse(a)-Date.parse(b))/86400000;\nconst text=(x,n)=>typeof x===\"string\"&&x.length>=1&&x.length<=n&&/^[A-Za-z0-9][A-Za-z0-9 ,.!?;()'-]*$/.test(x);\n\ns.status=\"VALIDATED\";s.reason=null;s.draft=null;s.external_write_permitted=false;s.send_permitted=false;\nconst t=s.trusted??{},r=s.request??{},a=s.authorization??{},c=s.candidate??{},p=s.panel??{};\nconst interval=x=>x&&utc(x.start)&&utc(x.end)&&Date.parse(x.end)>Date.parse(x.start);\nif(!id(t.tenant)||!utc(t.as_of)||t.policy!==\"INTERVIEW-1\"||t.purpose!==\"INTERVIEW_COORDINATION\"||r.tenant!==t.tenant||!id(r.interview_id)||!version(r.revision)||!id(r.application_id)||!id(r.requisition_id)||r.round!==\"TECHNICAL_DISCUSSION\"||r.duration_min!==45||!Array.isArray(s.state?.drafts)){hold(\"invalid_scope_or_request\");return done();}\nif(a.tenant!==t.tenant||a.application_id!==r.application_id||a.requisition_id!==r.requisition_id||a.round!==r.round||a.status!==\"HUMAN_AUTHORIZED\"||!id(a.authorized_by)||!version(a.version)||!utc(a.expires)||day(a.expires,t.as_of)<=0){hold(\"human_authorization_missing_or_expired\");return done();}\nif(c.tenant!==t.tenant||c.application_id!==r.application_id||c.opt_in!==true||!version(c.version)||!Array.isArray(c.preferred_slots)||c.preferred_slots.length<1||c.preferred_slots.length>20||new Set(c.preferred_slots).size!==c.preferred_slots.length||!c.preferred_slots.every(utc)){hold(\"candidate_availability_missing_or_invalid\");return done();}\nif(p.tenant!==t.tenant||p.requisition_id!==r.requisition_id||p.round!==r.round||!id(p.snapshot_id)||!version(p.version)||!utc(p.as_of)||!utc(p.valid_until)||day(t.as_of,p.as_of)<0||day(t.as_of,p.as_of)>2/24||day(p.valid_until,t.as_of)<=0||!Array.isArray(p.members)||p.members.length<1||p.members.length>10||new Set(p.members.map(m=>m.id)).size!==p.members.length||p.members.some(m=>!id(m.id)||!Array.isArray(m.available)||!Array.isArray(m.busy)||!m.available.every(interval)||!m.busy.every(interval))){hold(\"panel_snapshot_missing_or_stale\");return done();}\nif(s.state.drafts.some(x=>!x||!id(x.tenant)||!id(x.interview_id)||!id(x.application_id)||!version(x.revision)||!utc(x.start)||!utc(x.end)||Date.parse(x.end)<=Date.parse(x.start)||!Array.isArray(x.panel_ids)||!x.panel_ids.every(id))){hold(\"invalid_calendar_draft_state\");return done();}\nreturn done();\n"
+      },
+      "name": "Validate Authorization and Availability",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ],
+      "id": "0e22b40d-8381-5f47-882a-15bd8f0a3fef"
+    },
+    {
+      "parameters": {
+        "jsCode": "const s=JSON.parse(JSON.stringify($input.first().json));\nconst done=()=>[{json:s}];\nconst hold=r=>{s.status=\"HOLD\";s.reason=r;};\nconst id=x=>typeof x===\"string\"&&/^[A-Za-z0-9_-]{1,60}$/.test(x);\nconst version=x=>Number.isSafeInteger(x)&&x>0&&x<=100000;\nconst date=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x;\nconst utc=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().replace(\".000Z\",\"Z\")===x;\nconst day=(a,b)=>(Date.parse(a)-Date.parse(b))/86400000;\nconst text=(x,n)=>typeof x===\"string\"&&x.length>=1&&x.length<=n&&/^[A-Za-z0-9][A-Za-z0-9 ,.!?;()'-]*$/.test(x);\n\nif(s.status!==\"VALIDATED\")return done();\nconst t=s.trusted,r=s.request,a=s.authorization,c=s.candidate,p=s.panel;\nconst ids=p.members.map(m=>m.id).sort();\nconst overlap=(a,b,c,d)=>Date.parse(a)<Date.parse(d)&&Date.parse(c)<Date.parse(b);\nlet chosen=null;\nfor(const start of c.preferred_slots){\n if(day(start,t.as_of)<1||day(start,t.as_of)>14)continue;\n const end=new Date(Date.parse(start)+r.duration_min*60000).toISOString().replace(\".000Z\",\"Z\");\n if(Date.parse(end)>Date.parse(a.expires))continue;\n if(!p.members.every(m=>m.available.some(x=>Date.parse(x.start)<=Date.parse(start)&&Date.parse(x.end)>=Date.parse(end))&&!m.busy.some(x=>overlap(start,end,x.start,x.end))))continue;\n if(s.state.drafts.some(x=>x.tenant===t.tenant&&x.interview_id!==r.interview_id&&(x.application_id===r.application_id||x.panel_ids.some(q=>ids.includes(q)))&&overlap(start,end,x.start,x.end)))continue;\n chosen={start,end};break;\n}\nif(!chosen){hold(\"no_mutual_slot_manual_coordination\");return done();}\ns.proposed={key:[t.tenant,r.interview_id,r.revision].join(\":\"),tenant:t.tenant,interview_id:r.interview_id,revision:r.revision,application_id:r.application_id,requisition_id:r.requisition_id,round:r.round,authorization_version:a.version,availability_version:c.version,panel_snapshot_id:p.snapshot_id,panel_snapshot_version:p.version,panel_ids:ids,start:chosen.start,end:chosen.end,policy:t.policy,subject:\"Proposed interview time\",body:\"We would like to propose a technical discussion from \"+chosen.start+\" to \"+chosen.end+\". Please confirm the time or request an alternative or accessible arrangement through the recruitment team. This is a proposed time, not a confirmed booking.\",status:\"REVIEW_REQUIRED\",booked:false,sent:false};\ns.status=\"PLANNED\";return done();\n"
+      },
+      "name": "Propose Interview Slot",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        780,
+        0
+      ],
+      "id": "c58eb9ff-5dc1-5108-9e9f-3a74211d85d2"
+    },
+    {
+      "parameters": {
+        "jsCode": "const s=JSON.parse(JSON.stringify($input.first().json));\nconst done=()=>[{json:s}];\nconst hold=r=>{s.status=\"HOLD\";s.reason=r;};\nconst id=x=>typeof x===\"string\"&&/^[A-Za-z0-9_-]{1,60}$/.test(x);\nconst version=x=>Number.isSafeInteger(x)&&x>0&&x<=100000;\nconst date=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x;\nconst utc=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().replace(\".000Z\",\"Z\")===x;\nconst day=(a,b)=>(Date.parse(a)-Date.parse(b))/86400000;\nconst text=(x,n)=>typeof x===\"string\"&&x.length>=1&&x.length<=n&&/^[A-Za-z0-9][A-Za-z0-9 ,.!?;()'-]*$/.test(x);\n\nif(s.status!==\"PLANNED\")return done();const d=s.proposed;delete s.proposed;\nconst a=s.state.drafts.filter(x=>x.tenant===d.tenant&&x.interview_id===d.interview_id),prior=a.filter(x=>x.revision===d.revision);\nif(prior.length>1){hold(\"duplicate_state\");return done();}\nif(prior.length===1){if(JSON.stringify(prior[0])!==JSON.stringify(d)){hold(\"revision_conflict\");return done();}s.status=\"REPLAY\";return done();}\nif(a.some(x=>x.application_id!==d.application_id||x.requisition_id!==d.requisition_id||x.round!==d.round||x.authorization_version>d.authorization_version||x.availability_version>d.availability_version||x.panel_snapshot_version>d.panel_snapshot_version)){hold(\"interview_scope_conflict\");return done();}\nif(d.revision!==a.reduce((m,x)=>Math.max(m,x.revision),0)+1){hold(\"revision_sequence\");return done();}\ns.state.drafts.push(d);s.draft=d;s.status=\"SIMULATED_INTERVIEW_DRAFT\";return done();\n"
+      },
+      "name": "Simulate Communication Draft",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1040,
+        0
+      ],
+      "id": "5f001f87-e81a-5386-b6a3-28d1dceeed07"
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Seed Synthetic Fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Seed Synthetic Fixture": {
+      "main": [
+        [
+          {
+            "node": "Validate Authorization and Availability",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Authorization and Availability": {
+      "main": [
+        [
+          {
+            "node": "Propose Interview Slot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Propose Interview Slot": {
+      "main": [
+        [
+          {
+            "node": "Simulate Communication Draft",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

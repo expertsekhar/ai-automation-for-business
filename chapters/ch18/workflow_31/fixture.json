@@ -1,0 +1,147 @@
+{
+  "trusted": {
+    "tenant": "ACME",
+    "as_of": "2027-01-18T09:00:00Z",
+    "session": {
+      "tenant": "ACME",
+      "employee_id": "EMP-318",
+      "role": "EMPLOYEE",
+      "region": "IN",
+      "active": true,
+      "expires": "2027-01-18T10:00:00Z"
+    }
+  },
+  "request": {
+    "tenant": "ACME",
+    "employee_id": "EMP-318",
+    "plan_id": "PLAN-318",
+    "goals": [
+      "AUTOMATION",
+      "DATA-VIZ"
+    ],
+    "budget_minutes": 180
+  },
+  "preference": {
+    "tenant": "ACME",
+    "employee_id": "EMP-318",
+    "purpose": "LEARNING_ROADMAP",
+    "opt_in": true,
+    "version": 1,
+    "expires": "2027-02-01T00:00:00Z"
+  },
+  "learning_record": {
+    "tenant": "ACME",
+    "employee_id": "EMP-318",
+    "version": 1,
+    "completed": []
+  },
+  "catalog": [
+    {
+      "tenant": "ACME",
+      "region": "IN",
+      "audience": [
+        "EMPLOYEE"
+      ],
+      "id": "DATA-101",
+      "topic": "DATA-BASICS",
+      "title": "Data foundations",
+      "minutes": 45,
+      "prerequisites": [],
+      "version": 1,
+      "status": "PUBLISHED",
+      "effective": "2027-01-01",
+      "retire": "2028-01-01"
+    },
+    {
+      "tenant": "ACME",
+      "region": "IN",
+      "audience": [
+        "EMPLOYEE"
+      ],
+      "id": "AUTO-201",
+      "topic": "AUTOMATION",
+      "title": "Workflow automation",
+      "minutes": 75,
+      "prerequisites": [
+        "DATA-101"
+      ],
+      "version": 1,
+      "status": "PUBLISHED",
+      "effective": "2027-01-01",
+      "retire": "2028-01-01"
+    },
+    {
+      "tenant": "ACME",
+      "region": "IN",
+      "audience": [
+        "EMPLOYEE"
+      ],
+      "id": "VIZ-201",
+      "topic": "DATA-VIZ",
+      "title": "Visual reporting",
+      "minutes": 60,
+      "prerequisites": [
+        "DATA-101"
+      ],
+      "version": 1,
+      "status": "PUBLISHED",
+      "effective": "2027-01-01",
+      "retire": "2028-01-01"
+    },
+    {
+      "tenant": "ACME",
+      "region": "IN",
+      "audience": [
+        "EMPLOYEE"
+      ],
+      "id": "AUTO-OLD",
+      "topic": "AUTOMATION",
+      "title": "Retired workflow module",
+      "minutes": 50,
+      "prerequisites": [],
+      "version": 1,
+      "status": "PUBLISHED",
+      "effective": "2026-01-01",
+      "retire": "2027-01-01"
+    },
+    {
+      "tenant": "ACME",
+      "region": "IN",
+      "audience": [
+        "HR"
+      ],
+      "id": "AUTO-HR",
+      "topic": "AUTOMATION",
+      "title": "Restricted sample module",
+      "minutes": 10,
+      "prerequisites": [],
+      "version": 1,
+      "status": "PUBLISHED",
+      "effective": "2027-01-01",
+      "retire": "2028-01-01"
+    },
+    {
+      "tenant": "OTHER",
+      "region": "IN",
+      "audience": [
+        "EMPLOYEE"
+      ],
+      "id": "AUTO-OTHER",
+      "topic": "AUTOMATION",
+      "title": "Other tenant sample module",
+      "minutes": 10,
+      "prerequisites": [],
+      "version": 1,
+      "status": "PUBLISHED",
+      "effective": "2027-01-01",
+      "retire": "2028-01-01"
+    }
+  ],
+  "mock_model": {
+    "course_ids": [
+      "DATA-101",
+      "AUTO-201",
+      "VIZ-201"
+    ]
+  }
+}

@@ -1,0 +1,81 @@
+PASS inactive graph
+PASS baseline summary created
+PASS all evidence preserved
+PASS exact source evidence and line provenance
+PASS unknown skill preserved
+PASS all claims unverified
+PASS no automatic decision
+PASS case-insensitive alias but original kept
+PASS unparsed line reference retained
+PASS unparsed-only remains review
+PASS unmapped skill is not a rejection
+PASS additional repeated claim stays separate
+PASS injection-like unsupported line is not executed
+PASS request wrong tenant
+PASS document wrong tenant
+PASS document wrong application
+PASS document stale version
+PASS wrong purpose
+PASS taxonomy wrong tenant
+PASS unapproved taxonomy
+PASS missing lines
+PASS permission unavailable
+PASS unsupported format
+PASS future date
+PASS stale date
+PASS invalid date
+PASS duplicate line
+PASS overlong line
+PASS exact replay
+PASS reordered source lines same replay
+PASS changed extracted evidence same revision
+PASS authorization withdrawn before replay
+PASS valid next revision
+PASS duplicate stored state
+PASS skipped revision
+PASS first revision not 1
+36 tests passed. No applicant ranking, selection, ATS, model or external write.
+{
+  "key": "ACME:SUM-901:1",
+  "tenant": "ACME",
+  "summary_id": "SUM-901",
+  "revision": 1,
+  "application_id": "APP-901",
+  "document_id": "DOC-901",
+  "document_version": 1,
+  "taxonomy_version": 1,
+  "policy": "EVIDENCE-1",
+  "evidence": [
+    {
+      "line": 1,
+      "skill_as_submitted": "Python",
+      "normalized_skill": "PYTHON",
+      "evidence_as_submitted": "Built a CSV validation script.",
+      "claim_status": "SELF_REPORTED_UNVERIFIED"
+    },
+    {
+      "line": 2,
+      "skill_as_submitted": "SQL",
+      "normalized_skill": "SQL",
+      "evidence_as_submitted": "Wrote queries for invoice reconciliation.",
+      "claim_status": "SELF_REPORTED_UNVERIFIED"
+    },
+    {
+      "line": 3,
+      "skill_as_submitted": "n8n",
+      "normalized_skill": "N8N",
+      "evidence_as_submitted": "Created a test workflow.",
+      "claim_status": "SELF_REPORTED_UNVERIFIED"
+    },
+    {
+      "line": 4,
+      "skill_as_submitted": "Docker",
+      "normalized_skill": null,
+      "evidence_as_submitted": "Used a local container for testing.",
+      "claim_status": "SELF_REPORTED_UNVERIFIED"
+    }
+  ],
+  "unparsed_line_refs": [],
+  "status": "REVIEW_REQUIRED",
+  "selection_decision": null
+}

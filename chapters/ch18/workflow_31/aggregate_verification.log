@@ -1,0 +1,13 @@
+test_baseline (__main__.TestAggregate.test_baseline) ... ok
+test_duplicate (__main__.TestAggregate.test_duplicate) ... ok
+test_empty (__main__.TestAggregate.test_empty) ... ok
+test_minimum (__main__.TestAggregate.test_minimum) ... ok
+test_no_learner (__main__.TestAggregate.test_no_learner) ... ok
+test_no_total (__main__.TestAggregate.test_no_total) ... ok
+test_scope (__main__.TestAggregate.test_scope) ... ok
+test_status (__main__.TestAggregate.test_status) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.001s
+
+OK

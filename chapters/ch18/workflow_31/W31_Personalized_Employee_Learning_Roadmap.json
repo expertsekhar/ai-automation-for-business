@@ -1,0 +1,124 @@
+{
+  "name": "Workflow 31: Personalized Employee Learning Roadmap (simulation)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "3e749e86-0435-51d1-9e05-024eb94ebf79",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        250,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{json:{\n  \"trusted\": {\n    \"tenant\": \"ACME\",\n    \"as_of\": \"2027-01-18T09:00:00Z\",\n    \"session\": {\n      \"tenant\": \"ACME\",\n      \"employee_id\": \"EMP-318\",\n      \"role\": \"EMPLOYEE\",\n      \"region\": \"IN\",\n      \"active\": true,\n      \"expires\": \"2027-01-18T10:00:00Z\"\n    }\n  },\n  \"request\": {\n    \"tenant\": \"ACME\",\n    \"employee_id\": \"EMP-318\",\n    \"plan_id\": \"PLAN-318\",\n    \"goals\": [\n      \"AUTOMATION\",\n      \"DATA-VIZ\"\n    ],\n    \"budget_minutes\": 180\n  },\n  \"preference\": {\n    \"tenant\": \"ACME\",\n    \"employee_id\": \"EMP-318\",\n    \"purpose\": \"LEARNING_ROADMAP\",\n    \"opt_in\": true,\n    \"version\": 1,\n    \"expires\": \"2027-02-01T00:00:00Z\"\n  },\n  \"learning_record\": {\n    \"tenant\": \"ACME\",\n    \"employee_id\": \"EMP-318\",\n    \"version\": 1,\n    \"completed\": []\n  },\n  \"catalog\": [\n    {\n      \"tenant\": \"ACME\",\n      \"region\": \"IN\",\n      \"audience\": [\n        \"EMPLOYEE\"\n      ],\n      \"id\": \"DATA-101\",\n      \"topic\": \"DATA-BASICS\",\n      \"title\": \"Data foundations\",\n      \"minutes\": 45,\n      \"prerequisites\": [],\n      \"version\": 1,\n      \"status\": \"PUBLISHED\",\n      \"effective\": \"2027-01-01\",\n      \"retire\": \"2028-01-01\"\n    },\n    {\n      \"tenant\": \"ACME\",\n      \"region\": \"IN\",\n      \"audience\": [\n        \"EMPLOYEE\"\n      ],\n      \"id\": \"AUTO-201\",\n      \"topic\": \"AUTOMATION\",\n      \"title\": \"Workflow automation\",\n      \"minutes\": 75,\n      \"prerequisites\": [\n        \"DATA-101\"\n      ],\n      \"version\": 1,\n      \"status\": \"PUBLISHED\",\n      \"effective\": \"2027-01-01\",\n      \"retire\": \"2028-01-01\"\n    },\n    {\n      \"tenant\": \"ACME\",\n      \"region\": \"IN\",\n      \"audience\": [\n        \"EMPLOYEE\"\n      ],\n      \"id\": \"VIZ-201\",\n      \"topic\": \"DATA-VIZ\",\n      \"title\": \"Visual reporting\",\n      \"minutes\": 60,\n      \"prerequisites\": [\n        \"DATA-101\"\n      ],\n      \"version\": 1,\n      \"status\": \"PUBLISHED\",\n      \"effective\": \"2027-01-01\",\n      \"retire\": \"2028-01-01\"\n    },\n    {\n      \"tenant\": \"ACME\",\n      \"region\": \"IN\",\n      \"audience\": [\n        \"EMPLOYEE\"\n      ],\n      \"id\": \"AUTO-OLD\",\n      \"topic\": \"AUTOMATION\",\n      \"title\": \"Retired workflow module\",\n      \"minutes\": 50,\n      \"prerequisites\": [],\n      \"version\": 1,\n      \"status\": \"PUBLISHED\",\n      \"effective\": \"2026-01-01\",\n      \"retire\": \"2027-01-01\"\n    },\n    {\n      \"tenant\": \"ACME\",\n      \"region\": \"IN\",\n      \"audience\": [\n        \"HR\"\n      ],\n      \"id\": \"AUTO-HR\",\n      \"topic\": \"AUTOMATION\",\n      \"title\": \"Restricted sample module\",\n      \"minutes\": 10,\n      \"prerequisites\": [],\n      \"version\": 1,\n      \"status\": \"PUBLISHED\",\n      \"effective\": \"2027-01-01\",\n      \"retire\": \"2028-01-01\"\n    },\n    {\n      \"tenant\": \"OTHER\",\n      \"region\": \"IN\",\n      \"audience\": [\n        \"EMPLOYEE\"\n      ],\n      \"id\": \"AUTO-OTHER\",\n      \"topic\": \"AUTOMATION\",\n      \"title\": \"Other tenant sample module\",\n      \"minutes\": 10,\n      \"prerequisites\": [],\n      \"version\": 1,\n      \"status\": \"PUBLISHED\",\n      \"effective\": \"2027-01-01\",\n      \"retire\": \"2028-01-01\"\n    }\n  ],\n  \"mock_model\": {\n    \"course_ids\": [\n      \"DATA-101\",\n      \"AUTO-201\",\n      \"VIZ-201\"\n    ]\n  }\n}}];"
+      },
+      "id": "60371487-f0b6-5b4d-827c-341ef2faf3a2",
+      "name": "Synthetic Fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        470,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const s=structuredClone($input.first().json);\nconst obj=x=>x!==null&&typeof x===\"object\"&&!Array.isArray(x);\nconst id=x=>typeof x===\"string\"&&/^[A-Z0-9-]{1,40}$/.test(x);\nconst int=x=>Number.isSafeInteger(x)&&x>0;\nconst iso=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().replace(\".000Z\",\"Z\")===x;\nconst date=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x)&&iso(x+\"T00:00:00Z\");\nconst emit=()=>[{json:s}];\nconst stop=r=>{s.status=\"HOLD\";s.reason=r;return emit();};\n\ns.status=\"PENDING\";s.reason=null;\nconst t=s.trusted,a=t?.session,r=s.request,p=s.preference,l=s.learning_record;\nif(!obj(t)||!id(t.tenant)||!iso(t.as_of)||!obj(a)||a.tenant!==t.tenant||!id(a.employee_id)||a.role!==\"EMPLOYEE\"||!id(a.region)||a.active!==true||!iso(a.expires)||a.expires<=t.as_of)return stop(\"session_invalid\");\nif(!obj(r)||Object.keys(r).some(k=>![\"tenant\",\"employee_id\",\"plan_id\",\"goals\",\"budget_minutes\"].includes(k))||r.tenant!==a.tenant||r.employee_id!==a.employee_id||!id(r.plan_id)||!Array.isArray(r.goals)||r.goals.length<1||r.goals.length>5||r.goals.some(g=>!id(g))||new Set(r.goals).size!==r.goals.length||!int(r.budget_minutes)||r.budget_minutes<30||r.budget_minutes>600)return stop(\"request_invalid\");\nif(!obj(p)||p.tenant!==r.tenant||p.employee_id!==r.employee_id||p.purpose!==\"LEARNING_ROADMAP\"||p.opt_in!==true||!int(p.version)||!iso(p.expires)||p.expires<=t.as_of)return stop(\"preference_missing_or_expired\");\nif(!obj(l)||l.tenant!==r.tenant||l.employee_id!==r.employee_id||!int(l.version)||!Array.isArray(l.completed)||l.completed.length>100||l.completed.some(c=>!obj(c)||!id(c.course_id)||!int(c.course_version)||c.status!==\"VERIFIED_COMPLETION\"||!iso(c.completed_at)||c.completed_at>t.as_of)||new Set(l.completed.map(c=>c.course_id)).size!==l.completed.length)return stop(\"learning_record_invalid\");\nreturn emit();\n"
+      },
+      "id": "df21642f-aed8-53ae-a101-e30400d6778a",
+      "name": "Validate Scope",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        690,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const s=structuredClone($input.first().json);\nconst obj=x=>x!==null&&typeof x===\"object\"&&!Array.isArray(x);\nconst id=x=>typeof x===\"string\"&&/^[A-Z0-9-]{1,40}$/.test(x);\nconst int=x=>Number.isSafeInteger(x)&&x>0;\nconst iso=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().replace(\".000Z\",\"Z\")===x;\nconst date=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x)&&iso(x+\"T00:00:00Z\");\nconst emit=()=>[{json:s}];\nconst stop=r=>{s.status=\"HOLD\";s.reason=r;return emit();};\n\nif(s.status!==\"PENDING\")return emit();\nconst t=s.trusted,a=t.session,r=s.request,today=t.as_of.slice(0,10);\nif(!Array.isArray(s.catalog)||s.catalog.length>100)return stop(\"catalog_invalid\");\nconst scoped=s.catalog.filter(c=>obj(c)&&c.tenant===t.tenant&&c.region===a.region&&Array.isArray(c.audience)&&c.audience.includes(a.role)&&c.status===\"PUBLISHED\");\nif(scoped.some(c=>!id(c.id)||!id(c.topic)||typeof c.title!==\"string\"||!c.title.trim()||c.title.length>100||!int(c.version)||!int(c.minutes)||c.minutes>600||!date(c.effective)||!date(c.retire)||c.effective>=c.retire||!Array.isArray(c.prerequisites)||c.prerequisites.length>10||c.prerequisites.some(x=>!id(x))||new Set(c.prerequisites).size!==c.prerequisites.length))return stop(\"catalog_invalid\");\nconst live=scoped.filter(c=>c.effective<=today&&today<c.retire);\nif(new Set(live.map(c=>c.id)).size!==live.length)return stop(\"duplicate_current_course\");\nconst byId=new Map(live.map(c=>[c.id,c]));\nconst done=new Set(s.learning_record.completed.filter(q=>byId.get(q.course_id)?.version===q.course_version).map(q=>q.course_id));\nlet selected=[], planned=new Set(), satisfied=[],deferred=[],minutes=0;\nfor(const goal of r.goals){\n const matches=live.filter(c=>c.topic===goal);\n if(matches.length!==1){deferred.push({goal,reason:matches.length?\"AMBIGUOUS_COURSE\":\"NO_CURRENT_COURSE\"});continue;}\n const root=matches[0];\n if(done.has(root.id)){satisfied.push({goal,course_id:root.id,source:\"VERIFIED_COMPLETION\"});continue;}\n if(planned.has(root.id)){satisfied.push({goal,course_id:root.id,source:\"ALREADY_IN_PLAN\"});continue;}\n const branch=[],visiting=new Set(),seen=new Set();let problem=null;\n function visit(cid){\n  if(problem||done.has(cid)||planned.has(cid)||seen.has(cid))return;\n  if(visiting.has(cid)){problem=\"DEPENDENCY_CYCLE\";return;}\n  const c=byId.get(cid);\n  if(!c){problem=\"PREREQUISITE_UNAVAILABLE\";return;}\n  visiting.add(cid);\n  for(const x of c.prerequisites)visit(x);\n  visiting.delete(cid);\n  if(!problem){seen.add(cid);branch.push(c);}\n }\n visit(root.id);\n if(problem){deferred.push({goal,reason:problem});continue;}\n const cost=branch.reduce((n,c)=>n+c.minutes,0);\n if(minutes+cost>r.budget_minutes){deferred.push({goal,reason:\"TIME_BUDGET\",required_additional_minutes:cost});continue;}\n for(const c of branch){selected.push({course_id:c.id,course_version:c.version,title:c.title,topic:c.topic,minutes:c.minutes,prerequisites:[...c.prerequisites],source:\"CURRENT_APPROVED_CATALOG\"});planned.add(c.id);}\n minutes+=cost;satisfied.push({goal,course_id:root.id,source:\"PLANNED\"});\n}\ns.plan={plan_id:r.plan_id,courses:selected,planned_minutes:minutes,budget_minutes:r.budget_minutes,remaining_minutes:r.budget_minutes-minutes,goal_status:satisfied,deferred,preference_version:s.preference.version,learning_record_version:s.learning_record.version};\ns.model_input={instruction:\"Return only course_ids in the supplied validated sequence; no assessments or decisions.\",course_options:selected.map(c=>({course_id:c.course_id,title:c.title,minutes:c.minutes,prerequisites:c.prerequisites}))};\nreturn emit();\n"
+      },
+      "id": "d05bc46d-5f66-5711-a24b-f84d18d12544",
+      "name": "Plan Authorized Courses",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        910,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const s=structuredClone($input.first().json);\nconst obj=x=>x!==null&&typeof x===\"object\"&&!Array.isArray(x);\nconst id=x=>typeof x===\"string\"&&/^[A-Z0-9-]{1,40}$/.test(x);\nconst int=x=>Number.isSafeInteger(x)&&x>0;\nconst iso=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().replace(\".000Z\",\"Z\")===x;\nconst date=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x)&&iso(x+\"T00:00:00Z\");\nconst emit=()=>[{json:s}];\nconst stop=r=>{s.status=\"HOLD\";s.reason=r;return emit();};\n\nlet reason=s.reason,draft=null;\nif(s.status===\"PENDING\"){\n const m=s.mock_model,ids=s.plan.courses.map(c=>c.course_id);\n if(!obj(m)||Object.keys(m).length!==1||!Array.isArray(m.course_ids)||m.course_ids.length!==ids.length||m.course_ids.some((x,i)=>x!==ids[i]))reason=\"model_output_rejected\";\n else draft=s.plan;\n}\nreturn [{json:{status:draft===null?\"ESCALATE\":\"ROADMAP_DRAFT\",reason:draft===null?reason:null,roadmap:draft,disclaimer:\"Optional learning suggestions only. Review with your learning support team.\",api_called:false,enrolled:false,external_write_permitted:false,employment_decision:null}}];\n"
+      },
+      "id": "250f665d-8435-581a-bdff-82870ac0540d",
+      "name": "Validate Mock and Render",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1130,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic Fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic Fixture": {
+      "main": [
+        [
+          {
+            "node": "Validate Scope",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Scope": {
+      "main": [
+        [
+          {
+            "node": "Plan Authorized Courses",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Plan Authorized Courses": {
+      "main": [
+        [
+          {
+            "node": "Validate Mock and Render",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "versionId": "c3bfaa18-5b8b-539f-8893-2eb1f3dcc0a3"
+}

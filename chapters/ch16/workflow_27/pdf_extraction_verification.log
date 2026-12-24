@@ -1,0 +1,21 @@
+PyMuPDF 1.26.6
+[
+  {
+    "line": 1,
+    "text": "Skill: Python | Evidence: Built a CSV validation script."
+  },
+  {
+    "line": 2,
+    "text": "Skill: SQL | Evidence: Wrote queries for invoice reconciliation."
+  },
+  {
+    "line": 3,
+    "text": "Skill: n8n | Evidence: Created a test workflow."
+  },
+  {
+    "line": 4,
+    "text": "Skill: Docker | Evidence: Used a local container for testing."
+  }
+]
+3 assertions passed: 4 source lines, exact fixture match, sequential evidence references.
+Extraction only; no decisions. Filtered evidence-line references, not physical page line numbers.

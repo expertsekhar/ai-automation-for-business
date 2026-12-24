@@ -1,0 +1,56 @@
+const fs=require('node:fs'),assert=require('node:assert/strict'),path=require('node:path');
+const wf=JSON.parse(fs.readFileSync(path.join(__dirname,'W29_Employee_Onboarding_Journey.json')));
+const nodes=wf.nodes.slice(1).map(n=>new Function('$input',n.parameters.jsCode));
+function run(mutate=()=>{}){
+ let s=nodes[0]()[0].json;mutate(s);const before=JSON.stringify(s.state);
+ for(const f of nodes.slice(1))s=f({first:()=>({json:s})})[0].json;
+ assert.equal(s.external_write_permitted,false);assert.equal(s.provision_permitted,false);
+ if(s.status!=='SIMULATED_ONBOARDING_DRAFT'){assert.equal(s.draft,null);assert.equal(JSON.stringify(s.state),before);}
+ else{assert.equal(s.draft.provisioned,false);assert.equal(s.draft.notified,false);assert.ok(s.draft.tasks.every(t=>t.status==='DRAFT_REVIEW_REQUIRED'));}
+ return s;
+}
+let n=0;const test=(name,f)=>{f();n++;console.log('PASS '+name)};
+const hold=(name,mut,reason)=>test(name,()=>{const s=run(mut);assert.equal(s.status,'HOLD');assert.equal(s.reason,reason)});
+const base=run();
+test('inactive graph',()=>{assert.equal(wf.active,false);assert.equal(Object.keys(wf.connections).length,wf.nodes.length-1)});
+test('draft created',()=>assert.equal(base.status,'SIMULATED_ONBOARDING_DRAFT'));
+test('profile contains only scoped reference and date',()=>assert.deepEqual(base.draft.profile,{employee_id:'EMP-301',start_date:'2027-02-01',status:'PROFILE_DRAFT_ONLY'}));
+test('five draft tasks in deterministic order',()=>assert.deepEqual(base.draft.tasks.map(t=>t.task_id),['PROFILE','IT-REQUEST','WELCOME','TRAINING','CHECKIN']));
+test('relative dates',()=>assert.deepEqual(base.draft.tasks.map(t=>t.due_date),['2027-01-27','2027-01-29','2027-02-01','2027-02-03','2027-02-08']));
+test('source versions attached',()=>{assert.equal(base.draft.template_version,3);assert.equal(base.draft.evidence_version,1);assert.equal(base.draft.approval_version,1)});
+hold('tenant mismatch',s=>s.request.tenant='OTHER','invalid_request');
+hold('invalid employee',s=>s.request.employee_id='','invalid_request');
+hold('invalid leap day',s=>s.request.start_date='2027-02-29','invalid_request');
+hold('past start',s=>s.request.start_date='2027-01-17','start_outside_window');
+hold('far future',s=>s.request.start_date='2027-12-01','start_outside_window');
+hold('approval revoked',s=>s.approval.status='REVOKED','approval_missing_or_expired');
+hold('approval tenant mismatch',s=>s.approval.tenant='OTHER','approval_missing_or_expired');
+hold('approval wrong journey',s=>s.approval.journey_id='OTHER','approval_missing_or_expired');
+hold('approval wrong employee',s=>s.approval.employee_id='OTHER','approval_missing_or_expired');
+hold('approval wrong revision',s=>s.approval.revision=2,'approval_missing_or_expired');
+hold('approval wrong start',s=>s.approval.start_date='2027-02-02','approval_missing_or_expired');
+hold('approval wrong template',s=>s.approval.template_version=4,'approval_missing_or_expired');
+hold('approval expiry equal now',s=>s.approval.expires=s.trusted.as_of,'approval_missing_or_expired');
+hold('unverified documents',s=>s.document_status.status='COLLECTED','document_review_required');
+hold('wrong document scope',s=>s.document_status.employee_id='OTHER','document_review_required');
+hold('stale document status',s=>s.document_status.valid_until=s.trusted.as_of,'document_review_required');
+hold('template draft',s=>s.template.status='DRAFT','invalid_template');
+hold('template version mismatch',s=>s.template.version=4,'invalid_template');
+hold('template empty',s=>s.template.tasks=[],'invalid_template');
+hold('invalid owner',s=>s.template.tasks[0].owner='ROOT','invalid_task');
+hold('duplicate task',s=>s.template.tasks.push({...s.template.tasks[0]}),'invalid_task');
+hold('missing dependency',s=>s.template.tasks[1].depends_on=['NONEXISTENT'],'invalid_dependency');
+hold('self dependency',s=>s.template.tasks[0].depends_on=['PROFILE'],'invalid_dependency');
+hold('dependency later than consumer',s=>s.template.tasks[0].depends_on=['TRAINING'],'invalid_dependency');
+hold('same-day cycle',s=>{s.template.tasks[0].offset_days=-3;s.template.tasks[0].depends_on=['IT-REQUEST']},'dependency_cycle');
+hold('overdue draft task',s=>s.template.tasks[0].offset_days=-20,'overdue_task_review_required');
+test('exact replay',()=>assert.equal(run(s=>s.state=structuredClone(base.state)).status,'REPLAY'));
+hold('changed same revision',s=>{s.state=structuredClone(base.state);s.document_status.version=2},'revision_conflict');
+hold('recheck authority before replay',s=>{s.state=structuredClone(base.state);s.approval.status='REVOKED'},'approval_missing_or_expired');
+test('next revision preserves previous',()=>{const s=run(s=>{s.state=structuredClone(base.state);s.request.revision=2;s.approval.revision=2;s.approval.version=2;s.document_status.version=2});assert.equal(s.status,'SIMULATED_ONBOARDING_DRAFT');assert.deepEqual(s.state.journeys[0],base.draft);assert.equal(s.state.journeys[1].revision,2)});
+hold('skip revision',s=>{s.request.revision=2;s.approval.revision=2},'revision_sequence');
+hold('duplicate stored revision',s=>{s.state=structuredClone(base.state);s.state.journeys.push(base.draft)},'duplicate_state');
+hold('different employee for existing journey',s=>{s.state=structuredClone(base.state);s.state.journeys[0].employee_id='OTHER'},'employee_scope_conflict');
+hold('malformed state',s=>s.state.journeys=[{}],'invalid_state');
+console.log(n+' tests passed. No HRIS write, provision, training assignment or message.');
+console.log(JSON.stringify(base.draft,null,2));

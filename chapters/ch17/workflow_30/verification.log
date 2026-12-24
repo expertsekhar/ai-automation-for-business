@@ -1,0 +1,53 @@
+PASS inactive graph
+PASS current authorized excerpt
+PASS case spacing punctuation normalization
+PASS supported alternate question
+PASS induction training
+PASS HR contact
+PASS inactive session
+PASS expired session
+PASS mismatched session tenant
+PASS arbitrary role
+PASS invalid session subject
+PASS cross tenant request
+PASS oversized question
+PASS unstructured prompt injection
+PASS personal eligibility question
+PASS action request
+PASS misspelled question
+PASS draft only source
+PASS wrong country
+PASS wrong role on current excerpt
+PASS future policy
+PASS retirement equal today
+PASS overlapping versions
+PASS duplicate current source
+PASS invalid effective date
+PASS invalid section
+PASS empty excerpt
+PASS malformed catalog
+PASS model unsupported citation
+PASS model stale citation
+PASS model restricted citation
+PASS model extra free text
+PASS model duplicate citations
+PASS model missing response
+PASS model empty citations
+PASS effective date inclusive
+36 tests passed. No model API call, private answer, HR decision or external write.
+{
+  "status": "GROUNDED_POLICY_EXCERPT",
+  "reason": null,
+  "answer": "Submit an annual leave request through the employee self-service portal. Your manager reviews it; a submitted request is not an approval.",
+  "citations": [
+    {
+      "id": "LEAVE-01:v2:2.1",
+      "effective": "2027-01-01",
+      "retire": "2028-01-01"
+    }
+  ],
+  "disclaimer": "General fictional policy information only; contact HR for a case-specific answer.",
+  "external_write_permitted": false,
+  "decision": null,
+  "api_called": false
+}

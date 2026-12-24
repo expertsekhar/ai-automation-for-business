@@ -1,0 +1,19 @@
+scikit-learn 1.8.0
+Train 30 Held-out 15 Labels ['NEGATIVE', 'NEUTRAL', 'POSITIVE']
+Confusion matrix rows actual, columns predicted:
+[[4 0 1]
+ [0 5 0]
+ [0 0 5]]
+              precision    recall  f1-score   support
+
+    NEGATIVE      1.000     0.800     0.889         5
+     NEUTRAL      1.000     1.000     1.000         5
+    POSITIVE      0.833     1.000     0.909         5
+
+    accuracy                          0.933        15
+   macro avg      0.944     0.933     0.933        15
+weighted avg      0.944     0.933     0.933        15
+
+Accuracy 0.9333 Macro F1 0.9327
+Error: not helpful support actual NEGATIVE predicted POSITIVE
+Synthetic toy experiment; no representative performance claim. No live model API.

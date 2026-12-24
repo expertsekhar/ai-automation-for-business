@@ -1,0 +1,124 @@
+{
+  "name": "Workflow 29: Employee Onboarding Journey (simulation)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "dec95b2d-f5b1-552e-8834-31c4f05b4099",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        250,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{json:{\n  \"trusted\": {\n    \"tenant\": \"ACME\",\n    \"as_of\": \"2027-01-18T09:00:00Z\"\n  },\n  \"request\": {\n    \"tenant\": \"ACME\",\n    \"journey_id\": \"JRN-301\",\n    \"employee_id\": \"EMP-301\",\n    \"revision\": 1,\n    \"start_date\": \"2027-02-01\",\n    \"template_id\": \"NEW-START\",\n    \"template_version\": 3\n  },\n  \"approval\": {\n    \"tenant\": \"ACME\",\n    \"journey_id\": \"JRN-301\",\n    \"employee_id\": \"EMP-301\",\n    \"start_date\": \"2027-02-01\",\n    \"template_id\": \"NEW-START\",\n    \"template_version\": 3,\n    \"revision\": 1,\n    \"status\": \"HR_APPROVED\",\n    \"approval_id\": \"HR-2027\",\n    \"version\": 1,\n    \"expires\": \"2027-01-25T09:00:00Z\"\n  },\n  \"document_status\": {\n    \"tenant\": \"ACME\",\n    \"employee_id\": \"EMP-301\",\n    \"evidence_id\": \"DOC-301\",\n    \"version\": 1,\n    \"status\": \"HUMAN_VERIFIED\",\n    \"valid_until\": \"2027-01-25T09:00:00Z\"\n  },\n  \"template\": {\n    \"tenant\": \"ACME\",\n    \"id\": \"NEW-START\",\n    \"version\": 3,\n    \"status\": \"PUBLISHED\",\n    \"tasks\": [\n      {\n        \"id\": \"PROFILE\",\n        \"owner\": \"HR\",\n        \"offset_days\": -5,\n        \"depends_on\": []\n      },\n      {\n        \"id\": \"IT-REQUEST\",\n        \"owner\": \"IT\",\n        \"offset_days\": -3,\n        \"depends_on\": [\n          \"PROFILE\"\n        ]\n      },\n      {\n        \"id\": \"WELCOME\",\n        \"owner\": \"MANAGER\",\n        \"offset_days\": 0,\n        \"depends_on\": []\n      },\n      {\n        \"id\": \"TRAINING\",\n        \"owner\": \"LND\",\n        \"offset_days\": 2,\n        \"depends_on\": [\n          \"WELCOME\"\n        ]\n      },\n      {\n        \"id\": \"CHECKIN\",\n        \"owner\": \"HR\",\n        \"offset_days\": 7,\n        \"depends_on\": [\n          \"TRAINING\"\n        ]\n      }\n    ]\n  },\n  \"state\": {\n    \"journeys\": []\n  }\n}}];"
+      },
+      "id": "24beb217-ed32-5946-b788-a279b71fd4d1",
+      "name": "Synthetic Fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        470,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const s=structuredClone($input.first().json);\nconst obj=x=>x!==null && typeof x===\"object\" && !Array.isArray(x);\nconst id=x=>typeof x===\"string\" && /^[A-Z0-9-]{1,40}$/.test(x);\nconst integer=x=>Number.isSafeInteger(x)&&x>0;\nconst iso=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().replace(\".000Z\",\"Z\")===x;\nconst date=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x)&&iso(x+\"T00:00:00Z\");\nconst same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);\nconst emit=()=>[{json:s}];\n\ns.status=\"PENDING\";s.reason=null;s.draft=null;s.external_write_permitted=false;s.provision_permitted=false;\nconst hold=r=>{s.status=\"HOLD\";s.reason=r;return emit();};\nconst t=s.trusted,r=s.request,a=s.approval,d=s.document_status,p=s.template;\nif(!obj(t)||!id(t.tenant)||!iso(t.as_of)||!obj(r)||r.tenant!==t.tenant||!id(r.journey_id)||!id(r.employee_id)||!integer(r.revision)||!date(r.start_date)||!id(r.template_id)||!integer(r.template_version))return hold(\"invalid_request\");\nconst start=Date.parse(r.start_date+\"T00:00:00Z\"),now=Date.parse(t.as_of);\nif(start<now||start-now>90*86400000)return hold(\"start_outside_window\");\nif(!obj(a)||a.tenant!==r.tenant||a.journey_id!==r.journey_id||a.employee_id!==r.employee_id||a.start_date!==r.start_date||a.template_id!==r.template_id||a.template_version!==r.template_version||a.revision!==r.revision||a.status!==\"HR_APPROVED\"||!id(a.approval_id)||!integer(a.version)||!iso(a.expires)||a.expires<=t.as_of)return hold(\"approval_missing_or_expired\");\nif(!obj(d)||d.tenant!==r.tenant||d.employee_id!==r.employee_id||!id(d.evidence_id)||!integer(d.version)||d.status!==\"HUMAN_VERIFIED\"||!iso(d.valid_until)||d.valid_until<=t.as_of)return hold(\"document_review_required\");\nif(!obj(p)||p.tenant!==r.tenant||p.id!==r.template_id||p.version!==r.template_version||p.status!==\"PUBLISHED\"||!Array.isArray(p.tasks)||p.tasks.length<1||p.tasks.length>20)return hold(\"invalid_template\");\nif(!obj(s.state)||!Array.isArray(s.state.journeys)||s.state.journeys.some(j=>!obj(j)||!id(j.tenant)||!id(j.journey_id)||!integer(j.revision)||!id(j.employee_id)))return hold(\"invalid_state\");\nreturn emit();\n"
+      },
+      "id": "dd03852b-9fc9-5a8b-a4e7-dea2bf805b8f",
+      "name": "Validate Authority",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        690,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const s=structuredClone($input.first().json);\nconst obj=x=>x!==null && typeof x===\"object\" && !Array.isArray(x);\nconst id=x=>typeof x===\"string\" && /^[A-Z0-9-]{1,40}$/.test(x);\nconst integer=x=>Number.isSafeInteger(x)&&x>0;\nconst iso=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().replace(\".000Z\",\"Z\")===x;\nconst date=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x)&&iso(x+\"T00:00:00Z\");\nconst same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);\nconst emit=()=>[{json:s}];\n\nif(s.status!==\"PENDING\")return emit();\nconst hold=r=>{s.status=\"HOLD\";s.reason=r;return emit();};\nconst r=s.request,p=s.template,a=s.approval,d=s.document_status;\nconst tasks=p.tasks,byId=new Map();\nfor(const t of tasks){\n if(!obj(t)||!id(t.id)||byId.has(t.id)||![\"HR\",\"IT\",\"MANAGER\",\"LND\"].includes(t.owner)||!Number.isSafeInteger(t.offset_days)||t.offset_days< -30||t.offset_days>90||!Array.isArray(t.depends_on)||new Set(t.depends_on).size!==t.depends_on.length||t.depends_on.some(x=>!id(x)))return hold(\"invalid_task\");\n byId.set(t.id,t);\n}\nfor(const t of tasks)for(const dep of t.depends_on){\n if(!byId.has(dep)||dep===t.id||byId.get(dep).offset_days>t.offset_days)return hold(\"invalid_dependency\");\n}\nconst pending=new Map(byId),ordered=[];\nwhile(pending.size){\n const ready=[...pending.values()].filter(t=>t.depends_on.every(d=>!pending.has(d))).sort((a,b)=>a.offset_days-b.offset_days||a.id.localeCompare(b.id));\n if(!ready.length)return hold(\"dependency_cycle\");\n const t=ready[0];pending.delete(t.id);ordered.push(t);\n}\nconst mapped=ordered.map(t=>({task_id:t.id,owner_queue:t.owner,due_date:new Date(Date.parse(r.start_date+\"T00:00:00Z\")+t.offset_days*86400000).toISOString().slice(0,10),depends_on:[...t.depends_on],status:\"DRAFT_REVIEW_REQUIRED\"}));\nif(mapped.some(t=>t.due_date<s.trusted.as_of.slice(0,10)))return hold(\"overdue_task_review_required\");\ns.proposed={tenant:r.tenant,journey_id:r.journey_id,employee_id:r.employee_id,revision:r.revision,start_date:r.start_date,template_id:r.template_id,template_version:r.template_version,approval_id:a.approval_id,approval_version:a.version,evidence_id:d.evidence_id,evidence_version:d.version,profile:{employee_id:r.employee_id,start_date:r.start_date,status:\"PROFILE_DRAFT_ONLY\"},tasks:mapped,status:\"REVIEW_REQUIRED\",provisioned:false,notified:false};\nreturn emit();\n"
+      },
+      "id": "b702c71d-9c1d-5774-855a-2342b9ce744b",
+      "name": "Plan Task Graph",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        910,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const s=structuredClone($input.first().json);\nconst obj=x=>x!==null && typeof x===\"object\" && !Array.isArray(x);\nconst id=x=>typeof x===\"string\" && /^[A-Z0-9-]{1,40}$/.test(x);\nconst integer=x=>Number.isSafeInteger(x)&&x>0;\nconst iso=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().replace(\".000Z\",\"Z\")===x;\nconst date=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x)&&iso(x+\"T00:00:00Z\");\nconst same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);\nconst emit=()=>[{json:s}];\n\nif(s.status!==\"PENDING\")return emit();\nconst hold=r=>{s.status=\"HOLD\";s.reason=r;delete s.proposed;return emit();};\nconst p=s.proposed,r=s.request,prev=s.state.journeys.filter(j=>j.tenant===r.tenant&&j.journey_id===r.journey_id);\nif(prev.some(j=>j.employee_id!==r.employee_id))return hold(\"employee_scope_conflict\");\nif(new Set(prev.map(j=>j.revision)).size!==prev.length)return hold(\"duplicate_state\");\nif(prev.map(j=>j.revision).sort((a,b)=>a-b).some((v,i)=>v!==i+1))return hold(\"invalid_revision_history\");\nconst existing=prev.find(j=>j.revision===r.revision);\nif(existing){if(!same(existing,p))return hold(\"revision_conflict\");s.status=\"REPLAY\";delete s.proposed;return emit();}\nconst last=Math.max(0,...prev.map(j=>j.revision));\nif(r.revision!==last+1)return hold(\"revision_sequence\");\ns.state.journeys.push(p);s.draft=p;s.status=\"SIMULATED_ONBOARDING_DRAFT\";delete s.proposed;\nreturn emit();\n"
+      },
+      "id": "6d921dd4-4344-5f0b-8b03-a670e5086d04",
+      "name": "Commit Simulated Draft",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1130,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic Fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic Fixture": {
+      "main": [
+        [
+          {
+            "node": "Validate Authority",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Authority": {
+      "main": [
+        [
+          {
+            "node": "Plan Task Graph",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Plan Task Graph": {
+      "main": [
+        [
+          {
+            "node": "Commit Simulated Draft",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "versionId": "fe9abd3f-17bd-5727-9105-f3dddfe6ca5a"
+}

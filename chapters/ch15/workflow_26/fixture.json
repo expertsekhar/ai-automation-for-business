@@ -1,0 +1,15 @@
+{
+ "trusted":{"tenant":"ACME","as_of":"2027-01-17","policy":"SENTIMENT-1","purpose":"AGGREGATE_INSIGHT","language":"en","min_sample":3},
+ "request":{"tenant":"ACME","report_id":"F-801","revision":1,"brand_id":"B-1","start":"2027-01-15","end_exclusive":"2027-01-17","batch_id":"FB-801","batch_version":1},
+ "records":[
+ {"tenant":"ACME","brand_id":"B-1","batch_id":"FB-801","batch_version":1,"id":"E-1","date":"2027-01-15","source":"OWNED_SURVEY","authorized":true,"language":"en","text":"setup easy and helpful"},
+ {"tenant":"ACME","brand_id":"B-1","batch_id":"FB-801","batch_version":1,"id":"E-2","date":"2027-01-15","source":"OWNED_SURVEY","authorized":true,"language":"en","text":"setup confusing and slow"},
+ {"tenant":"ACME","brand_id":"B-1","batch_id":"FB-801","batch_version":1,"id":"E-3","date":"2027-01-15","source":"APPROVED_REVIEW_EXPORT","authorized":true,"language":"en","text":"support helpful and quick"},
+ {"tenant":"ACME","brand_id":"B-1","batch_id":"FB-801","batch_version":1,"id":"E-4","date":"2027-01-15","source":"OWNED_SURVEY","authorized":true,"language":"en","text":"support rude and slow"},
+ {"tenant":"ACME","brand_id":"B-1","batch_id":"FB-801","batch_version":1,"id":"E-5","date":"2027-01-16","source":"OWNED_SURVEY","authorized":true,"language":"en","text":"pricing okay"},
+ {"tenant":"ACME","brand_id":"B-1","batch_id":"FB-801","batch_version":1,"id":"E-6","date":"2027-01-16","source":"APPROVED_REVIEW_EXPORT","authorized":true,"language":"en","text":"pricing expensive but helpful"},
+ {"tenant":"ACME","brand_id":"B-1","batch_id":"FB-801","batch_version":1,"id":"E-7","date":"2027-01-16","source":"OWNED_SURVEY","authorized":true,"language":"en","text":"setup not easy"},
+ {"tenant":"ACME","brand_id":"B-1","batch_id":"FB-801","batch_version":1,"id":"E-8","date":"2027-01-16","source":"APPROVED_REVIEW_EXPORT","authorized":true,"language":"en","text":"quality issue"}
+ ],
+ "state":{"reports":[]}
+}

@@ -1,0 +1,143 @@
+{
+  "name": "W26 Feedback Sentiment Intelligence (Sandbox)",
+  "nodes": [
+    {
+      "parameters": {},
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "39ac6c99-ffd3-58dc-ae21-a753eb924d51"
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{json:{\n  \"trusted\": {\n    \"tenant\": \"ACME\",\n    \"as_of\": \"2027-01-17\",\n    \"policy\": \"SENTIMENT-1\",\n    \"purpose\": \"AGGREGATE_INSIGHT\",\n    \"language\": \"en\",\n    \"min_sample\": 3\n  },\n  \"request\": {\n    \"tenant\": \"ACME\",\n    \"report_id\": \"F-801\",\n    \"revision\": 1,\n    \"brand_id\": \"B-1\",\n    \"start\": \"2027-01-15\",\n    \"end_exclusive\": \"2027-01-17\",\n    \"batch_id\": \"FB-801\",\n    \"batch_version\": 1\n  },\n  \"records\": [\n    {\n      \"tenant\": \"ACME\",\n      \"brand_id\": \"B-1\",\n      \"batch_id\": \"FB-801\",\n      \"batch_version\": 1,\n      \"id\": \"E-1\",\n      \"date\": \"2027-01-15\",\n      \"source\": \"OWNED_SURVEY\",\n      \"authorized\": true,\n      \"language\": \"en\",\n      \"text\": \"setup easy and helpful\"\n    },\n    {\n      \"tenant\": \"ACME\",\n      \"brand_id\": \"B-1\",\n      \"batch_id\": \"FB-801\",\n      \"batch_version\": 1,\n      \"id\": \"E-2\",\n      \"date\": \"2027-01-15\",\n      \"source\": \"OWNED_SURVEY\",\n      \"authorized\": true,\n      \"language\": \"en\",\n      \"text\": \"setup confusing and slow\"\n    },\n    {\n      \"tenant\": \"ACME\",\n      \"brand_id\": \"B-1\",\n      \"batch_id\": \"FB-801\",\n      \"batch_version\": 1,\n      \"id\": \"E-3\",\n      \"date\": \"2027-01-15\",\n      \"source\": \"APPROVED_REVIEW_EXPORT\",\n      \"authorized\": true,\n      \"language\": \"en\",\n      \"text\": \"support helpful and quick\"\n    },\n    {\n      \"tenant\": \"ACME\",\n      \"brand_id\": \"B-1\",\n      \"batch_id\": \"FB-801\",\n      \"batch_version\": 1,\n      \"id\": \"E-4\",\n      \"date\": \"2027-01-15\",\n      \"source\": \"OWNED_SURVEY\",\n      \"authorized\": true,\n      \"language\": \"en\",\n      \"text\": \"support rude and slow\"\n    },\n    {\n      \"tenant\": \"ACME\",\n      \"brand_id\": \"B-1\",\n      \"batch_id\": \"FB-801\",\n      \"batch_version\": 1,\n      \"id\": \"E-5\",\n      \"date\": \"2027-01-16\",\n      \"source\": \"OWNED_SURVEY\",\n      \"authorized\": true,\n      \"language\": \"en\",\n      \"text\": \"pricing okay\"\n    },\n    {\n      \"tenant\": \"ACME\",\n      \"brand_id\": \"B-1\",\n      \"batch_id\": \"FB-801\",\n      \"batch_version\": 1,\n      \"id\": \"E-6\",\n      \"date\": \"2027-01-16\",\n      \"source\": \"APPROVED_REVIEW_EXPORT\",\n      \"authorized\": true,\n      \"language\": \"en\",\n      \"text\": \"pricing expensive but helpful\"\n    },\n    {\n      \"tenant\": \"ACME\",\n      \"brand_id\": \"B-1\",\n      \"batch_id\": \"FB-801\",\n      \"batch_version\": 1,\n      \"id\": \"E-7\",\n      \"date\": \"2027-01-16\",\n      \"source\": \"OWNED_SURVEY\",\n      \"authorized\": true,\n      \"language\": \"en\",\n      \"text\": \"setup not easy\"\n    },\n    {\n      \"tenant\": \"ACME\",\n      \"brand_id\": \"B-1\",\n      \"batch_id\": \"FB-801\",\n      \"batch_version\": 1,\n      \"id\": \"E-8\",\n      \"date\": \"2027-01-16\",\n      \"source\": \"APPROVED_REVIEW_EXPORT\",\n      \"authorized\": true,\n      \"language\": \"en\",\n      \"text\": \"quality issue\"\n    }\n  ],\n  \"state\": {\n    \"reports\": []\n  }\n}}];"
+      },
+      "name": "Seed Synthetic Fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ],
+      "id": "31423848-44f5-5b9a-9835-a102ec718ff1"
+    },
+    {
+      "parameters": {
+        "jsCode": "const s=JSON.parse(JSON.stringify($input.first().json));\nconst done=()=>[{json:s}];\nconst hold=r=>{s.status=\"HOLD\";s.reason=r;};\nconst id=x=>typeof x===\"string\"&&/^[A-Za-z0-9_-]{1,60}$/.test(x);\nconst version=x=>Number.isSafeInteger(x)&&x>0&&x<=100000;\nconst date=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x;\nconst utc=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().replace(\".000Z\",\"Z\")===x;\nconst day=(a,b)=>(Date.parse(a)-Date.parse(b))/86400000;\nconst text=(x,n)=>typeof x===\"string\"&&x.length>=1&&x.length<=n&&/^[A-Za-z0-9][A-Za-z0-9 ,.!?;()'-]*$/.test(x);\n\ns.status=\"VALIDATED\";s.reason=null;s.report=null;s.external_write_permitted=false;s.targeting_permitted=false;\nconst t=s.trusted??{},r=s.request??{};\nif(!id(t.tenant)||!date(t.as_of)||t.policy!==\"SENTIMENT-1\"||t.purpose!==\"AGGREGATE_INSIGHT\"||t.language!==\"en\"||t.min_sample!==3||r.tenant!==t.tenant||!id(r.report_id)||!version(r.revision)||!id(r.brand_id)||!id(r.batch_id)||!version(r.batch_version)||!date(r.start)||!date(r.end_exclusive)||day(r.end_exclusive,r.start)<1||day(r.end_exclusive,r.start)>31||day(t.as_of,r.end_exclusive)<0||day(t.as_of,r.end_exclusive)>7||!Array.isArray(s.records)||s.records.length>500||!Array.isArray(s.state?.reports)){hold(\"invalid_scope_or_window\");return done();}\nconst seen=new Set();\nfor(const x of s.records){\n if(x.tenant!==t.tenant||x.brand_id!==r.brand_id||x.batch_id!==r.batch_id||x.batch_version!==r.batch_version||!id(x.id)||!date(x.date)||day(x.date,r.start)<0||day(r.end_exclusive,x.date)<=0||![\"OWNED_SURVEY\",\"APPROVED_REVIEW_EXPORT\"].includes(x.source)||x.authorized!==true||x.language!==\"en\"){hold(\"record_scope_or_permission\");return done();}\n if(seen.has(x.id)){hold(\"duplicate_feedback\");return done();}seen.add(x.id);\n // This accepts only a narrow, pre-redacted synthetic teaching vocabulary.\n if(typeof x.text!==\"string\"||x.text.length>180||!/[a-z]/i.test(x.text)||!/^[a-z ,.!?'-]+$/i.test(x.text)){hold(\"unsupported_text\");return done();}\n}\nif(s.records.length<t.min_sample){hold(\"sample_below_threshold\");return done();}\nreturn done();\n"
+      },
+      "name": "Validate Feedback",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ],
+      "id": "e55f3e57-d074-58d5-bdea-7744b1e4e048"
+    },
+    {
+      "parameters": {
+        "jsCode": "const s=JSON.parse(JSON.stringify($input.first().json));\nconst done=()=>[{json:s}];\nconst hold=r=>{s.status=\"HOLD\";s.reason=r;};\nconst id=x=>typeof x===\"string\"&&/^[A-Za-z0-9_-]{1,60}$/.test(x);\nconst version=x=>Number.isSafeInteger(x)&&x>0&&x<=100000;\nconst date=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x;\nconst utc=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().replace(\".000Z\",\"Z\")===x;\nconst day=(a,b)=>(Date.parse(a)-Date.parse(b))/86400000;\nconst text=(x,n)=>typeof x===\"string\"&&x.length>=1&&x.length<=n&&/^[A-Za-z0-9][A-Za-z0-9 ,.!?;()'-]*$/.test(x);\n\nif(s.status!==\"VALIDATED\")return done();\nconst pos=new Set([\"easy\",\"helpful\",\"quick\",\"good\",\"excellent\",\"clear\"]);\nconst neg=new Set([\"confusing\",\"slow\",\"rude\",\"expensive\",\"issue\",\"bad\",\"broken\"]);\nconst neu=new Set([\"okay\",\"average\"]);\nconst ambiguous=new Set([\"not\",\"never\",\"no\",\"hardly\",\"sarcasm\"]);\nconst themes=[\"setup\",\"support\",\"pricing\",\"quality\"];\nconst classified=s.records.map(x=>{\n const tokens=x.text.toLowerCase().match(/[a-z]+/g)||[];\n const p=tokens.some(t=>pos.has(t)),n=tokens.some(t=>neg.has(t)),u=tokens.some(t=>neu.has(t));\n const matches=themes.filter(t=>tokens.includes(t));\n let sentiment,reason=null;\n if(tokens.some(t=>ambiguous.has(t))){sentiment=\"UNCLASSIFIED\";reason=\"AMBIGUOUS_LANGUAGE\";}\n else if(p&&n){sentiment=\"MIXED\";reason=\"MIXED_SENTIMENT\";}\n else if(p)sentiment=\"POSITIVE\";\n else if(n)sentiment=\"NEGATIVE\";\n else if(u)sentiment=\"NEUTRAL\";\n else {sentiment=\"UNCLASSIFIED\";reason=\"NO_SENTIMENT_SIGNAL\";}\n const theme=matches.length===1?matches[0].toUpperCase():matches.length>1?\"MULTIPLE\":\"OTHER\";\n if(!reason&&(matches.length!==1))reason=\"THEME_REVIEW\";\n return {sentiment,theme,review:reason!==null};\n});\ns.classified=classified;s.status=\"CLASSIFIED\";return done();\n"
+      },
+      "name": "Classify Feedback",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        780,
+        0
+      ],
+      "id": "fdff52ae-e0f4-5e14-b3db-e675347d44fb"
+    },
+    {
+      "parameters": {
+        "jsCode": "const s=JSON.parse(JSON.stringify($input.first().json));\nconst done=()=>[{json:s}];\nconst hold=r=>{s.status=\"HOLD\";s.reason=r;};\nconst id=x=>typeof x===\"string\"&&/^[A-Za-z0-9_-]{1,60}$/.test(x);\nconst version=x=>Number.isSafeInteger(x)&&x>0&&x<=100000;\nconst date=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x;\nconst utc=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().replace(\".000Z\",\"Z\")===x;\nconst day=(a,b)=>(Date.parse(a)-Date.parse(b))/86400000;\nconst text=(x,n)=>typeof x===\"string\"&&x.length>=1&&x.length<=n&&/^[A-Za-z0-9][A-Za-z0-9 ,.!?;()'-]*$/.test(x);\n\nif(s.status!==\"CLASSIFIED\")return done();\nconst t=s.trusted,r=s.request,a=s.classified;delete s.classified;\nconst sentiments=Object.fromEntries([\"POSITIVE\",\"NEGATIVE\",\"NEUTRAL\",\"MIXED\",\"UNCLASSIFIED\"].map(k=>[k,a.filter(x=>x.sentiment===k).length]));\nconst counts={};for(const x of a)counts[x.theme]=(counts[x.theme]||0)+1;\nconst themes=Object.keys(counts).sort().filter(k=>counts[k]>=t.min_sample).map(theme=>({theme,count:counts[theme]}));\nconst suppressed=a.length-themes.reduce((n,x)=>n+x.count,0);\ns.proposed={key:[t.tenant,r.report_id,r.revision].join(\":\"),tenant:t.tenant,brand_id:r.brand_id,report_id:r.report_id,revision:r.revision,batch_id:r.batch_id,batch_version:r.batch_version,start:r.start,end_exclusive:r.end_exclusive,as_of:t.as_of,policy:t.policy,sample_count:a.length,sentiments,themes,suppressed_theme_records:suppressed,review_count:a.filter(x=>x.review).length,status:\"REVIEW_REQUIRED\",external_action:false};\ns.status=\"AGGREGATED\";return done();\n"
+      },
+      "name": "Aggregate Insights",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1040,
+        0
+      ],
+      "id": "e1449c0f-6c86-5511-b545-b67287192e4f"
+    },
+    {
+      "parameters": {
+        "jsCode": "const s=JSON.parse(JSON.stringify($input.first().json));\nconst done=()=>[{json:s}];\nconst hold=r=>{s.status=\"HOLD\";s.reason=r;};\nconst id=x=>typeof x===\"string\"&&/^[A-Za-z0-9_-]{1,60}$/.test(x);\nconst version=x=>Number.isSafeInteger(x)&&x>0&&x<=100000;\nconst date=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x;\nconst utc=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().replace(\".000Z\",\"Z\")===x;\nconst day=(a,b)=>(Date.parse(a)-Date.parse(b))/86400000;\nconst text=(x,n)=>typeof x===\"string\"&&x.length>=1&&x.length<=n&&/^[A-Za-z0-9][A-Za-z0-9 ,.!?;()'-]*$/.test(x);\n\nif(s.status!==\"AGGREGATED\")return done();const d=s.proposed;delete s.proposed;\nconst x=s.state.reports.filter(q=>q.tenant===d.tenant&&q.report_id===d.report_id),prior=x.filter(q=>q.revision===d.revision);\nif(prior.length>1){hold(\"duplicate_state\");return done();}\nif(prior.length===1){if(JSON.stringify(prior[0])!==JSON.stringify(d)){hold(\"revision_conflict\");return done();}s.status=\"REPLAY\";return done();}\nif(x.some(q=>q.brand_id!==d.brand_id||q.start!==d.start||q.end_exclusive!==d.end_exclusive||q.batch_version>d.batch_version)){hold(\"report_scope_conflict\");return done();}\nif(d.revision!==x.reduce((m,q)=>Math.max(m,q.revision),0)+1){hold(\"revision_sequence\");return done();}\ns.state.reports.push(d);s.report=d;s.status=\"SIMULATED_SENTIMENT_REPORT\";\nreturn done();\n"
+      },
+      "name": "Simulate Insight Report",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1300,
+        0
+      ],
+      "id": "d4654af5-adb7-5bab-91ef-7b3dc64aab17"
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Seed Synthetic Fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Seed Synthetic Fixture": {
+      "main": [
+        [
+          {
+            "node": "Validate Feedback",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Feedback": {
+      "main": [
+        [
+          {
+            "node": "Classify Feedback",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Classify Feedback": {
+      "main": [
+        [
+          {
+            "node": "Aggregate Insights",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate Insights": {
+      "main": [
+        [
+          {
+            "node": "Simulate Insight Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

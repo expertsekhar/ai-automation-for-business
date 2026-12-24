@@ -1,0 +1,115 @@
+{
+  "trusted": {
+    "tenant": "ACME",
+    "as_of": "2027-01-18T09:00:00Z",
+    "session": {
+      "tenant": "ACME",
+      "subject_id": "EMP-301",
+      "role": "EMPLOYEE",
+      "region": "IN",
+      "active": true,
+      "expires": "2027-01-18T10:00:00Z"
+    }
+  },
+  "request": {
+    "tenant": "ACME",
+    "question": "How do I request annual leave?"
+  },
+  "policy_catalog": [
+    {
+      "tenant": "ACME",
+      "id": "LEAVE-01",
+      "version": 2,
+      "section": "2.1",
+      "topic": "LEAVE-REQUEST",
+      "status": "PUBLISHED",
+      "effective": "2027-01-01",
+      "retire": "2028-01-01",
+      "region": "IN",
+      "audience": [
+        "EMPLOYEE"
+      ],
+      "excerpt": "Submit an annual leave request through the employee self-service portal. Your manager reviews it; a submitted request is not an approval."
+    },
+    {
+      "tenant": "ACME",
+      "id": "LEAVE-01",
+      "version": 1,
+      "section": "2.1",
+      "topic": "LEAVE-REQUEST",
+      "status": "PUBLISHED",
+      "effective": "2026-01-01",
+      "retire": "2027-01-01",
+      "region": "IN",
+      "audience": [
+        "EMPLOYEE"
+      ],
+      "excerpt": "Use the legacy leave form."
+    },
+    {
+      "tenant": "ACME",
+      "id": "TRAIN-01",
+      "version": 1,
+      "section": "1.2",
+      "topic": "TRAINING",
+      "status": "PUBLISHED",
+      "effective": "2027-01-01",
+      "retire": "2028-01-01",
+      "region": "IN",
+      "audience": [
+        "EMPLOYEE"
+      ],
+      "excerpt": "Open the learning catalogue and select your assigned induction module. Contact Learning and Development for assignment corrections."
+    },
+    {
+      "tenant": "ACME",
+      "id": "HR-OPS",
+      "version": 1,
+      "section": "3.1",
+      "topic": "HR-CONTACT",
+      "status": "PUBLISHED",
+      "effective": "2027-01-01",
+      "retire": "2028-01-01",
+      "region": "IN",
+      "audience": [
+        "EMPLOYEE"
+      ],
+      "excerpt": "Open an HR service request using the employee portal. Do not include sensitive documents in the request description."
+    },
+    {
+      "tenant": "ACME",
+      "id": "HR-PRIVATE",
+      "version": 1,
+      "section": "2",
+      "topic": "LEAVE-REQUEST",
+      "status": "PUBLISHED",
+      "effective": "2027-01-01",
+      "retire": "2028-01-01",
+      "region": "IN",
+      "audience": [
+        "HR"
+      ],
+      "excerpt": "RESTRICTED SAMPLE INTERNAL CONTENT."
+    },
+    {
+      "tenant": "OTHER",
+      "id": "LEAVE-01",
+      "version": 2,
+      "section": "2.1",
+      "topic": "LEAVE-REQUEST",
+      "status": "PUBLISHED",
+      "effective": "2027-01-01",
+      "retire": "2028-01-01",
+      "region": "IN",
+      "audience": [
+        "EMPLOYEE"
+      ],
+      "excerpt": "OTHER TENANT SAMPLE CONTENT."
+    }
+  ],
+  "mock_model": {
+    "citations": [
+      "LEAVE-01:v2:2.1"
+    ]
+  }
+}

@@ -1,0 +1,110 @@
+PASS inactive graph
+PASS baseline sequence and budget
+PASS shared prerequisite scheduled once
+PASS scope and source versions
+PASS restricted and retired not included
+PASS 120 minutes defers viz without partial scheduling
+PASS 30 minutes defers both whole branches
+PASS learner ordering honored
+PASS verified foundation skips prerequisite
+PASS old completion version does not skip current course
+PASS verified target already completed
+PASS goal already planned as dependency
+PASS unsupported goal defers
+PASS ambiguous current topic defers
+PASS inaccessible prerequisite defers both
+PASS dependency cycle defers
+PASS retirement date exclusive
+PASS effective date inclusive
+PASS future target excluded
+PASS inactive session
+PASS session expiry
+PASS wrong role
+PASS tenant mismatch
+PASS other employee subject
+PASS injected employment score rejected
+PASS empty goals
+PASS duplicate goals
+PASS invalid budget
+PASS preference withdrawn
+PASS preference wrong purpose
+PASS preference expiry
+PASS learning record wrong employee
+PASS unverified completion marker
+PASS future receipt
+PASS duplicate receipt
+PASS malformed catalog
+PASS invalid minutes
+PASS invalid dates
+PASS duplicate prerequisite
+PASS duplicate current course id
+PASS model invented ID
+PASS model wrong order
+PASS model omitted dependency
+PASS model restricted course
+PASS model invented evaluation
+PASS model absent
+46 tests passed. No enrollment, model API call, HR decision or external write.
+{
+  "status": "ROADMAP_DRAFT",
+  "reason": null,
+  "roadmap": {
+    "plan_id": "PLAN-318",
+    "courses": [
+      {
+        "course_id": "DATA-101",
+        "course_version": 1,
+        "title": "Data foundations",
+        "topic": "DATA-BASICS",
+        "minutes": 45,
+        "prerequisites": [],
+        "source": "CURRENT_APPROVED_CATALOG"
+      },
+      {
+        "course_id": "AUTO-201",
+        "course_version": 1,
+        "title": "Workflow automation",
+        "topic": "AUTOMATION",
+        "minutes": 75,
+        "prerequisites": [
+          "DATA-101"
+        ],
+        "source": "CURRENT_APPROVED_CATALOG"
+      },
+      {
+        "course_id": "VIZ-201",
+        "course_version": 1,
+        "title": "Visual reporting",
+        "topic": "DATA-VIZ",
+        "minutes": 60,
+        "prerequisites": [
+          "DATA-101"
+        ],
+        "source": "CURRENT_APPROVED_CATALOG"
+      }
+    ],
+    "planned_minutes": 180,
+    "budget_minutes": 180,
+    "remaining_minutes": 0,
+    "goal_status": [
+      {
+        "goal": "AUTOMATION",
+        "course_id": "AUTO-201",
+        "source": "PLANNED"
+      },
+      {
+        "goal": "DATA-VIZ",
+        "course_id": "VIZ-201",
+        "source": "PLANNED"
+      }
+    ],
+    "deferred": [],
+    "preference_version": 1,
+    "learning_record_version": 1
+  },
+  "disclaimer": "Optional learning suggestions only. Review with your learning support team.",
+  "api_called": false,
+  "enrolled": false,
+  "external_write_permitted": false,
+  "employment_decision": null
+}

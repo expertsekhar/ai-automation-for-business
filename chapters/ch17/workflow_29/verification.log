@@ -1,0 +1,105 @@
+PASS inactive graph
+PASS draft created
+PASS profile contains only scoped reference and date
+PASS five draft tasks in deterministic order
+PASS relative dates
+PASS source versions attached
+PASS tenant mismatch
+PASS invalid employee
+PASS invalid leap day
+PASS past start
+PASS far future
+PASS approval revoked
+PASS approval tenant mismatch
+PASS approval wrong journey
+PASS approval wrong employee
+PASS approval wrong revision
+PASS approval wrong start
+PASS approval wrong template
+PASS approval expiry equal now
+PASS unverified documents
+PASS wrong document scope
+PASS stale document status
+PASS template draft
+PASS template version mismatch
+PASS template empty
+PASS invalid owner
+PASS duplicate task
+PASS missing dependency
+PASS self dependency
+PASS dependency later than consumer
+PASS same-day cycle
+PASS overdue draft task
+PASS exact replay
+PASS changed same revision
+PASS recheck authority before replay
+PASS next revision preserves previous
+PASS skip revision
+PASS duplicate stored revision
+PASS different employee for existing journey
+PASS malformed state
+40 tests passed. No HRIS write, provision, training assignment or message.
+{
+  "tenant": "ACME",
+  "journey_id": "JRN-301",
+  "employee_id": "EMP-301",
+  "revision": 1,
+  "start_date": "2027-02-01",
+  "template_id": "NEW-START",
+  "template_version": 3,
+  "approval_id": "HR-2027",
+  "approval_version": 1,
+  "evidence_id": "DOC-301",
+  "evidence_version": 1,
+  "profile": {
+    "employee_id": "EMP-301",
+    "start_date": "2027-02-01",
+    "status": "PROFILE_DRAFT_ONLY"
+  },
+  "tasks": [
+    {
+      "task_id": "PROFILE",
+      "owner_queue": "HR",
+      "due_date": "2027-01-27",
+      "depends_on": [],
+      "status": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "task_id": "IT-REQUEST",
+      "owner_queue": "IT",
+      "due_date": "2027-01-29",
+      "depends_on": [
+        "PROFILE"
+      ],
+      "status": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "task_id": "WELCOME",
+      "owner_queue": "MANAGER",
+      "due_date": "2027-02-01",
+      "depends_on": [],
+      "status": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "task_id": "TRAINING",
+      "owner_queue": "LND",
+      "due_date": "2027-02-03",
+      "depends_on": [
+        "WELCOME"
+      ],
+      "status": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "task_id": "CHECKIN",
+      "owner_queue": "HR",
+      "due_date": "2027-02-08",
+      "depends_on": [
+        "TRAINING"
+      ],
+      "status": "DRAFT_REVIEW_REQUIRED"
+    }
+  ],
+  "status": "REVIEW_REQUIRED",
+  "provisioned": false,
+  "notified": false
+}

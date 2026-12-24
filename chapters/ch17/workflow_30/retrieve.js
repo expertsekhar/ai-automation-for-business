@@ -1,0 +1,12 @@
+if(s.status!=="PENDING")return emit();
+const hold=r=>{s.status="HOLD";s.reason=r;return emit();};
+const t=s.trusted,a=t.session,today=t.as_of.slice(0,10);
+if(!Array.isArray(s.policy_catalog)||s.policy_catalog.length>100)return hold("catalog_invalid");
+const applicable=s.policy_catalog.filter(p=>obj(p)&&p.tenant===t.tenant&&p.region===a.region&&Array.isArray(p.audience)&&p.audience.includes(a.role)&&p.topic===s.topic&&p.status==="PUBLISHED");
+if(applicable.some(p=>!id(p.id)||!integer(p.version)||typeof p.section!=="string"||!/^\d+(\.\d+)*$/.test(p.section)||!date(p.effective)||!date(p.retire)||p.effective>=p.retire||typeof p.excerpt!=="string"||p.excerpt.length<1||p.excerpt.length>500))return hold("catalog_invalid");
+const live=applicable.filter(p=>p.effective<=today&&today<p.retire);
+if(!live.length)return hold("no_current_authorized_policy");
+if(live.length!==1)return hold("ambiguous_policy_contact_hr");
+s.allowed=live.map(p=>({citation:p.id+":v"+p.version+":"+p.section,excerpt:p.excerpt,effective:p.effective,retire:p.retire}));
+s.model_input={instruction:"Select the citation ID from the supplied applicable policy. Never generate policy text. Return only a citations array.",topic:s.topic,excerpts:s.allowed.map(p=>({citation:p.citation,excerpt:p.excerpt}))};
+return emit();

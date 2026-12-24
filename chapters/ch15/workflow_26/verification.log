@@ -1,0 +1,68 @@
+PASS inactive graph
+PASS report created
+PASS overall sentiment counts
+PASS thresholded themes
+PASS review count
+PASS report excludes raw feedback
+PASS explicit negation held from classification
+PASS unknown words flagged
+PASS mixed stays mixed
+PASS multi-theme review
+PASS case-insensitive
+PASS wrong request tenant
+PASS wrong purpose
+PASS invalid threshold configuration
+PASS stale window
+PASS bad date
+PASS wrong tenant record
+PASS other brand record
+PASS wrong batch version
+PASS outside window
+PASS unauthorized source
+PASS permission denied
+PASS other language
+PASS duplicate feedback
+PASS blank text
+PASS URL or non-template punctuation
+PASS overlong text
+PASS small overall sample
+PASS exact aggregate replay
+PASS revoke record before replay
+PASS changed aggregation same revision
+PASS same aggregate same version replay limitation
+PASS valid next revision
+PASS skipped revision
+PASS duplicate state
+PASS first revision not 1
+36 local scenarios passed; no live model, feedback source or targeting.
+{
+  "key": "ACME:F-801:1",
+  "tenant": "ACME",
+  "brand_id": "B-1",
+  "report_id": "F-801",
+  "revision": 1,
+  "batch_id": "FB-801",
+  "batch_version": 1,
+  "start": "2027-01-15",
+  "end_exclusive": "2027-01-17",
+  "as_of": "2027-01-17",
+  "policy": "SENTIMENT-1",
+  "sample_count": 8,
+  "sentiments": {
+    "POSITIVE": 2,
+    "NEGATIVE": 3,
+    "NEUTRAL": 1,
+    "MIXED": 1,
+    "UNCLASSIFIED": 1
+  },
+  "themes": [
+    {
+      "theme": "SETUP",
+      "count": 3
+    }
+  ],
+  "suppressed_theme_records": 5,
+  "review_count": 2,
+  "status": "REVIEW_REQUIRED",
+  "external_action": false
+}

@@ -1,0 +1,119 @@
+{
+  "name": "W25 Marketing Performance Dashboard (Sandbox)",
+  "nodes": [
+    {
+      "parameters": {},
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "91538116-d165-58e2-8960-cbf8510ccb75"
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{json:{\n  \"trusted\": {\n    \"tenant\": \"ACME\",\n    \"as_of\": \"2027-01-17\",\n    \"policy\": \"METRICS-1\",\n    \"currency\": \"USD\",\n    \"attribution\": \"LAST_CLICK_DEMO\",\n    \"conversion\": \"QUALIFIED_ACTION\",\n    \"source\": \"VERIFIED_EXPORT\"\n  },\n  \"request\": {\n    \"tenant\": \"ACME\",\n    \"report_id\": \"R-701\",\n    \"revision\": 1,\n    \"start\": \"2027-01-15\",\n    \"end_exclusive\": \"2027-01-17\",\n    \"snapshot_id\": \"SN-701\",\n    \"snapshot_version\": 1,\n    \"campaign_id\": \"CAM-701\"\n  },\n  \"expected_channels\": [\n    \"SEARCH\",\n    \"SOCIAL\"\n  ],\n  \"rows\": [\n    {\n      \"tenant\": \"ACME\",\n      \"campaign_id\": \"CAM-701\",\n      \"snapshot_id\": \"SN-701\",\n      \"snapshot_version\": 1,\n      \"date\": \"2027-01-15\",\n      \"channel\": \"SEARCH\",\n      \"currency\": \"USD\",\n      \"attribution\": \"LAST_CLICK_DEMO\",\n      \"conversion\": \"QUALIFIED_ACTION\",\n      \"source\": \"VERIFIED_EXPORT\",\n      \"impressions\": 10000,\n      \"clicks\": 500,\n      \"conversions\": 25,\n      \"spend_minor\": 100000,\n      \"value_minor\": 300000\n    },\n    {\n      \"tenant\": \"ACME\",\n      \"campaign_id\": \"CAM-701\",\n      \"snapshot_id\": \"SN-701\",\n      \"snapshot_version\": 1,\n      \"date\": \"2027-01-16\",\n      \"channel\": \"SEARCH\",\n      \"currency\": \"USD\",\n      \"attribution\": \"LAST_CLICK_DEMO\",\n      \"conversion\": \"QUALIFIED_ACTION\",\n      \"source\": \"VERIFIED_EXPORT\",\n      \"impressions\": 8000,\n      \"clicks\": 320,\n      \"conversions\": 16,\n      \"spend_minor\": 64000,\n      \"value_minor\": 192000\n    },\n    {\n      \"tenant\": \"ACME\",\n      \"campaign_id\": \"CAM-701\",\n      \"snapshot_id\": \"SN-701\",\n      \"snapshot_version\": 1,\n      \"date\": \"2027-01-15\",\n      \"channel\": \"SOCIAL\",\n      \"currency\": \"USD\",\n      \"attribution\": \"LAST_CLICK_DEMO\",\n      \"conversion\": \"QUALIFIED_ACTION\",\n      \"source\": \"VERIFIED_EXPORT\",\n      \"impressions\": 5000,\n      \"clicks\": 100,\n      \"conversions\": 5,\n      \"spend_minor\": 20000,\n      \"value_minor\": 60000\n    },\n    {\n      \"tenant\": \"ACME\",\n      \"campaign_id\": \"CAM-701\",\n      \"snapshot_id\": \"SN-701\",\n      \"snapshot_version\": 1,\n      \"date\": \"2027-01-16\",\n      \"channel\": \"SOCIAL\",\n      \"currency\": \"USD\",\n      \"attribution\": \"LAST_CLICK_DEMO\",\n      \"conversion\": \"QUALIFIED_ACTION\",\n      \"source\": \"VERIFIED_EXPORT\",\n      \"impressions\": 4000,\n      \"clicks\": 120,\n      \"conversions\": 6,\n      \"spend_minor\": 24000,\n      \"value_minor\": 72000\n    }\n  ],\n  \"state\": {\n    \"reports\": []\n  }\n}}];"
+      },
+      "name": "Seed Synthetic Fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ],
+      "id": "b6e7b759-831a-5850-b5c3-2ae82da9f5a5"
+    },
+    {
+      "parameters": {
+        "jsCode": "const s=JSON.parse(JSON.stringify($input.first().json));\nconst done=()=>[{json:s}];\nconst hold=r=>{s.status=\"HOLD\";s.reason=r;};\nconst id=x=>typeof x===\"string\"&&/^[A-Za-z0-9_-]{1,60}$/.test(x);\nconst version=x=>Number.isSafeInteger(x)&&x>0&&x<=100000;\nconst date=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x;\nconst utc=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().replace(\".000Z\",\"Z\")===x;\nconst day=(a,b)=>(Date.parse(a)-Date.parse(b))/86400000;\nconst text=(x,n)=>typeof x===\"string\"&&x.length>=1&&x.length<=n&&/^[A-Za-z0-9][A-Za-z0-9 ,.!?;()'-]*$/.test(x);\n\ns.status=\"VALIDATED\";s.reason=null;s.report=null;s.external_write_permitted=false;s.budget_change_permitted=false;\nconst t=s.trusted??{},r=s.request??{},chs=s.expected_channels,rows=s.rows;\nconst bounded=x=>Number.isSafeInteger(x)&&x>=0&&x<=100000000;\nif(!id(t.tenant)||!date(t.as_of)||t.policy!==\"METRICS-1\"||t.currency!==\"USD\"||t.attribution!==\"LAST_CLICK_DEMO\"||t.conversion!==\"QUALIFIED_ACTION\"||t.source!==\"VERIFIED_EXPORT\"||r.tenant!==t.tenant||!id(r.report_id)||!version(r.revision)||!id(r.snapshot_id)||!version(r.snapshot_version)||!id(r.campaign_id)||!date(r.start)||!date(r.end_exclusive)||day(r.end_exclusive,r.start)<1||day(r.end_exclusive,r.start)>31||day(t.as_of,r.end_exclusive)<0||day(t.as_of,r.end_exclusive)>7||!Array.isArray(chs)||chs.slice().sort().join(\",\")!==\"SEARCH,SOCIAL\"||!Array.isArray(rows)||!Array.isArray(s.state?.reports)){hold(\"invalid_scope_or_window\");return done();}\nconst seen=new Set();\nfor(const x of rows){\n if(x.tenant!==t.tenant||x.campaign_id!==r.campaign_id||x.snapshot_id!==r.snapshot_id||x.snapshot_version!==r.snapshot_version||!date(x.date)||day(x.date,r.start)<0||day(r.end_exclusive,x.date)<=0||!chs.includes(x.channel)||x.currency!==t.currency||x.attribution!==t.attribution||x.conversion!==t.conversion||x.source!==t.source){hold(\"row_scope_or_dimension\");return done();}\n if(![\"impressions\",\"clicks\",\"conversions\",\"spend_minor\",\"value_minor\"].every(k=>bounded(x[k]))||x.clicks>x.impressions||x.conversions>x.clicks||(!x.conversions&&x.value_minor)){hold(\"invalid_metric\");return done();}\n const k=x.date+\":\"+x.channel;if(seen.has(k)){hold(\"duplicate_grain\");return done();}seen.add(k);\n}\nif(seen.size!==day(r.end_exclusive,r.start)*chs.length){hold(\"incomplete_snapshot\");return done();}\nreturn done();\n"
+      },
+      "name": "Validate Snapshot",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ],
+      "id": "987a44ab-993c-582a-8a49-90b26563468b"
+    },
+    {
+      "parameters": {
+        "jsCode": "const s=JSON.parse(JSON.stringify($input.first().json));\nconst done=()=>[{json:s}];\nconst hold=r=>{s.status=\"HOLD\";s.reason=r;};\nconst id=x=>typeof x===\"string\"&&/^[A-Za-z0-9_-]{1,60}$/.test(x);\nconst version=x=>Number.isSafeInteger(x)&&x>0&&x<=100000;\nconst date=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x;\nconst utc=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().replace(\".000Z\",\"Z\")===x;\nconst day=(a,b)=>(Date.parse(a)-Date.parse(b))/86400000;\nconst text=(x,n)=>typeof x===\"string\"&&x.length>=1&&x.length<=n&&/^[A-Za-z0-9][A-Za-z0-9 ,.!?;()'-]*$/.test(x);\n\nif(s.status!==\"VALIDATED\")return done();\nconst t=s.trusted,r=s.request,metrics=[\"impressions\",\"clicks\",\"conversions\",\"spend_minor\",\"value_minor\"];\nconst round=(a,b,scale)=>b===0?null:Number((BigInt(a)*BigInt(scale)*2n+BigInt(b))/(2n*BigInt(b)));\nconst group=rows=>{\n const a={};for(const k of metrics)a[k]=rows.reduce((sum,x)=>sum+x[k],0);\n // CTR/CVR in integer basis points; CPC/CPA rounded to cents; ROAS hundredths.\n return {...a,ctr_bps:round(a.clicks,a.impressions,10000),cvr_bps:round(a.conversions,a.clicks,10000),cpc_minor:round(a.spend_minor,a.clicks,1),cpa_minor:round(a.spend_minor,a.conversions,1),roas_hundredths:round(a.value_minor,a.spend_minor,100)};\n};\nconst channels=s.expected_channels.slice().sort().map(channel=>({channel,...group(s.rows.filter(x=>x.channel===channel))}));\nconst alerts=channels.flatMap(x=>[...(x.ctr_bps!==null&&x.ctr_bps<300?[{channel:x.channel,reason:\"CTR_BELOW_3_PERCENT\"}]:[]),...(x.cpa_minor!==null&&x.cpa_minor>4500?[{channel:x.channel,reason:\"CPA_ABOVE_45_USD\"}]:[]),...(x.ctr_bps===null||x.cpa_minor===null?[{channel:x.channel,reason:\"MISSING_DENOMINATOR\"}]:[])]);\ns.proposed={key:[t.tenant,r.report_id,r.revision].join(\":\"),tenant:t.tenant,report_id:r.report_id,revision:r.revision,campaign_id:r.campaign_id,snapshot_id:r.snapshot_id,snapshot_version:r.snapshot_version,start:r.start,end_exclusive:r.end_exclusive,as_of:t.as_of,currency:t.currency,attribution:t.attribution,conversion:t.conversion,policy:t.policy,input_rows:s.rows.slice().sort((a,b)=>a.date.localeCompare(b.date)||a.channel.localeCompare(b.channel)).map(x=>({date:x.date,channel:x.channel,...Object.fromEntries(metrics.map(k=>[k,x[k]]))})),totals:group(s.rows),channels,alerts,status:\"REVIEW_REQUIRED\",budget_changed:false};\ns.status=\"AGGREGATED\";return done();\n"
+      },
+      "name": "Calculate KPIs",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        780,
+        0
+      ],
+      "id": "5016da08-1dfd-505d-814e-ada769cb373c"
+    },
+    {
+      "parameters": {
+        "jsCode": "const s=JSON.parse(JSON.stringify($input.first().json));\nconst done=()=>[{json:s}];\nconst hold=r=>{s.status=\"HOLD\";s.reason=r;};\nconst id=x=>typeof x===\"string\"&&/^[A-Za-z0-9_-]{1,60}$/.test(x);\nconst version=x=>Number.isSafeInteger(x)&&x>0&&x<=100000;\nconst date=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x;\nconst utc=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().replace(\".000Z\",\"Z\")===x;\nconst day=(a,b)=>(Date.parse(a)-Date.parse(b))/86400000;\nconst text=(x,n)=>typeof x===\"string\"&&x.length>=1&&x.length<=n&&/^[A-Za-z0-9][A-Za-z0-9 ,.!?;()'-]*$/.test(x);\n\nif(s.status!==\"AGGREGATED\")return done();const d=s.proposed;delete s.proposed;\nconst a=s.state.reports.filter(x=>x.tenant===d.tenant&&x.report_id===d.report_id),prior=a.filter(x=>x.revision===d.revision);\nif(prior.length>1){hold(\"duplicate_state\");return done();}\nif(prior.length===1){if(JSON.stringify(prior[0])!==JSON.stringify(d)){hold(\"revision_conflict\");return done();}s.status=\"REPLAY\";return done();}\nif(a.some(x=>x.campaign_id!==d.campaign_id||x.start!==d.start||x.end_exclusive!==d.end_exclusive||x.snapshot_version>d.snapshot_version)){hold(\"report_scope_conflict\");return done();}\nif(d.revision!==a.reduce((m,x)=>Math.max(m,x.revision),0)+1){hold(\"revision_sequence\");return done();}\ns.state.reports.push(d);s.report=d;s.status=\"SIMULATED_DASHBOARD\";return done();\n"
+      },
+      "name": "Simulate Dashboard Revision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1040,
+        0
+      ],
+      "id": "787ab1bb-89b8-544b-a422-4f55e213fc74"
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Seed Synthetic Fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Seed Synthetic Fixture": {
+      "main": [
+        [
+          {
+            "node": "Validate Snapshot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Snapshot": {
+      "main": [
+        [
+          {
+            "node": "Calculate KPIs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculate KPIs": {
+      "main": [
+        [
+          {
+            "node": "Simulate Dashboard Revision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

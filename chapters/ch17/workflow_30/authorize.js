@@ -1,0 +1,10 @@
+s.status="PENDING";s.reason=null;s.topic=null;s.allowed=[];s.external_write_permitted=false;
+const hold=r=>{s.status="HOLD";s.reason=r;return emit();};
+const t=s.trusted,r=s.request,a=t?.session;
+if(!obj(t)||!id(t.tenant)||!iso(t.as_of)||!obj(a)||a.tenant!==t.tenant||!id(a.subject_id)||a.role!=="EMPLOYEE"||!id(a.region)||a.active!==true||!iso(a.expires)||a.expires<=t.as_of)return hold("session_invalid");
+if(!obj(r)||r.tenant!==t.tenant||typeof r.question!=="string"||r.question.length>160)return hold("invalid_request");
+const q=r.question.trim().toLowerCase().replace(/\s+/g," ").replace(/\?$/,"");
+const intents=new Map([["how do i request annual leave","LEAVE-REQUEST"],["where do i submit leave","LEAVE-REQUEST"],["where is my induction training","TRAINING"],["how do i contact hr","HR-CONTACT"]]);
+if(!intents.has(q))return hold("unsupported_question_contact_hr");
+s.topic=intents.get(q);
+return emit();
