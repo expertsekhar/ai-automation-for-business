@@ -1,0 +1,170 @@
+{
+  "complete": true,
+  "request": {
+    "run_id": "R-014",
+    "tenant": "ACME",
+    "role": "EMPLOYEE",
+    "as_of": "2027-01-12",
+    "query": "TRV-101 travel expense claim deadline",
+    "top_k": 3
+  },
+  "documents": [
+    {
+      "doc_id": "TRV-101",
+      "version": 2,
+      "title": "Travel reimbursement policy",
+      "tenant": "ACME",
+      "roles": [
+        "EMPLOYEE"
+      ],
+      "effective_from": "2027-01-01",
+      "effective_to": "2027-02-01",
+      "status": "PUBLISHED",
+      "sections": [
+        {
+          "section_id": "S01",
+          "heading": "Claim deadline",
+          "text": "Travel reimbursement claims must be submitted within 30 days of return."
+        },
+        {
+          "section_id": "S02",
+          "heading": "Receipts",
+          "text": "Travel reimbursement requires itemized receipts."
+        }
+      ]
+    },
+    {
+      "doc_id": "TRV-101",
+      "version": 1,
+      "title": "Travel reimbursement legacy",
+      "tenant": "ACME",
+      "roles": [
+        "EMPLOYEE"
+      ],
+      "effective_from": "2026-01-01",
+      "effective_to": "2027-01-01",
+      "status": "PUBLISHED",
+      "sections": [
+        {
+          "section_id": "S01",
+          "heading": "Claim deadline",
+          "text": "Travel reimbursement claims must be submitted within 60 days."
+        }
+      ]
+    },
+    {
+      "doc_id": "TRV-101",
+      "version": 3,
+      "title": "Travel reimbursement future",
+      "tenant": "ACME",
+      "roles": [
+        "EMPLOYEE"
+      ],
+      "effective_from": "2027-02-01",
+      "effective_to": null,
+      "status": "PUBLISHED",
+      "sections": [
+        {
+          "section_id": "S01",
+          "heading": "Claim deadline",
+          "text": "Travel reimbursement claims must be submitted within 45 days."
+        }
+      ]
+    },
+    {
+      "doc_id": "IT-202",
+      "version": 1,
+      "title": "Equipment return procedure",
+      "tenant": "ACME",
+      "roles": [
+        "EMPLOYEE"
+      ],
+      "effective_from": "2027-01-01",
+      "effective_to": null,
+      "status": "PUBLISHED",
+      "sections": [
+        {
+          "section_id": "S01",
+          "heading": "Return deadline",
+          "text": "Return assigned equipment within five business days after offboarding."
+        }
+      ]
+    },
+    {
+      "doc_id": "HR-303",
+      "version": 1,
+      "title": "Remote work policy",
+      "tenant": "ACME",
+      "roles": [
+        "EMPLOYEE"
+      ],
+      "effective_from": "2027-01-01",
+      "effective_to": null,
+      "status": "PUBLISHED",
+      "sections": [
+        {
+          "section_id": "S01",
+          "heading": "Request deadline",
+          "text": "Submit remote work requests to your manager before the requested day."
+        }
+      ]
+    },
+    {
+      "doc_id": "FIN-401",
+      "version": 1,
+      "title": "Restricted reimbursement controls",
+      "tenant": "ACME",
+      "roles": [
+        "FINANCE"
+      ],
+      "effective_from": "2027-01-01",
+      "effective_to": null,
+      "status": "PUBLISHED",
+      "sections": [
+        {
+          "section_id": "S01",
+          "heading": "Claim deadline",
+          "text": "Travel reimbursement exceptions require internal finance approval."
+        }
+      ]
+    },
+    {
+      "doc_id": "TRV-707",
+      "version": 1,
+      "title": "External tenant travel policy",
+      "tenant": "OTHER",
+      "roles": [
+        "EMPLOYEE"
+      ],
+      "effective_from": "2027-01-01",
+      "effective_to": null,
+      "status": "PUBLISHED",
+      "sections": [
+        {
+          "section_id": "S01",
+          "heading": "Claim deadline",
+          "text": "Travel reimbursement claims require another tenant approval."
+        }
+      ]
+    },
+    {
+      "doc_id": "TRV-909",
+      "version": 1,
+      "title": "Draft travel reimbursement changes",
+      "tenant": "ACME",
+      "roles": [
+        "EMPLOYEE"
+      ],
+      "effective_from": "2027-01-01",
+      "effective_to": null,
+      "status": "DRAFT",
+      "sections": [
+        {
+          "section_id": "S01",
+          "heading": "Claim deadline",
+          "text": "Travel reimbursement claims have no deadline."
+        }
+      ]
+    }
+  ]
+}

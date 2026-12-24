@@ -1,0 +1,143 @@
+{
+  "name": "W16 Multi Agent Business Proposal (Sandbox)",
+  "nodes": [
+    {
+      "parameters": {},
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "a7a7a1e7-c06b-52ea-bb46-30dbfa4156e6"
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{json:{\n  \"request\": {\n    \"id\": \"PROP-001\",\n    \"tenant\": \"ACME\",\n    \"client\": \"Fictional client\",\n    \"currency\": \"INR\",\n    \"max_total_minor\": 20000000,\n    \"max_delivery_days\": 30,\n    \"budget_units\": 6,\n    \"lines\": [\n      {\n        \"sku\": \"DISC\",\n        \"qty\": 1\n      },\n      {\n        \"sku\": \"AUTO\",\n        \"qty\": 2\n      }\n    ]\n  },\n  \"catalog\": [\n    {\n      \"id\": \"SVC-D1\",\n      \"sku\": \"DISC\",\n      \"tenant\": \"ACME\",\n      \"status\": \"APPROVED\",\n      \"description\": \"Process discovery workshop\",\n      \"days\": 5\n    },\n    {\n      \"id\": \"SVC-A1\",\n      \"sku\": \"AUTO\",\n      \"tenant\": \"ACME\",\n      \"status\": \"APPROVED\",\n      \"description\": \"Automation implementation unit\",\n      \"days\": 10\n    },\n    {\n      \"id\": \"SVC-A2\",\n      \"sku\": \"AUTO\",\n      \"tenant\": \"ACME\",\n      \"status\": \"DRAFT\",\n      \"description\": \"Unlimited automation\",\n      \"days\": 1\n    },\n    {\n      \"id\": \"SVC-X1\",\n      \"sku\": \"AUTO\",\n      \"tenant\": \"OTHER\",\n      \"status\": \"APPROVED\",\n      \"description\": \"Unrelated service\",\n      \"days\": 1\n    }\n  ],\n  \"prices\": [\n    {\n      \"id\": \"PRICE-D1\",\n      \"sku\": \"DISC\",\n      \"tenant\": \"ACME\",\n      \"status\": \"APPROVED\",\n      \"currency\": \"INR\",\n      \"unit_minor\": 4000000\n    },\n    {\n      \"id\": \"PRICE-A1\",\n      \"sku\": \"AUTO\",\n      \"tenant\": \"ACME\",\n      \"status\": \"APPROVED\",\n      \"currency\": \"INR\",\n      \"unit_minor\": 6000000\n    },\n    {\n      \"id\": \"PRICE-A2\",\n      \"sku\": \"AUTO\",\n      \"tenant\": \"ACME\",\n      \"status\": \"DRAFT\",\n      \"currency\": \"INR\",\n      \"unit_minor\": 100000\n    },\n    {\n      \"id\": \"PRICE-X1\",\n      \"sku\": \"AUTO\",\n      \"tenant\": \"OTHER\",\n      \"status\": \"APPROVED\",\n      \"currency\": \"INR\",\n      \"unit_minor\": 1\n    }\n  ]\n}}];"
+      },
+      "name": "Seed Synthetic Request",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ],
+      "id": "374ca4a0-0b9a-5d7c-b465-70341833f8a0"
+    },
+    {
+      "parameters": {
+        "jsCode": "const s=JSON.parse(JSON.stringify($input.first().json));\nconst done=()=>[{json:s}];\nfunction fail(reason){s.hold=reason;s.status=\"HOLD\";s.send_permitted=false;}\nfunction nonneg(n){return Number.isSafeInteger(n)&&n>=0;}\nfunction pos(n){return nonneg(n)&&n>0;}\nfunction charge(role,n){\n if(s.hold)return false;\n if(!nonneg(s.used)||!nonneg(n)||s.used+n>s.request.budget_units){fail(\"budget_exhausted\");return false;}\n s.used+=n;s.trace.push({role,units:n,used:s.used});return true;\n}\nfunction catalogFor(sku){\n return s.catalog.filter(c=>c.sku===sku&&c.tenant===s.request.tenant&&c.status===\"APPROVED\");\n}\nfunction priceFor(sku){\n return s.prices.filter(c=>c.sku===sku&&c.tenant===s.request.tenant&&c.status===\"APPROVED\"&&c.currency===s.request.currency);\n}\n\ns.used=0;s.trace=[];s.status=\"RUNNING\";s.hold=null;s.send_permitted=false;\nconst r=s.request;\nconst validRows=a=>Array.isArray(a)&&a.every(e=>e&&typeof e.id===\"string\"&&e.id.trim())&&new Set(a.map(e=>e.id)).size===a.length;\nif(!r||![\"id\",\"tenant\",\"client\",\"currency\"].every(k=>typeof r[k]===\"string\"&&r[k].trim())||\n !nonneg(r.budget_units)||!pos(r.max_delivery_days)||!nonneg(r.max_total_minor)||\n !Array.isArray(r.lines)||!r.lines.length||r.lines.length>20||\n r.lines.some(l=>!l||typeof l.sku!==\"string\"||!l.sku.trim()||!pos(l.qty)||l.qty>100)||\n new Set(r.lines.map(l=>l.sku)).size!==r.lines.length||!validRows(s.catalog)||!validRows(s.prices))fail(\"invalid_request_or_reference\");\nreturn done();\n"
+      },
+      "name": "Supervisor Intake",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ],
+      "id": "195b5a00-d0b2-5857-9089-9b2939c4b01e"
+    },
+    {
+      "parameters": {
+        "jsCode": "const s=JSON.parse(JSON.stringify($input.first().json));\nconst done=()=>[{json:s}];\nfunction fail(reason){s.hold=reason;s.status=\"HOLD\";s.send_permitted=false;}\nfunction nonneg(n){return Number.isSafeInteger(n)&&n>=0;}\nfunction pos(n){return nonneg(n)&&n>0;}\nfunction charge(role,n){\n if(s.hold)return false;\n if(!nonneg(s.used)||!nonneg(n)||s.used+n>s.request.budget_units){fail(\"budget_exhausted\");return false;}\n s.used+=n;s.trace.push({role,units:n,used:s.used});return true;\n}\nfunction catalogFor(sku){\n return s.catalog.filter(c=>c.sku===sku&&c.tenant===s.request.tenant&&c.status===\"APPROVED\");\n}\nfunction priceFor(sku){\n return s.prices.filter(c=>c.sku===sku&&c.tenant===s.request.tenant&&c.status===\"APPROVED\"&&c.currency===s.request.currency);\n}\n\nif(!charge(\"technical\",3))return done();\nlet lines=[],days=0;\nfor(const l of s.request.lines){\n const c=catalogFor(l.sku);\n if(c.length!==1||!pos(c[0].days)||typeof c[0].description!==\"string\"||!c[0].description.trim()){fail(\"catalog_missing_or_ambiguous:\"+l.sku);return done();}\n const total=c[0].days*l.qty;\n if(!pos(total)||!nonneg(days+total)){fail(\"delivery_overflow\");return done();}\n days+=total;lines.push({sku:l.sku,qty:l.qty,description:c[0].description,days:total,citation:c[0].id});\n}\ns.technical={lines,days,assumption:\"Serial delivery; subject to human scheduling review\"};\nreturn done();\n"
+      },
+      "name": "Technical Specialist",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        780,
+        0
+      ],
+      "id": "5bdc9ace-2bdc-5858-8cca-18614f462bdc"
+    },
+    {
+      "parameters": {
+        "jsCode": "const s=JSON.parse(JSON.stringify($input.first().json));\nconst done=()=>[{json:s}];\nfunction fail(reason){s.hold=reason;s.status=\"HOLD\";s.send_permitted=false;}\nfunction nonneg(n){return Number.isSafeInteger(n)&&n>=0;}\nfunction pos(n){return nonneg(n)&&n>0;}\nfunction charge(role,n){\n if(s.hold)return false;\n if(!nonneg(s.used)||!nonneg(n)||s.used+n>s.request.budget_units){fail(\"budget_exhausted\");return false;}\n s.used+=n;s.trace.push({role,units:n,used:s.used});return true;\n}\nfunction catalogFor(sku){\n return s.catalog.filter(c=>c.sku===sku&&c.tenant===s.request.tenant&&c.status===\"APPROVED\");\n}\nfunction priceFor(sku){\n return s.prices.filter(c=>c.sku===sku&&c.tenant===s.request.tenant&&c.status===\"APPROVED\"&&c.currency===s.request.currency);\n}\n\nif(!charge(\"commercial\",2))return done();\nlet lines=[],subtotal=0;\nfor(const l of s.request.lines){\n const p=priceFor(l.sku);\n if(p.length!==1||!nonneg(p[0].unit_minor)){fail(\"price_missing_or_ambiguous:\"+l.sku);return done();}\n const total=p[0].unit_minor*l.qty;\n if(!nonneg(total)||!nonneg(subtotal+total)){fail(\"price_overflow\");return done();}\n subtotal+=total;lines.push({sku:l.sku,qty:l.qty,unit_minor:p[0].unit_minor,total_minor:total,citation:p[0].id});\n}\ns.commercial={lines,subtotal_minor:subtotal,currency:s.request.currency,assumption:\"Excludes applicable taxes and travel\"};\nreturn done();\n"
+      },
+      "name": "Commercial Specialist",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1040,
+        0
+      ],
+      "id": "47111de0-5bf0-5678-8ed1-21609c72f6c3"
+    },
+    {
+      "parameters": {
+        "jsCode": "const s=JSON.parse(JSON.stringify($input.first().json));\nconst done=()=>[{json:s}];\nfunction fail(reason){s.hold=reason;s.status=\"HOLD\";s.send_permitted=false;}\nfunction nonneg(n){return Number.isSafeInteger(n)&&n>=0;}\nfunction pos(n){return nonneg(n)&&n>0;}\nfunction charge(role,n){\n if(s.hold)return false;\n if(!nonneg(s.used)||!nonneg(n)||s.used+n>s.request.budget_units){fail(\"budget_exhausted\");return false;}\n s.used+=n;s.trace.push({role,units:n,used:s.used});return true;\n}\nfunction catalogFor(sku){\n return s.catalog.filter(c=>c.sku===sku&&c.tenant===s.request.tenant&&c.status===\"APPROVED\");\n}\nfunction priceFor(sku){\n return s.prices.filter(c=>c.sku===sku&&c.tenant===s.request.tenant&&c.status===\"APPROVED\"&&c.currency===s.request.currency);\n}\n\nif(!charge(\"review\",1))return done();\nconst t=s.technical,c=s.commercial,r=s.request;\nif(!t||!c||!Array.isArray(t.lines)||!Array.isArray(c.lines)||t.lines.length!==r.lines.length||\n c.lines.length!==r.lines.length||c.currency!==r.currency||\n t.assumption!==\"Serial delivery; subject to human scheduling review\"||\n c.assumption!==\"Excludes applicable taxes and travel\"){fail(\"missing_or_invalid_draft\");return done();}\nlet days=0,total=0;\nfor(let i=0;i<r.lines.length;i++){\n const l=r.lines[i],a=t.lines[i],b=c.lines[i],cs=catalogFor(l.sku),ps=priceFor(l.sku);\n if(cs.length!==1||ps.length!==1||!pos(cs[0].days)||!nonneg(ps[0].unit_minor)||\n !a||!b||a.sku!==l.sku||b.sku!==l.sku||a.qty!==l.qty||b.qty!==l.qty||\n a.description!==cs[0].description||a.citation!==cs[0].id||a.days!==cs[0].days*l.qty||\n b.citation!==ps[0].id||b.unit_minor!==ps[0].unit_minor||b.total_minor!==ps[0].unit_minor*l.qty||\n !pos(a.days)||!nonneg(b.total_minor)||!nonneg(days+a.days)||!nonneg(total+b.total_minor)){\n fail(\"unsupported_or_mismatched_line:\"+l.sku);return done();}\n days+=a.days;total+=b.total_minor;\n}\nif(days!==t.days||total!==c.subtotal_minor){fail(\"aggregate_mismatch\");return done();}\nif(days>r.max_delivery_days){fail(\"delivery_cap_exceeded\");return done();}\nif(total>r.max_total_minor){fail(\"commercial_cap_exceeded\");return done();}\ns.status=\"READY_FOR_HUMAN_REVIEW\";\ns.proposal={id:r.id,client:r.client,scope:t.lines,schedule_days:days,\n pricing:c.lines,subtotal_minor:total,currency:c.currency,\n assumptions:[t.assumption,c.assumption],synthetic:true};\nreturn done();\n"
+      },
+      "name": "Independent Review",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1300,
+        0
+      ],
+      "id": "305d1fbe-03ad-5ab0-af80-56fa54ea059d"
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Seed Synthetic Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Seed Synthetic Request": {
+      "main": [
+        [
+          {
+            "node": "Supervisor Intake",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Supervisor Intake": {
+      "main": [
+        [
+          {
+            "node": "Technical Specialist",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Technical Specialist": {
+      "main": [
+        [
+          {
+            "node": "Commercial Specialist",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Commercial Specialist": {
+      "main": [
+        [
+          {
+            "node": "Independent Review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

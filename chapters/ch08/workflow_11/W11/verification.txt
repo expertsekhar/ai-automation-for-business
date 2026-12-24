@@ -1,0 +1,36 @@
+PASS baseline scoped brief and pending review
+PASS simulated approval no effect
+PASS simulated denial no effect
+PASS approval run mismatch
+PASS approval call mismatch
+PASS approval task mismatch
+PASS invalid decision
+PASS missing approval
+PASS extra approval property
+PASS incomplete
+PASS unknown principal
+PASS invalid date
+PASS invalid goal
+PASS invalid budget
+PASS invalid source collection
+PASS invalid time
+PASS array time
+PASS duplicate event
+PASS duplicate task
+PASS invalid task state
+PASS exceeded call budget
+PASS empty plan
+PASS extra call parameter
+PASS duplicate call ID
+PASS unknown tool
+PASS wrong day
+PASS extra scope parameter
+PASS foreign task
+PASS completed task
+PASS wrong plan order
+PASS duplicate tool
+PASS read-only two-call plan
+PASS empty authorized sources
+PASS source ordering independent
+PASS deterministic replay
+35 scenarios passed. Mocked n8n Code nodes only; no LLM, calendar, task service or actual approval/dispatch.

@@ -1,0 +1,66 @@
+PASS inactive manual graph
+PASS baseline ready for human review
+PASS demand facts and provenance
+PASS competitor facts and provenance
+PASS risk facts and provenance
+PASS budget trace
+PASS replay identical
+PASS reorder records stable
+PASS budget below first worker
+PASS budget blocks reviewer
+PASS budget blocks second worker
+PASS negative budget
+PASS bad date
+PASS duplicate citation id
+PASS missing tenant
+PASS wrong market
+PASS unknown tenant
+PASS only one origin
+PASS demand conflict
+PASS competitor conflict
+PASS risk conflict
+PASS draft excluded
+PASS foreign excluded
+PASS stale excluded
+PASS future excluded
+PASS negative metric excluded
+PASS tampered numeric claim
+PASS tampered citation
+PASS missing specialist
+PASS 90-day freshness boundary
+PASS 91-day freshness excluded
+31 local scenarios passed. No live n8n, model or API calls.
+{
+  "request_id": "MR-001",
+  "as_of": "2027-01-15",
+  "claims": [
+    {
+      "metric": "qualified_leads",
+      "status": "SUPPORTED",
+      "value": 120,
+      "citations": [
+        "D1",
+        "D2"
+      ]
+    },
+    {
+      "metric": "competitor_count",
+      "status": "SUPPORTED",
+      "value": 5,
+      "citations": [
+        "C1",
+        "C2"
+      ]
+    },
+    {
+      "metric": "onboarding_days",
+      "status": "SUPPORTED",
+      "value": 14,
+      "citations": [
+        "R1",
+        "R2"
+      ]
+    }
+  ],
+  "synthetic": true
+}

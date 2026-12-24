@@ -1,0 +1,30 @@
+PASS baseline briefing
+PASS missing risk
+PASS missing decision
+PASS absent certified sources
+PASS incomplete
+PASS invalid principal
+PASS invalid reference cap
+PASS invalid calendar date
+PASS invalid source
+PASS invalid meeting participants
+PASS duplicate meeting
+PASS foreign meeting
+PASS missing meeting
+PASS meeting before cutoff
+PASS invalid note category
+PASS invalid note date
+PASS duplicate source
+PASS extra candidate send field
+PASS candidate run mismatch
+PASS candidate meeting mismatch
+PASS duplicate candidate refs
+PASS foreign owner reference
+PASS foreign meeting reference
+PASS future reference
+PASS unknown reference
+PASS reference cap exceeded
+PASS empty selection
+PASS reverse source and candidate order
+PASS deterministic replay
+29 scenarios passed. Mocked n8n Code nodes only; no LLM, actual calendar, notes API or publication.

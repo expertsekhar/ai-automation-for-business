@@ -1,0 +1,26 @@
+PASS baseline counts
+PASS valid decision
+PASS D-002 invalid_vendor
+PASS D-003 total_mismatch
+PASS D-004 document_identity_conflict
+PASS D-005 confidence_review
+PASS incomplete batch
+PASS invalid batch size
+PASS oversized batch size
+PASS bad collection
+PASS invalid identity
+PASS nested payload
+PASS more than 1000 rows
+PASS unsupported currency
+PASS invalid invoice
+PASS negative amount
+PASS fractional amount
+PASS confidence out of range
+PASS zero total
+PASS duplicate business key across document IDs
+PASS business key collision with conflicted document
+PASS batch size one
+PASS empty certified batch
+PASS reverse order
+PASS deterministic replay
+25 scenarios passed. Embedded Code nodes tested with mocked n8n input; no live n8n or real documents.

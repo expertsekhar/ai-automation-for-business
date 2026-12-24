@@ -1,0 +1,30 @@
+PASS baseline summary
+PASS TX-001 confirmed_success
+PASS TX-002 confirmed_success
+PASS TX-003 attempt_limit
+PASS TX-004 permanent_failure
+PASS TX-005 unknown_effect
+PASS TX-006 attempt_limit
+PASS TX-007 not_authorized
+PASS TX-008 unknown_effect
+PASS backoff schedule
+PASS empty retry script
+PASS retry returns permanent failure
+PASS first retry succeeds
+PASS lower cap
+PASS prior attempts beyond cap
+PASS incomplete snapshot
+PASS invalid max attempts
+PASS unbounded max attempts
+PASS invalid delay
+PASS invalid collection
+PASS duplicate transaction
+PASS invalid state
+PASS invalid attempts
+PASS nonstrict authorization
+PASS invalid scripted outcome
+PASS invalid id
+PASS certified empty input
+PASS reverse ordering
+PASS deterministic replay
+29 scenarios passed. Synthetic simulation only; no actual retries, waits or transactions.

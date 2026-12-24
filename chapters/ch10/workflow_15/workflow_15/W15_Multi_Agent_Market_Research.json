@@ -1,0 +1,167 @@
+{
+  "name": "W15 Multi Agent Market Research (Sandbox)",
+  "nodes": [
+    {
+      "parameters": {},
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "07bb8098-c24a-5b7e-995c-0cac4ead7f32"
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{json:{\n  \"request\": {\n    \"id\": \"MR-001\",\n    \"tenant\": \"ACME\",\n    \"market\": \"Workflow automation\",\n    \"as_of\": \"2027-01-15\",\n    \"budget_units\": 7\n  },\n  \"evidence\": [\n    {\n      \"id\": \"D1\",\n      \"tenant\": \"ACME\",\n      \"market\": \"Workflow automation\",\n      \"status\": \"APPROVED\",\n      \"date\": \"2027-01-05\",\n      \"metric\": \"qualified_leads\",\n      \"value\": 120,\n      \"origin\": \"Survey A\"\n    },\n    {\n      \"id\": \"D2\",\n      \"tenant\": \"ACME\",\n      \"market\": \"Workflow automation\",\n      \"status\": \"APPROVED\",\n      \"date\": \"2027-01-06\",\n      \"metric\": \"qualified_leads\",\n      \"value\": 120,\n      \"origin\": \"CRM extract\"\n    },\n    {\n      \"id\": \"C1\",\n      \"tenant\": \"ACME\",\n      \"market\": \"Workflow automation\",\n      \"status\": \"APPROVED\",\n      \"date\": \"2027-01-03\",\n      \"metric\": \"competitor_count\",\n      \"value\": 5,\n      \"origin\": \"Directory A\"\n    },\n    {\n      \"id\": \"C2\",\n      \"tenant\": \"ACME\",\n      \"market\": \"Workflow automation\",\n      \"status\": \"APPROVED\",\n      \"date\": \"2027-01-04\",\n      \"metric\": \"competitor_count\",\n      \"value\": 5,\n      \"origin\": \"Industry review\"\n    },\n    {\n      \"id\": \"R1\",\n      \"tenant\": \"ACME\",\n      \"market\": \"Workflow automation\",\n      \"status\": \"APPROVED\",\n      \"date\": \"2027-01-02\",\n      \"metric\": \"onboarding_days\",\n      \"value\": 14,\n      \"origin\": \"Pilot A\"\n    },\n    {\n      \"id\": \"R2\",\n      \"tenant\": \"ACME\",\n      \"market\": \"Workflow automation\",\n      \"status\": \"APPROVED\",\n      \"date\": \"2027-01-07\",\n      \"metric\": \"onboarding_days\",\n      \"value\": 14,\n      \"origin\": \"Pilot B\"\n    },\n    {\n      \"id\": \"D3\",\n      \"tenant\": \"ACME\",\n      \"market\": \"Workflow automation\",\n      \"status\": \"DRAFT\",\n      \"date\": \"2027-01-10\",\n      \"metric\": \"qualified_leads\",\n      \"value\": 900,\n      \"origin\": \"Draft\"\n    },\n    {\n      \"id\": \"D4\",\n      \"tenant\": \"OTHER\",\n      \"market\": \"Workflow automation\",\n      \"status\": \"APPROVED\",\n      \"date\": \"2027-01-12\",\n      \"metric\": \"qualified_leads\",\n      \"value\": 800,\n      \"origin\": \"Foreign\"\n    },\n    {\n      \"id\": \"C3\",\n      \"tenant\": \"ACME\",\n      \"market\": \"Workflow automation\",\n      \"status\": \"APPROVED\",\n      \"date\": \"2026-09-01\",\n      \"metric\": \"competitor_count\",\n      \"value\": 12,\n      \"origin\": \"Old directory\"\n    },\n    {\n      \"id\": \"R3\",\n      \"tenant\": \"ACME\",\n      \"market\": \"Workflow automation\",\n      \"status\": \"APPROVED\",\n      \"date\": \"2027-02-01\",\n      \"metric\": \"onboarding_days\",\n      \"value\": 25,\n      \"origin\": \"Future\"\n    }\n  ]\n}}];"
+      },
+      "name": "Seed Synthetic Request",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ],
+      "id": "373d5dd4-1ff3-5831-8c9c-8b8a417af1b1"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Shared local teaching code. No external data, model or API calls.\nconst s = JSON.parse(JSON.stringify($input.first().json));\nconst done = () => [{json:s}];\nfunction fail(reason){s.hold=reason;s.status=\"HOLD\";s.publication_permitted=false;}\nfunction validInt(v){return Number.isSafeInteger(v)&&v>=0;}\nfunction validDate(v){\n  return typeof v===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(v)&&\n    Number.isFinite(Date.parse(v))&&new Date(v).toISOString().slice(0,10)===v;\n}\nfunction charge(role,n){\n  if(s.hold)return false;\n  if(!validInt(n)||!validInt(s.used)||s.used+n>s.request.budget_units){fail(\"budget_exhausted\");return false;}\n  s.used+=n;s.trace.push({role,units:n,used:s.used});return true;\n}\nfunction eligible(metric){\n  return s.evidence.filter(e=>e.metric===metric&&e.tenant===s.request.tenant&&\n    e.market===s.request.market&&e.status===\"APPROVED\"&&validDate(e.date)&&\n    e.date<=s.request.as_of&&(Date.parse(s.request.as_of)-Date.parse(e.date))/86400000<=90&&\n    validInt(e.value)&&typeof e.origin===\"string\"&&e.origin.trim())\n    .sort((a,b)=>a.id.localeCompare(b.id));\n}\nconst spec={demand:\"qualified_leads\",competitor:\"competitor_count\",risk:\"onboarding_days\"};\nfunction worker(role){\n  if(!charge(role,2))return;\n  const e=eligible(spec[role]), values=[...new Set(e.map(a=>a.value))];\n  const origins=[...new Set(e.map(a=>a.origin))];\n  const status=values.length>1?\"CONFLICT\":(values.length===1&&origins.length>=2?\"SUPPORTED\":\"INSUFFICIENT\");\n  s.results[role]={metric:spec[role],status,value:status===\"SUPPORTED\"?values[0]:null,citations:e.map(a=>a.id)};\n}\n\ns.used=0;s.trace=[];s.results={};s.status=\"RUNNING\";s.hold=null;s.publication_permitted=false;\nconst r=s.request;\nif(!r||typeof r.id!==\"string\"||!r.id.trim()||typeof r.tenant!==\"string\"||!r.tenant.trim()||\n   typeof r.market!==\"string\"||!r.market.trim()||!validDate(r.as_of)||!validInt(r.budget_units)||\n   !Array.isArray(s.evidence)||s.evidence.some(e=>!e||typeof e.id!==\"string\"||!e.id.trim())||\n   new Set(s.evidence.map(e=>e.id)).size!==s.evidence.length)fail(\"invalid_request_or_evidence\");\nreturn done();\n"
+      },
+      "name": "Supervisor Intake",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ],
+      "id": "929798e8-fc51-5907-a4b7-2299fed79929"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Shared local teaching code. No external data, model or API calls.\nconst s = JSON.parse(JSON.stringify($input.first().json));\nconst done = () => [{json:s}];\nfunction fail(reason){s.hold=reason;s.status=\"HOLD\";s.publication_permitted=false;}\nfunction validInt(v){return Number.isSafeInteger(v)&&v>=0;}\nfunction validDate(v){\n  return typeof v===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(v)&&\n    Number.isFinite(Date.parse(v))&&new Date(v).toISOString().slice(0,10)===v;\n}\nfunction charge(role,n){\n  if(s.hold)return false;\n  if(!validInt(n)||!validInt(s.used)||s.used+n>s.request.budget_units){fail(\"budget_exhausted\");return false;}\n  s.used+=n;s.trace.push({role,units:n,used:s.used});return true;\n}\nfunction eligible(metric){\n  return s.evidence.filter(e=>e.metric===metric&&e.tenant===s.request.tenant&&\n    e.market===s.request.market&&e.status===\"APPROVED\"&&validDate(e.date)&&\n    e.date<=s.request.as_of&&(Date.parse(s.request.as_of)-Date.parse(e.date))/86400000<=90&&\n    validInt(e.value)&&typeof e.origin===\"string\"&&e.origin.trim())\n    .sort((a,b)=>a.id.localeCompare(b.id));\n}\nconst spec={demand:\"qualified_leads\",competitor:\"competitor_count\",risk:\"onboarding_days\"};\nfunction worker(role){\n  if(!charge(role,2))return;\n  const e=eligible(spec[role]), values=[...new Set(e.map(a=>a.value))];\n  const origins=[...new Set(e.map(a=>a.origin))];\n  const status=values.length>1?\"CONFLICT\":(values.length===1&&origins.length>=2?\"SUPPORTED\":\"INSUFFICIENT\");\n  s.results[role]={metric:spec[role],status,value:status===\"SUPPORTED\"?values[0]:null,citations:e.map(a=>a.id)};\n}\n\nworker(\"demand\");\nreturn done();\n"
+      },
+      "name": "Demand Specialist",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        780,
+        0
+      ],
+      "id": "48602b1b-5eb8-5c0f-a212-1e2364baf909"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Shared local teaching code. No external data, model or API calls.\nconst s = JSON.parse(JSON.stringify($input.first().json));\nconst done = () => [{json:s}];\nfunction fail(reason){s.hold=reason;s.status=\"HOLD\";s.publication_permitted=false;}\nfunction validInt(v){return Number.isSafeInteger(v)&&v>=0;}\nfunction validDate(v){\n  return typeof v===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(v)&&\n    Number.isFinite(Date.parse(v))&&new Date(v).toISOString().slice(0,10)===v;\n}\nfunction charge(role,n){\n  if(s.hold)return false;\n  if(!validInt(n)||!validInt(s.used)||s.used+n>s.request.budget_units){fail(\"budget_exhausted\");return false;}\n  s.used+=n;s.trace.push({role,units:n,used:s.used});return true;\n}\nfunction eligible(metric){\n  return s.evidence.filter(e=>e.metric===metric&&e.tenant===s.request.tenant&&\n    e.market===s.request.market&&e.status===\"APPROVED\"&&validDate(e.date)&&\n    e.date<=s.request.as_of&&(Date.parse(s.request.as_of)-Date.parse(e.date))/86400000<=90&&\n    validInt(e.value)&&typeof e.origin===\"string\"&&e.origin.trim())\n    .sort((a,b)=>a.id.localeCompare(b.id));\n}\nconst spec={demand:\"qualified_leads\",competitor:\"competitor_count\",risk:\"onboarding_days\"};\nfunction worker(role){\n  if(!charge(role,2))return;\n  const e=eligible(spec[role]), values=[...new Set(e.map(a=>a.value))];\n  const origins=[...new Set(e.map(a=>a.origin))];\n  const status=values.length>1?\"CONFLICT\":(values.length===1&&origins.length>=2?\"SUPPORTED\":\"INSUFFICIENT\");\n  s.results[role]={metric:spec[role],status,value:status===\"SUPPORTED\"?values[0]:null,citations:e.map(a=>a.id)};\n}\n\nworker(\"competitor\");\nreturn done();\n"
+      },
+      "name": "Competitor Specialist",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1040,
+        0
+      ],
+      "id": "d7518711-d292-5b69-8d37-c3841f83ae7a"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Shared local teaching code. No external data, model or API calls.\nconst s = JSON.parse(JSON.stringify($input.first().json));\nconst done = () => [{json:s}];\nfunction fail(reason){s.hold=reason;s.status=\"HOLD\";s.publication_permitted=false;}\nfunction validInt(v){return Number.isSafeInteger(v)&&v>=0;}\nfunction validDate(v){\n  return typeof v===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(v)&&\n    Number.isFinite(Date.parse(v))&&new Date(v).toISOString().slice(0,10)===v;\n}\nfunction charge(role,n){\n  if(s.hold)return false;\n  if(!validInt(n)||!validInt(s.used)||s.used+n>s.request.budget_units){fail(\"budget_exhausted\");return false;}\n  s.used+=n;s.trace.push({role,units:n,used:s.used});return true;\n}\nfunction eligible(metric){\n  return s.evidence.filter(e=>e.metric===metric&&e.tenant===s.request.tenant&&\n    e.market===s.request.market&&e.status===\"APPROVED\"&&validDate(e.date)&&\n    e.date<=s.request.as_of&&(Date.parse(s.request.as_of)-Date.parse(e.date))/86400000<=90&&\n    validInt(e.value)&&typeof e.origin===\"string\"&&e.origin.trim())\n    .sort((a,b)=>a.id.localeCompare(b.id));\n}\nconst spec={demand:\"qualified_leads\",competitor:\"competitor_count\",risk:\"onboarding_days\"};\nfunction worker(role){\n  if(!charge(role,2))return;\n  const e=eligible(spec[role]), values=[...new Set(e.map(a=>a.value))];\n  const origins=[...new Set(e.map(a=>a.origin))];\n  const status=values.length>1?\"CONFLICT\":(values.length===1&&origins.length>=2?\"SUPPORTED\":\"INSUFFICIENT\");\n  s.results[role]={metric:spec[role],status,value:status===\"SUPPORTED\"?values[0]:null,citations:e.map(a=>a.id)};\n}\n\nworker(\"risk\");\nreturn done();\n"
+      },
+      "name": "Risk Specialist",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1300,
+        0
+      ],
+      "id": "4afceb00-4b57-5dd4-be37-a8afc1f620f3"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Shared local teaching code. No external data, model or API calls.\nconst s = JSON.parse(JSON.stringify($input.first().json));\nconst done = () => [{json:s}];\nfunction fail(reason){s.hold=reason;s.status=\"HOLD\";s.publication_permitted=false;}\nfunction validInt(v){return Number.isSafeInteger(v)&&v>=0;}\nfunction validDate(v){\n  return typeof v===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(v)&&\n    Number.isFinite(Date.parse(v))&&new Date(v).toISOString().slice(0,10)===v;\n}\nfunction charge(role,n){\n  if(s.hold)return false;\n  if(!validInt(n)||!validInt(s.used)||s.used+n>s.request.budget_units){fail(\"budget_exhausted\");return false;}\n  s.used+=n;s.trace.push({role,units:n,used:s.used});return true;\n}\nfunction eligible(metric){\n  return s.evidence.filter(e=>e.metric===metric&&e.tenant===s.request.tenant&&\n    e.market===s.request.market&&e.status===\"APPROVED\"&&validDate(e.date)&&\n    e.date<=s.request.as_of&&(Date.parse(s.request.as_of)-Date.parse(e.date))/86400000<=90&&\n    validInt(e.value)&&typeof e.origin===\"string\"&&e.origin.trim())\n    .sort((a,b)=>a.id.localeCompare(b.id));\n}\nconst spec={demand:\"qualified_leads\",competitor:\"competitor_count\",risk:\"onboarding_days\"};\nfunction worker(role){\n  if(!charge(role,2))return;\n  const e=eligible(spec[role]), values=[...new Set(e.map(a=>a.value))];\n  const origins=[...new Set(e.map(a=>a.origin))];\n  const status=values.length>1?\"CONFLICT\":(values.length===1&&origins.length>=2?\"SUPPORTED\":\"INSUFFICIENT\");\n  s.results[role]={metric:spec[role],status,value:status===\"SUPPORTED\"?values[0]:null,citations:e.map(a=>a.id)};\n}\n\n// Check each specialist result against authoritative, scoped fixture records.\nif(!charge(\"review\",1))return done();\nfor(const [role,metric] of Object.entries(spec)){\n const actual=s.results[role], e=eligible(metric);\n if(!actual||actual.metric!==metric||!Array.isArray(actual.citations)){fail(\"missing_or_invalid_result:\"+role);break;}\n const values=[...new Set(e.map(a=>a.value))];\n if(values.length>1){fail(\"conflicting_evidence:\"+role);break;}\n if(values.length!==1||new Set(e.map(a=>a.origin)).size<2){fail(\"insufficient_evidence:\"+role);break;}\n if(actual.status!==\"SUPPORTED\"||actual.value!==values[0]||\n    JSON.stringify(actual.citations)!==JSON.stringify(e.map(a=>a.id))){fail(\"invalid_claim_or_citation:\"+role);break;}\n}\nif(!s.hold){\n s.status=\"READY_FOR_HUMAN_REVIEW\";\n s.brief={request_id:s.request.id,as_of:s.request.as_of,claims:Object.values(s.results),synthetic:true};\n}\nreturn done();\n"
+      },
+      "name": "Independent Review",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1560,
+        0
+      ],
+      "id": "5b376a92-8a13-52c4-bb7a-b3e1cb946014"
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Seed Synthetic Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Seed Synthetic Request": {
+      "main": [
+        [
+          {
+            "node": "Supervisor Intake",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Supervisor Intake": {
+      "main": [
+        [
+          {
+            "node": "Demand Specialist",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Demand Specialist": {
+      "main": [
+        [
+          {
+            "node": "Competitor Specialist",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Competitor Specialist": {
+      "main": [
+        [
+          {
+            "node": "Risk Specialist",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Risk Specialist": {
+      "main": [
+        [
+          {
+            "node": "Independent Review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

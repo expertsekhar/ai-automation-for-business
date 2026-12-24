@@ -1,0 +1,15 @@
+{
+  "complete": true,
+  "max_attempts": 3,
+  "base_delay_seconds": 2,
+  "jobs": [
+    {"id":"TX-001","state":"CONFIRMED_SUCCESS","attempts":1,"authorized":true,"script":[]},
+    {"id":"TX-002","state":"RETRYABLE_NO_EFFECT","attempts":1,"authorized":true,"script":["RETRYABLE_NO_EFFECT","CONFIRMED_SUCCESS"]},
+    {"id":"TX-003","state":"RETRYABLE_NO_EFFECT","attempts":1,"authorized":true,"script":["RETRYABLE_NO_EFFECT","RETRYABLE_NO_EFFECT"]},
+    {"id":"TX-004","state":"PERMANENT_NO_EFFECT","attempts":1,"authorized":true,"script":[]},
+    {"id":"TX-005","state":"UNKNOWN","attempts":1,"authorized":true,"script":["CONFIRMED_SUCCESS"]},
+    {"id":"TX-006","state":"RETRYABLE_NO_EFFECT","attempts":3,"authorized":true,"script":["CONFIRMED_SUCCESS"]},
+    {"id":"TX-007","state":"RETRYABLE_NO_EFFECT","attempts":0,"authorized":false,"script":["CONFIRMED_SUCCESS"]},
+    {"id":"TX-008","state":"RETRYABLE_NO_EFFECT","attempts":1,"authorized":true,"script":["UNKNOWN","CONFIRMED_SUCCESS"]}
+  ]
+}

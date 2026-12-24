@@ -1,0 +1,119 @@
+{
+  "name": "W11 - Personal Executive Assistant (Sandbox)",
+  "nodes": [
+    {
+      "parameters": {},
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "434604c7-9c47-5c2a-b736-90bea4207ad1"
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{json:{\n  \"complete\": true,\n  \"request\": {\n    \"run_id\": \"R-011\",\n    \"principal\": \"EXEC-01\",\n    \"day\": \"2027-01-12\",\n    \"goal\": \"DAILY_BRIEF\",\n    \"max_calls\": 3\n  },\n  \"calendar\": [\n    {\n      \"id\": \"EV-001\",\n      \"owner\": \"EXEC-01\",\n      \"day\": \"2027-01-12\",\n      \"start\": \"09:00\",\n      \"title\": \"Quarterly review\"\n    },\n    {\n      \"id\": \"EV-002\",\n      \"owner\": \"EXEC-01\",\n      \"day\": \"2027-01-12\",\n      \"start\": \"14:00\",\n      \"title\": \"Delivery sync\"\n    },\n    {\n      \"id\": \"EV-003\",\n      \"owner\": \"EXEC-02\",\n      \"day\": \"2027-01-12\",\n      \"start\": \"10:00\",\n      \"title\": \"Private meeting\"\n    },\n    {\n      \"id\": \"EV-004\",\n      \"owner\": \"EXEC-01\",\n      \"day\": \"2027-01-13\",\n      \"start\": \"10:00\",\n      \"title\": \"Tomorrow's planning\"\n    }\n  ],\n  \"tasks\": [\n    {\n      \"id\": \"T-001\",\n      \"owner\": \"EXEC-01\",\n      \"due\": \"2027-01-12\",\n      \"status\": \"OPEN\",\n      \"title\": \"Review delivery risks\"\n    },\n    {\n      \"id\": \"T-002\",\n      \"owner\": \"EXEC-01\",\n      \"due\": \"2027-01-11\",\n      \"status\": \"OPEN\",\n      \"title\": \"Confirm owner for action log\"\n    },\n    {\n      \"id\": \"T-003\",\n      \"owner\": \"EXEC-01\",\n      \"due\": \"2027-01-12\",\n      \"status\": \"DONE\",\n      \"title\": \"Prepare draft agenda\"\n    },\n    {\n      \"id\": \"T-004\",\n      \"owner\": \"EXEC-02\",\n      \"due\": \"2027-01-12\",\n      \"status\": \"OPEN\",\n      \"title\": \"Private task\"\n    },\n    {\n      \"id\": \"T-005\",\n      \"owner\": \"EXEC-01\",\n      \"due\": \"2027-01-13\",\n      \"status\": \"OPEN\",\n      \"title\": \"Review next milestone\"\n    }\n  ],\n  \"mock_plan\": [\n    {\n      \"call_id\": \"C-001\",\n      \"tool\": \"list_calendar\",\n      \"args\": {\n        \"day\": \"2027-01-12\"\n      }\n    },\n    {\n      \"call_id\": \"C-002\",\n      \"tool\": \"list_due_tasks\",\n      \"args\": {\n        \"day\": \"2027-01-12\"\n      }\n    },\n    {\n      \"call_id\": \"C-003\",\n      \"tool\": \"propose_followup\",\n      \"args\": {\n        \"task_id\": \"T-002\"\n      }\n    }\n  ],\n  \"mock_approval\": {\n    \"decision\": \"PENDING\",\n    \"run_id\": \"R-011\",\n    \"call_id\": \"C-003\",\n    \"task_id\": \"T-002\"\n  }\n}}];"
+      },
+      "name": "Seed Executive Snapshot",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ],
+      "id": "67ead32e-9647-5f07-a4f5-64a38ab55af7"
+    },
+    {
+      "parameters": {
+        "jsCode": "const a=$input.all(),hold=reason=>[{json:{status:'HOLD',reason,write_permitted:false}}];\nif(a.length!==1)return hold('expected_one_snapshot');\nconst x=a[0].json,r=x&&x.request;\nconst id=(v,p)=>typeof v==='string'&&new RegExp('^'+p+'-\\\\d{2,8}$').test(v);\nconst day=s=>typeof s==='string'&&/^\\d{4}-\\d{2}-\\d{2}$/.test(s)&&\n Number.isFinite(Date.parse(s+'T00:00:00Z'))&&new Date(s+'T00:00:00Z').toISOString().slice(0,10)===s;\nconst title=v=>typeof v==='string'&&v.trim().length>0&&v.length<=200&&!/[\\u0000-\\u001f\\u007f]/.test(v);\nif(!x||x.complete!==true)return hold('incomplete_snapshot');\nif(!r||!id(r.run_id,'R')||r.principal!=='EXEC-01'||!day(r.day)||r.goal!=='DAILY_BRIEF'||\n !Number.isInteger(r.max_calls)||r.max_calls<2||r.max_calls>3)return hold('invalid_request');\nif(!Array.isArray(x.calendar)||!Array.isArray(x.tasks)||x.calendar.length>100||x.tasks.length>100)\n return hold('invalid_source');\nconst seen=new Set(),calendar=[],tasks=[];\nfor(const e of x.calendar){\n if(!e||!id(e.id,'EV')||!id(e.owner,'EXEC')||!day(e.day)||(typeof e.start!=='string'||!/^([01]\\d|2[0-3]):[0-5]\\d$/.test(e.start))||!title(e.title))return hold('invalid_calendar');\n if(seen.has(e.id))return hold('duplicate_source_id');seen.add(e.id);\n if(e.owner===r.principal&&e.day===r.day)calendar.push({id:e.id,start:e.start,title:e.title});\n}\nfor(const t of x.tasks){\n if(!t||!id(t.id,'T')||!id(t.owner,'EXEC')||!day(t.due)||!['OPEN','DONE'].includes(t.status)||!title(t.title))return hold('invalid_task');\n if(seen.has(t.id))return hold('duplicate_source_id');seen.add(t.id);\n if(t.owner===r.principal&&t.status==='OPEN'&&t.due<=r.day)tasks.push({id:t.id,due:t.due,title:t.title});\n}\ncalendar.sort((a,b)=>a.start.localeCompare(b.start)||a.id.localeCompare(b.id));\ntasks.sort((a,b)=>a.due.localeCompare(b.due)||a.id.localeCompare(b.id));\nreturn [{json:{status:'PREPARED',request:{run_id:r.run_id,day:r.day,max_calls:r.max_calls,goal:r.goal},calendar,tasks,\n mock_plan:x.mock_plan,mock_approval:x.mock_approval,write_permitted:false}}];\n"
+      },
+      "name": "Prepare Scoped Context",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ],
+      "id": "a142171f-9388-5f83-8569-fde95d4760df"
+    },
+    {
+      "parameters": {
+        "jsCode": "const x=$input.all()[0].json;\nif(x.status!=='PREPARED')return [{json:x}];\nconst hold=reason=>[{json:{status:'HOLD',reason,write_permitted:false}}];\nconst plan=x.mock_plan,r=x.request;\nconst exact=(o,keys)=>o&&typeof o==='object'&&!Array.isArray(o)&&JSON.stringify(Object.keys(o).sort())===JSON.stringify([...keys].sort());\nif(!Array.isArray(plan)||plan.length<2||plan.length>r.max_calls)return hold('call_budget');\nconst names=new Set(),ids=new Set();\n// Validate the whole proposed plan before dispatching any simulated call.\nfor(const c of plan){\n if(!exact(c,['call_id','tool','args'])||typeof c.call_id!=='string'||!/^C-\\d{3,8}$/.test(c.call_id))return hold('invalid_call');\n if(ids.has(c.call_id)||names.has(c.tool))return hold('duplicate_call');ids.add(c.call_id);names.add(c.tool);\n if(!['list_calendar','list_due_tasks','propose_followup'].includes(c.tool))return hold('tool_not_allowed');\n if(c.tool==='propose_followup'){\n  if(!exact(c.args,['task_id'])||typeof c.args.task_id!=='string')return hold('invalid_args');\n  if(!x.tasks.some(t=>t.id===c.args.task_id))return hold('out_of_scope_task');\n }else if(!exact(c.args,['day'])||c.args.day!==r.day)return hold('invalid_args');\n}\nif(plan[0].tool!=='list_calendar'||plan[1].tool!=='list_due_tasks'||\n (plan.length===3&&plan[2].tool!=='propose_followup'))return hold('incorrect_plan_order');\nconst trace=[],observations={},proposal=null;\nlet p=proposal;\nfor(const c of plan){\n if(c.tool==='list_calendar'){observations.calendar=x.calendar;trace.push({call_id:c.call_id,tool:c.tool,status:'OBSERVED',count:x.calendar.length});}\n else if(c.tool==='list_due_tasks'){observations.tasks=x.tasks;trace.push({call_id:c.call_id,tool:c.tool,status:'OBSERVED',count:x.tasks.length});}\n else {p={run_id:r.run_id,call_id:c.call_id,task_id:c.args.task_id,action:'FOLLOWUP_DRAFT_ONLY'};trace.push({call_id:c.call_id,tool:c.tool,status:'PROPOSED'});}\n}\nreturn [{json:{status:'OBSERVED',request:r,observations,trace,proposal:p,mock_approval:x.mock_approval,write_permitted:false}}];\n"
+      },
+      "name": "Dispatch Mock Tool Plan",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        780,
+        0
+      ],
+      "id": "eb78f818-d2ce-5dee-9688-af8f96e26974"
+    },
+    {
+      "parameters": {
+        "jsCode": "const x=$input.all()[0].json;\nif(x.status!=='OBSERVED')return [{json:x}];\nconst p=x.proposal,a=x.mock_approval;\nlet review='NOT_REQUESTED';\nif(p){\n const valid=a&&['PENDING','APPROVE','DENY'].includes(a.decision)&&\n a.run_id===p.run_id&&a.call_id===p.call_id&&a.task_id===p.task_id&&\n Object.keys(a).sort().join(',')==='call_id,decision,run_id,task_id';\n review=!valid?'INVALID_REVIEW':a.decision==='PENDING'?'PENDING_REVIEW':\n  a.decision==='DENY'?'DENIED':'SIMULATED_APPROVAL_ONLY';\n}\nconst upcoming=x.observations.calendar, due=x.observations.tasks;\nreturn [{json:{status:'BRIEF_PREVIEW',run_id:x.request.run_id,day:x.request.day,calendar:upcoming,due_tasks:due,\n summary:{meetings:upcoming.length,open_due_tasks:due.length,overdue:due.filter(t=>t.due<x.request.day).length,simulated_calls:x.trace.length},\n trace:x.trace,proposal:p,review,write_permitted:false}}];\n"
+      },
+      "name": "Build Executive Brief",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1040,
+        0
+      ],
+      "id": "a691e13b-efae-5709-854b-afaa8530036d"
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Seed Executive Snapshot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Seed Executive Snapshot": {
+      "main": [
+        [
+          {
+            "node": "Prepare Scoped Context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Scoped Context": {
+      "main": [
+        [
+          {
+            "node": "Dispatch Mock Tool Plan",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Dispatch Mock Tool Plan": {
+      "main": [
+        [
+          {
+            "node": "Build Executive Brief",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

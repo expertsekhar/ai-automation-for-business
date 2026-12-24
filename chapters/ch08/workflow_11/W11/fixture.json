@@ -1,0 +1,23 @@
+{
+  "complete": true,
+  "request": {"run_id":"R-011","principal":"EXEC-01","day":"2027-01-12","goal":"DAILY_BRIEF","max_calls":3},
+  "calendar": [
+    {"id":"EV-001","owner":"EXEC-01","day":"2027-01-12","start":"09:00","title":"Quarterly review"},
+    {"id":"EV-002","owner":"EXEC-01","day":"2027-01-12","start":"14:00","title":"Delivery sync"},
+    {"id":"EV-003","owner":"EXEC-02","day":"2027-01-12","start":"10:00","title":"Private meeting"},
+    {"id":"EV-004","owner":"EXEC-01","day":"2027-01-13","start":"10:00","title":"Tomorrow's planning"}
+  ],
+  "tasks": [
+    {"id":"T-001","owner":"EXEC-01","due":"2027-01-12","status":"OPEN","title":"Review delivery risks"},
+    {"id":"T-002","owner":"EXEC-01","due":"2027-01-11","status":"OPEN","title":"Confirm owner for action log"},
+    {"id":"T-003","owner":"EXEC-01","due":"2027-01-12","status":"DONE","title":"Prepare draft agenda"},
+    {"id":"T-004","owner":"EXEC-02","due":"2027-01-12","status":"OPEN","title":"Private task"},
+    {"id":"T-005","owner":"EXEC-01","due":"2027-01-13","status":"OPEN","title":"Review next milestone"}
+  ],
+  "mock_plan": [
+    {"call_id":"C-001","tool":"list_calendar","args":{"day":"2027-01-12"}},
+    {"call_id":"C-002","tool":"list_due_tasks","args":{"day":"2027-01-12"}},
+    {"call_id":"C-003","tool":"propose_followup","args":{"task_id":"T-002"}}
+  ],
+  "mock_approval": {"decision":"PENDING","run_id":"R-011","call_id":"C-003","task_id":"T-002"}
+}

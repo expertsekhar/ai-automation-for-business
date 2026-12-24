@@ -1,0 +1,119 @@
+{
+  "name": "W09 - Failed Transaction Recovery (Sandbox)",
+  "nodes": [
+    {
+      "parameters": {},
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "474783df-fd1d-50ae-a45a-bfa6284de208"
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{json:{\n  \"complete\": true,\n  \"max_attempts\": 3,\n  \"base_delay_seconds\": 2,\n  \"jobs\": [\n    {\n      \"id\": \"TX-001\",\n      \"state\": \"CONFIRMED_SUCCESS\",\n      \"attempts\": 1,\n      \"authorized\": true,\n      \"script\": []\n    },\n    {\n      \"id\": \"TX-002\",\n      \"state\": \"RETRYABLE_NO_EFFECT\",\n      \"attempts\": 1,\n      \"authorized\": true,\n      \"script\": [\n        \"RETRYABLE_NO_EFFECT\",\n        \"CONFIRMED_SUCCESS\"\n      ]\n    },\n    {\n      \"id\": \"TX-003\",\n      \"state\": \"RETRYABLE_NO_EFFECT\",\n      \"attempts\": 1,\n      \"authorized\": true,\n      \"script\": [\n        \"RETRYABLE_NO_EFFECT\",\n        \"RETRYABLE_NO_EFFECT\"\n      ]\n    },\n    {\n      \"id\": \"TX-004\",\n      \"state\": \"PERMANENT_NO_EFFECT\",\n      \"attempts\": 1,\n      \"authorized\": true,\n      \"script\": []\n    },\n    {\n      \"id\": \"TX-005\",\n      \"state\": \"UNKNOWN\",\n      \"attempts\": 1,\n      \"authorized\": true,\n      \"script\": [\n        \"CONFIRMED_SUCCESS\"\n      ]\n    },\n    {\n      \"id\": \"TX-006\",\n      \"state\": \"RETRYABLE_NO_EFFECT\",\n      \"attempts\": 3,\n      \"authorized\": true,\n      \"script\": [\n        \"CONFIRMED_SUCCESS\"\n      ]\n    },\n    {\n      \"id\": \"TX-007\",\n      \"state\": \"RETRYABLE_NO_EFFECT\",\n      \"attempts\": 0,\n      \"authorized\": false,\n      \"script\": [\n        \"CONFIRMED_SUCCESS\"\n      ]\n    },\n    {\n      \"id\": \"TX-008\",\n      \"state\": \"RETRYABLE_NO_EFFECT\",\n      \"attempts\": 1,\n      \"authorized\": true,\n      \"script\": [\n        \"UNKNOWN\",\n        \"CONFIRMED_SUCCESS\"\n      ]\n    }\n  ]\n}}];"
+      },
+      "name": "Seed Transactions",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ],
+      "id": "3d0c97a3-3bf7-55ba-8626-86121ab458e7"
+    },
+    {
+      "parameters": {
+        "jsCode": "// These states and authorizations are fixture assertions, not provider evidence.\nconst a=$input.all();\nconst hold=reason=>[{json:{status:'HOLD',reason,dispatch_permitted:false}}];\nif(a.length!==1)return hold('expected_one_snapshot');\nconst x=a[0].json;\nif(!x||x.complete!==true)return hold('incomplete_snapshot');\nif(!Array.isArray(x.jobs)||x.jobs.length>1000||\n !Number.isInteger(x.max_attempts)||x.max_attempts<1||x.max_attempts>5||\n !Number.isInteger(x.base_delay_seconds)||x.base_delay_seconds<1||x.base_delay_seconds>60)\n return hold('invalid_policy');\nconst states=['CONFIRMED_SUCCESS','RETRYABLE_NO_EFFECT','PERMANENT_NO_EFFECT','UNKNOWN'];\nconst seen=new Set(),jobs=[];\nfor(const j of x.jobs){\n if(!j||typeof j.id!=='string'||!/^TX-\\d{3,8}$/.test(j.id)||!states.includes(j.state)||\n   !Number.isInteger(j.attempts)||j.attempts<0||j.attempts>100||\n   typeof j.authorized!=='boolean'||!Array.isArray(j.script)||j.script.length>5||\n   j.script.some(s=>!states.includes(s)))return hold('invalid_job');\n if(seen.has(j.id))return hold('duplicate_transaction');\n seen.add(j.id);\n jobs.push({id:j.id,state:j.state,attempts:j.attempts,authorized:j.authorized,script:j.script});\n}\njobs.sort((a,b)=>a.id.localeCompare(b.id));\nreturn [{json:{status:'CLASSIFIED',jobs,max_attempts:x.max_attempts,\n base_delay_seconds:x.base_delay_seconds,dispatch_permitted:false}}];\n"
+      },
+      "name": "Classify Snapshot",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ],
+      "id": "7dbdae2b-32d9-5c20-981e-9e00953fea92"
+    },
+    {
+      "parameters": {
+        "jsCode": "const x=$input.all()[0].json;\nif(x.status!=='CLASSIFIED')return [{json:x}];\nconst results=[];\nfor(const j of x.jobs){\n let state=j.state, attempts=j.attempts, index=0, outcome, reason;\n const simulated_attempts=[];\n while(true){\n  if(state==='CONFIRMED_SUCCESS'){outcome=simulated_attempts.length?'RECOVERED':'NO_ACTION';reason='confirmed_success';break;}\n  if(state==='UNKNOWN'){outcome='RECONCILE';reason='unknown_effect';break;}\n  if(state==='PERMANENT_NO_EFFECT'){outcome='ESCALATE';reason='permanent_failure';break;}\n  if(!j.authorized){outcome='ESCALATE';reason='not_authorized';break;}\n  if(attempts>=x.max_attempts){outcome='ESCALATE';reason='attempt_limit';break;}\n  if(index>=j.script.length){outcome='ESCALATE';reason='simulation_script_exhausted';break;}\n  const delay=x.base_delay_seconds*2**Math.max(0,attempts-1);\n  state=j.script[index++];attempts++;\n  simulated_attempts.push({attempt:attempts,planned_delay_seconds:delay,response:state});\n }\n results.push({id:j.id,outcome,reason,prior_attempts:j.attempts,\n   total_attempts:attempts,simulated_attempts});\n}\nreturn [{json:{status:'SIMULATION_COMPLETE',results,dispatch_permitted:false}}];\n"
+      },
+      "name": "Simulate Retry and Escalation",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        780,
+        0
+      ],
+      "id": "09a73e88-f4d3-5045-8f86-1e57b61c12dc"
+    },
+    {
+      "parameters": {
+        "jsCode": "const r=$input.all()[0].json;\nif(r.status!=='SIMULATION_COMPLETE')return [{json:r}];\nconst counts={NO_ACTION:0,RECOVERED:0,ESCALATE:0,RECONCILE:0};\nlet simulated_attempts=0;\nfor(const j of r.results){counts[j.outcome]++;simulated_attempts+=j.simulated_attempts.length;}\nreturn [{json:{...r,summary:{transactions:r.results.length,counts,simulated_attempts},dispatch_permitted:false}}];\n"
+      },
+      "name": "Summarize Outcomes",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1040,
+        0
+      ],
+      "id": "bff4a2df-fde7-5cca-a3c5-d3051335a307"
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Seed Transactions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Seed Transactions": {
+      "main": [
+        [
+          {
+            "node": "Classify Snapshot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Classify Snapshot": {
+      "main": [
+        [
+          {
+            "node": "Simulate Retry and Escalation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simulate Retry and Escalation": {
+      "main": [
+        [
+          {
+            "node": "Summarize Outcomes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

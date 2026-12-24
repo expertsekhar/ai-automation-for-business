@@ -1,0 +1,32 @@
+PASS incomplete snapshot
+PASS invalid tenant
+PASS invalid role
+PASS invalid date
+PASS empty query
+PASS oversized query
+PASS invalid result cap
+PASS malformed corpus
+PASS duplicate version
+PASS overlapping published active versions
+PASS bad interval
+PASS invalid status
+PASS unknown group
+PASS missing sections
+PASS duplicate section ID
+PASS invalid text
+PASS reverse corpus ordering
+PASS deterministic replay
+PASS baseline ranked and scoped
+PASS exact code filtered to no match
+PASS foreign document code not exposed
+PASS restricted document code not exposed
+PASS draft document code not exposed
+PASS general synonym search
+PASS unrelated question returns no match
+PASS stopword only
+PASS result cap
+PASS historical version
+PASS future effective boundary
+PASS empty corpus
+PASS exact source quotes and rank fusion arithmetic
+31 scenarios passed. Actual local BM25, concept-vector cosine and reciprocal rank fusion; no trained embeddings, live n8n or external vector store.

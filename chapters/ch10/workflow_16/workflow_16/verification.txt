@@ -1,0 +1,78 @@
+PASS inactive manual graph
+PASS baseline ready for human review
+PASS delivery 25 days
+PASS subtotal INR 160000
+PASS technical cites approved catalog
+PASS commercial cites approved prices
+PASS budget trace
+PASS replay identical
+PASS inclusive cap boundaries
+PASS budget blocks first worker
+PASS budget blocks second worker
+PASS budget blocks reviewer
+PASS empty scope
+PASS zero quantity
+PASS fractional quantity
+PASS duplicate SKU
+PASS missing reference
+PASS draft catalog excluded
+PASS catalog ambiguous
+PASS foreign catalog excluded
+PASS draft price excluded
+PASS price ambiguous
+PASS currency mismatch
+PASS negative price
+PASS price overflow
+PASS delivery cap
+PASS commercial cap
+PASS tampered scope
+PASS tampered price
+PASS tampered citation
+PASS tampered aggregate
+PASS missing worker
+PASS changed assumption
+33 local scenarios passed. No live n8n, model or API calls.
+{
+  "id": "PROP-001",
+  "client": "Fictional client",
+  "scope": [
+    {
+      "sku": "DISC",
+      "qty": 1,
+      "description": "Process discovery workshop",
+      "days": 5,
+      "citation": "SVC-D1"
+    },
+    {
+      "sku": "AUTO",
+      "qty": 2,
+      "description": "Automation implementation unit",
+      "days": 20,
+      "citation": "SVC-A1"
+    }
+  ],
+  "schedule_days": 25,
+  "pricing": [
+    {
+      "sku": "DISC",
+      "qty": 1,
+      "unit_minor": 4000000,
+      "total_minor": 4000000,
+      "citation": "PRICE-D1"
+    },
+    {
+      "sku": "AUTO",
+      "qty": 2,
+      "unit_minor": 6000000,
+      "total_minor": 12000000,
+      "citation": "PRICE-A1"
+    }
+  ],
+  "subtotal_minor": 16000000,
+  "currency": "INR",
+  "assumptions": [
+    "Serial delivery; subject to human scheduling review",
+    "Excludes applicable taxes and travel"
+  ],
+  "synthetic": true
+}

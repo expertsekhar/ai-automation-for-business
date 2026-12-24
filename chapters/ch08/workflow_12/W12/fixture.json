@@ -1,0 +1,18 @@
+{
+ "complete":true,
+ "request":{"run_id":"R-012","principal":"EXEC-01","meeting_id":"MT-001","as_of":"2027-01-11","max_refs":4},
+ "meetings":[
+  {"id":"MT-001","owner":"EXEC-01","date":"2027-01-12","title":"Delivery readiness review","participants":["Delivery lead","QA lead"]},
+  {"id":"MT-002","owner":"EXEC-02","date":"2027-01-12","title":"Private review","participants":["Private team"]}
+ ],
+ "sources":[
+  {"id":"N-001","owner":"EXEC-01","meeting_id":"MT-001","date":"2027-01-10","kind":"STATUS","text":"The migration rehearsal completed."},
+  {"id":"N-002","owner":"EXEC-01","meeting_id":"MT-001","date":"2027-01-10","kind":"RISK","text":"The rollback rehearsal is still pending."},
+  {"id":"N-003","owner":"EXEC-01","meeting_id":"MT-001","date":"2027-01-11","kind":"DECISION","text":"Confirm whether the readiness gate may proceed."},
+  {"id":"N-004","owner":"EXEC-01","meeting_id":"MT-001","date":"2027-01-11","kind":"ACTION","text":"Ask the QA lead for the latest test evidence."},
+  {"id":"N-005","owner":"EXEC-02","meeting_id":"MT-001","date":"2027-01-10","kind":"STATUS","text":"Private source from another principal."},
+  {"id":"N-006","owner":"EXEC-01","meeting_id":"MT-002","date":"2027-01-10","kind":"RISK","text":"Unrelated meeting issue."},
+  {"id":"N-007","owner":"EXEC-01","meeting_id":"MT-001","date":"2027-01-12","kind":"STATUS","text":"Future update outside the as-of snapshot."}
+ ],
+ "mock_candidate":{"run_id":"R-012","meeting_id":"MT-001","reference_ids":["N-001","N-002","N-003","N-004"]}
+}

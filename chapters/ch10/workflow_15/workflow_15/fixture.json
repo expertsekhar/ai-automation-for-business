@@ -1,0 +1,15 @@
+{
+ "request":{"id":"MR-001","tenant":"ACME","market":"Workflow automation","as_of":"2027-01-15","budget_units":7},
+ "evidence":[
+ {"id":"D1","tenant":"ACME","market":"Workflow automation","status":"APPROVED","date":"2027-01-05","metric":"qualified_leads","value":120,"origin":"Survey A"},
+ {"id":"D2","tenant":"ACME","market":"Workflow automation","status":"APPROVED","date":"2027-01-06","metric":"qualified_leads","value":120,"origin":"CRM extract"},
+ {"id":"C1","tenant":"ACME","market":"Workflow automation","status":"APPROVED","date":"2027-01-03","metric":"competitor_count","value":5,"origin":"Directory A"},
+ {"id":"C2","tenant":"ACME","market":"Workflow automation","status":"APPROVED","date":"2027-01-04","metric":"competitor_count","value":5,"origin":"Industry review"},
+ {"id":"R1","tenant":"ACME","market":"Workflow automation","status":"APPROVED","date":"2027-01-02","metric":"onboarding_days","value":14,"origin":"Pilot A"},
+ {"id":"R2","tenant":"ACME","market":"Workflow automation","status":"APPROVED","date":"2027-01-07","metric":"onboarding_days","value":14,"origin":"Pilot B"},
+ {"id":"D3","tenant":"ACME","market":"Workflow automation","status":"DRAFT","date":"2027-01-10","metric":"qualified_leads","value":900,"origin":"Draft"},
+ {"id":"D4","tenant":"OTHER","market":"Workflow automation","status":"APPROVED","date":"2027-01-12","metric":"qualified_leads","value":800,"origin":"Foreign"},
+ {"id":"C3","tenant":"ACME","market":"Workflow automation","status":"APPROVED","date":"2026-09-01","metric":"competitor_count","value":12,"origin":"Old directory"},
+ {"id":"R3","tenant":"ACME","market":"Workflow automation","status":"APPROVED","date":"2027-02-01","metric":"onboarding_days","value":25,"origin":"Future"}
+ ]
+}

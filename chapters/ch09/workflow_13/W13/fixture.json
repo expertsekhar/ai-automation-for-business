@@ -1,0 +1,175 @@
+{
+  "complete": true,
+  "request": {
+    "run_id": "R-013",
+    "tenant": "ACME",
+    "role": "EMPLOYEE",
+    "as_of": "2027-01-12",
+    "query": "travel expense claim deadline",
+    "top_k": 2
+  },
+  "documents": [
+    {
+      "doc_id": "HR-101",
+      "version": 1,
+      "title": "Travel expense policy",
+      "tenant": "ACME",
+      "roles": [
+        "EMPLOYEE"
+      ],
+      "effective_from": "2027-01-01",
+      "effective_to": "2027-02-01",
+      "status": "PUBLISHED",
+      "sections": [
+        {
+          "section_id": "S01",
+          "heading": "Claim deadline",
+          "text": "Travel expense claims must be submitted within 30 days of return."
+        },
+        {
+          "section_id": "S02",
+          "heading": "Receipts",
+          "text": "Travel expense claims require itemized receipts."
+        }
+      ]
+    },
+    {
+      "doc_id": "IT-201",
+      "version": 2,
+      "title": "Account access guide",
+      "tenant": "ACME",
+      "roles": [
+        "EMPLOYEE"
+      ],
+      "effective_from": "2027-01-01",
+      "effective_to": null,
+      "status": "PUBLISHED",
+      "sections": [
+        {
+          "section_id": "S01",
+          "heading": "Access request",
+          "text": "Submit an access request through the service desk."
+        },
+        {
+          "section_id": "S02",
+          "heading": "Password reset",
+          "text": "Use the approved password reset portal."
+        }
+      ]
+    },
+    {
+      "doc_id": "HR-102",
+      "version": 1,
+      "title": "Leave policy",
+      "tenant": "ACME",
+      "roles": [
+        "EMPLOYEE"
+      ],
+      "effective_from": "2027-01-01",
+      "effective_to": null,
+      "status": "PUBLISHED",
+      "sections": [
+        {
+          "section_id": "S01",
+          "heading": "Leave request",
+          "text": "Submit annual leave requests through the employee portal."
+        }
+      ]
+    },
+    {
+      "doc_id": "HR-101",
+      "version": 0,
+      "title": "Travel expense policy (archived version)",
+      "tenant": "ACME",
+      "roles": [
+        "EMPLOYEE"
+      ],
+      "effective_from": "2026-01-01",
+      "effective_to": "2027-01-01",
+      "status": "PUBLISHED",
+      "sections": [
+        {
+          "section_id": "S01",
+          "heading": "Claim deadline",
+          "text": "Travel expense claims must be submitted within 60 days of return."
+        }
+      ]
+    },
+    {
+      "doc_id": "HR-101",
+      "version": 2,
+      "title": "Travel expense policy (future revision)",
+      "tenant": "ACME",
+      "roles": [
+        "EMPLOYEE"
+      ],
+      "effective_from": "2027-02-01",
+      "effective_to": null,
+      "status": "PUBLISHED",
+      "sections": [
+        {
+          "section_id": "S01",
+          "heading": "Claim deadline",
+          "text": "Travel expense claims must be submitted within 45 days of return."
+        }
+      ]
+    },
+    {
+      "doc_id": "FIN-999",
+      "version": 1,
+      "title": "Finance-only travel procedure",
+      "tenant": "ACME",
+      "roles": [
+        "FINANCE"
+      ],
+      "effective_from": "2027-01-01",
+      "effective_to": null,
+      "status": "PUBLISHED",
+      "sections": [
+        {
+          "section_id": "S01",
+          "heading": "Claim deadline",
+          "text": "Travel expense claims for finance exceptions require supervisor review."
+        }
+      ]
+    },
+    {
+      "doc_id": "HR-777",
+      "version": 1,
+      "title": "Other tenant travel policy",
+      "tenant": "OTHER",
+      "roles": [
+        "EMPLOYEE"
+      ],
+      "effective_from": "2027-01-01",
+      "effective_to": null,
+      "status": "PUBLISHED",
+      "sections": [
+        {
+          "section_id": "S01",
+          "heading": "Claim deadline",
+          "text": "Travel expense claims require approval from another tenant."
+        }
+      ]
+    },
+    {
+      "doc_id": "HR-888",
+      "version": 1,
+      "title": "Unpublished travel draft",
+      "tenant": "ACME",
+      "roles": [
+        "EMPLOYEE"
+      ],
+      "effective_from": "2027-01-01",
+      "effective_to": null,
+      "status": "DRAFT",
+      "sections": [
+        {
+          "section_id": "S01",
+          "heading": "Claim deadline",
+          "text": "Travel expense claims may be filed without a deadline."
+        }
+      ]
+    }
+  ]
+}

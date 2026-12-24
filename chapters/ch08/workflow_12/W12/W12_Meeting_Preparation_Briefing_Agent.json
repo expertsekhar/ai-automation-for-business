@@ -1,0 +1,119 @@
+{
+  "name": "W12 - Meeting Preparation and Briefing Agent (Sandbox)",
+  "nodes": [
+    {
+      "parameters": {},
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "2d46536b-548e-5123-a973-3dd3bcf5c645"
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{json:{\n  \"complete\": true,\n  \"request\": {\n    \"run_id\": \"R-012\",\n    \"principal\": \"EXEC-01\",\n    \"meeting_id\": \"MT-001\",\n    \"as_of\": \"2027-01-11\",\n    \"max_refs\": 4\n  },\n  \"meetings\": [\n    {\n      \"id\": \"MT-001\",\n      \"owner\": \"EXEC-01\",\n      \"date\": \"2027-01-12\",\n      \"title\": \"Delivery readiness review\",\n      \"participants\": [\n        \"Delivery lead\",\n        \"QA lead\"\n      ]\n    },\n    {\n      \"id\": \"MT-002\",\n      \"owner\": \"EXEC-02\",\n      \"date\": \"2027-01-12\",\n      \"title\": \"Private review\",\n      \"participants\": [\n        \"Private team\"\n      ]\n    }\n  ],\n  \"sources\": [\n    {\n      \"id\": \"N-001\",\n      \"owner\": \"EXEC-01\",\n      \"meeting_id\": \"MT-001\",\n      \"date\": \"2027-01-10\",\n      \"kind\": \"STATUS\",\n      \"text\": \"The migration rehearsal completed.\"\n    },\n    {\n      \"id\": \"N-002\",\n      \"owner\": \"EXEC-01\",\n      \"meeting_id\": \"MT-001\",\n      \"date\": \"2027-01-10\",\n      \"kind\": \"RISK\",\n      \"text\": \"The rollback rehearsal is still pending.\"\n    },\n    {\n      \"id\": \"N-003\",\n      \"owner\": \"EXEC-01\",\n      \"meeting_id\": \"MT-001\",\n      \"date\": \"2027-01-11\",\n      \"kind\": \"DECISION\",\n      \"text\": \"Confirm whether the readiness gate may proceed.\"\n    },\n    {\n      \"id\": \"N-004\",\n      \"owner\": \"EXEC-01\",\n      \"meeting_id\": \"MT-001\",\n      \"date\": \"2027-01-11\",\n      \"kind\": \"ACTION\",\n      \"text\": \"Ask the QA lead for the latest test evidence.\"\n    },\n    {\n      \"id\": \"N-005\",\n      \"owner\": \"EXEC-02\",\n      \"meeting_id\": \"MT-001\",\n      \"date\": \"2027-01-10\",\n      \"kind\": \"STATUS\",\n      \"text\": \"Private source from another principal.\"\n    },\n    {\n      \"id\": \"N-006\",\n      \"owner\": \"EXEC-01\",\n      \"meeting_id\": \"MT-002\",\n      \"date\": \"2027-01-10\",\n      \"kind\": \"RISK\",\n      \"text\": \"Unrelated meeting issue.\"\n    },\n    {\n      \"id\": \"N-007\",\n      \"owner\": \"EXEC-01\",\n      \"meeting_id\": \"MT-001\",\n      \"date\": \"2027-01-12\",\n      \"kind\": \"STATUS\",\n      \"text\": \"Future update outside the as-of snapshot.\"\n    }\n  ],\n  \"mock_candidate\": {\n    \"run_id\": \"R-012\",\n    \"meeting_id\": \"MT-001\",\n    \"reference_ids\": [\n      \"N-001\",\n      \"N-002\",\n      \"N-003\",\n      \"N-004\"\n    ]\n  }\n}}];"
+      },
+      "name": "Seed Meeting Snapshot",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ],
+      "id": "7f1aafcd-e617-59f7-8a3f-52676ea294a0"
+    },
+    {
+      "parameters": {
+        "jsCode": "const a=$input.all(),hold=reason=>[{json:{status:'HOLD',reason,share_permitted:false}}];\nif(a.length!==1)return hold('expected_one_snapshot');\nconst x=a[0].json,r=x&&x.request;\nconst id=(v,p)=>typeof v==='string'&&new RegExp('^'+p+'-\\\\d{2,8}$').test(v);\nconst day=s=>typeof s==='string'&&/^\\d{4}-\\d{2}-\\d{2}$/.test(s)&&Number.isFinite(Date.parse(s+'T00:00:00Z'))&&new Date(s+'T00:00:00Z').toISOString().slice(0,10)===s;\nconst text=(v,max)=>typeof v==='string'&&v.trim().length>0&&v.length<=max&&!/[\\u0000-\\u001f\\u007f]/.test(v);\nif(!x||x.complete!==true)return hold('incomplete_snapshot');\nif(!r||!id(r.run_id,'R')||r.principal!=='EXEC-01'||!id(r.meeting_id,'MT')||!day(r.as_of)||\n !Number.isInteger(r.max_refs)||r.max_refs<1||r.max_refs>5)return hold('invalid_request');\nif(!Array.isArray(x.meetings)||!Array.isArray(x.sources)||x.meetings.length>50||x.sources.length>100)return hold('invalid_source');\nconst seen=new Set();let meeting=null;const evidence=[];\nfor(const m of x.meetings){\n if(!m||!id(m.id,'MT')||!id(m.owner,'EXEC')||!day(m.date)||!text(m.title,200)||!Array.isArray(m.participants)||\n  m.participants.length>20||m.participants.some(v=>!text(v,100)))return hold('invalid_meeting');\n if(seen.has(m.id))return hold('duplicate_source_id');seen.add(m.id);\n if(m.id===r.meeting_id&&m.owner===r.principal)meeting={id:m.id,date:m.date,title:m.title,participants:m.participants};\n}\nif(!meeting)return hold('meeting_not_authorized_or_missing');\nif(meeting.date<r.as_of)return hold('meeting_before_as_of');\nfor(const s of x.sources){\n if(!s||!id(s.id,'N')||!id(s.owner,'EXEC')||!id(s.meeting_id,'MT')||!day(s.date)||\n !['STATUS','RISK','DECISION','ACTION'].includes(s.kind)||!text(s.text,500))return hold('invalid_note');\n if(seen.has(s.id))return hold('duplicate_source_id');seen.add(s.id);\n if(s.owner===r.principal&&s.meeting_id===r.meeting_id&&s.date<=r.as_of)\n  evidence.push({id:s.id,date:s.date,kind:s.kind,text:s.text});\n}\nevidence.sort((a,b)=>a.id.localeCompare(b.id));\nreturn [{json:{status:'SCOPED',request:{run_id:r.run_id,meeting_id:r.meeting_id,as_of:r.as_of,max_refs:r.max_refs},\n meeting,evidence,mock_candidate:x.mock_candidate,share_permitted:false}}];\n"
+      },
+      "name": "Scope Meeting Evidence",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ],
+      "id": "67a1c9aa-1b97-55a7-af01-c76fa01f5959"
+    },
+    {
+      "parameters": {
+        "jsCode": "const x=$input.all()[0].json;\nif(x.status!=='SCOPED')return [{json:x}];\nconst hold=reason=>[{json:{status:'HOLD',reason,share_permitted:false}}];\nconst v=x.mock_candidate,r=x.request;\nif(!v||typeof v!=='object'||Array.isArray(v)||Object.keys(v).sort().join(',')!=='meeting_id,reference_ids,run_id')return hold('invalid_candidate');\nif(v.run_id!==r.run_id||v.meeting_id!==r.meeting_id)return hold('candidate_scope_mismatch');\nif(!Array.isArray(v.reference_ids)||v.reference_ids.length>r.max_refs||new Set(v.reference_ids).size!==v.reference_ids.length||\n v.reference_ids.some(id=>typeof id!=='string'||!x.evidence.some(e=>e.id===id)))return hold('invalid_reference');\nif(x.evidence.length>0&&v.reference_ids.length===0)return hold('empty_selection');\nconst selected=x.evidence.filter(e=>v.reference_ids.includes(e.id));\n// Explicit narrow safety rule: every available risk and decision must be surfaced.\nconst missing=x.evidence.filter(e=>['RISK','DECISION'].includes(e.kind)&&!v.reference_ids.includes(e.id)).map(e=>e.id);\nreturn [{json:{status:'SELECTED',request:r,meeting:x.meeting,eligible_count:x.evidence.length,selected,missing_mandatory:missing,share_permitted:false}}];\n"
+      },
+      "name": "Validate Mock Candidate",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        780,
+        0
+      ],
+      "id": "c36411bb-6e90-55fd-ae2c-5b5c649fbcfe"
+    },
+    {
+      "parameters": {
+        "jsCode": "const x=$input.all()[0].json;\nif(x.status!=='SELECTED')return [{json:x}];\nconst sections={STATUS:[],RISK:[],DECISION:[],ACTION:[]};\nfor(const e of x.selected)sections[e.kind].push({source_id:e.id,as_of:e.date,quote:e.text});\nconst verdict=x.eligible_count===0?'INSUFFICIENT_EVIDENCE':x.missing_mandatory.length?'REVIEW_INCOMPLETE':'READY_FOR_REVIEW';\nreturn [{json:{status:'BRIEF_PREVIEW',verdict,run_id:x.request.run_id,as_of:x.request.as_of,meeting:x.meeting,\n sections,missing_mandatory:x.missing_mandatory,\n agenda_proposals:[...sections.DECISION,...sections.ACTION].map(e=>({source_id:e.source_id,discussion:e.quote})),\n summary:{eligible_notes:x.eligible_count,selected_notes:x.selected.length,risks:sections.RISK.length,decisions:sections.DECISION.length,action_candidates:sections.ACTION.length},\n share_permitted:false}}];\n"
+      },
+      "name": "Build Meeting Brief",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1040,
+        0
+      ],
+      "id": "b98cb1a4-e8bc-5f41-b147-0cae080b5b40"
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Seed Meeting Snapshot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Seed Meeting Snapshot": {
+      "main": [
+        [
+          {
+            "node": "Scope Meeting Evidence",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scope Meeting Evidence": {
+      "main": [
+        [
+          {
+            "node": "Validate Mock Candidate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Mock Candidate": {
+      "main": [
+        [
+          {
+            "node": "Build Meeting Brief",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

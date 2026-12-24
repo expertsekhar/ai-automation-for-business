@@ -1,0 +1,11 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["message_id", "summary_line_ids", "action_line_ids", "response_intent"],
+  "properties": {
+    "message_id": {"type": "string"},
+    "summary_line_ids": {"type": "array", "items": {"type": "string"}},
+    "action_line_ids": {"type": "array", "items": {"type": "string"}},
+    "response_intent": {"type": "string", "enum": ["ACKNOWLEDGE", "CLARIFY", "NO_REPLY"]}
+  }
+}

@@ -1,0 +1,30 @@
+PASS incomplete snapshot
+PASS invalid tenant
+PASS invalid role
+PASS invalid date
+PASS empty query
+PASS oversized query
+PASS invalid result cap
+PASS malformed corpus
+PASS duplicate version
+PASS overlapping published active versions
+PASS bad interval
+PASS invalid status
+PASS unknown group
+PASS missing sections
+PASS duplicate section ID
+PASS invalid text
+PASS reverse corpus ordering
+PASS deterministic replay
+PASS baseline evidence and citation
+PASS concept synonym query
+PASS unrelated question abstains
+PASS stopword-only question abstains
+PASS top one limit
+PASS historical policy selected
+PASS future policy selected at boundary
+PASS empty certified corpus
+PASS foreign and restricted content excluded
+PASS exact source quotes
+PASS draft excluded
+29 scenarios passed. Actual local concept-vector cosine retrieval; no trained embeddings, live n8n, model generation or external vector store.

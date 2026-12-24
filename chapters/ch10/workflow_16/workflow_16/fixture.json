@@ -1,0 +1,15 @@
+{
+ "request":{"id":"PROP-001","tenant":"ACME","client":"Fictional client","currency":"INR","max_total_minor":20000000,"max_delivery_days":30,"budget_units":6,"lines":[{"sku":"DISC","qty":1},{"sku":"AUTO","qty":2}]},
+ "catalog":[
+ {"id":"SVC-D1","sku":"DISC","tenant":"ACME","status":"APPROVED","description":"Process discovery workshop","days":5},
+ {"id":"SVC-A1","sku":"AUTO","tenant":"ACME","status":"APPROVED","description":"Automation implementation unit","days":10},
+ {"id":"SVC-A2","sku":"AUTO","tenant":"ACME","status":"DRAFT","description":"Unlimited automation","days":1},
+ {"id":"SVC-X1","sku":"AUTO","tenant":"OTHER","status":"APPROVED","description":"Unrelated service","days":1}
+ ],
+ "prices":[
+ {"id":"PRICE-D1","sku":"DISC","tenant":"ACME","status":"APPROVED","currency":"INR","unit_minor":4000000},
+ {"id":"PRICE-A1","sku":"AUTO","tenant":"ACME","status":"APPROVED","currency":"INR","unit_minor":6000000},
+ {"id":"PRICE-A2","sku":"AUTO","tenant":"ACME","status":"DRAFT","currency":"INR","unit_minor":100000},
+ {"id":"PRICE-X1","sku":"AUTO","tenant":"OTHER","status":"APPROVED","currency":"INR","unit_minor":1}
+ ]
+}

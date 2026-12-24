@@ -1,0 +1,39 @@
+PASS baseline totals
+PASS extractive evidence exact source
+PASS informational email no draft
+PASS clarification draft
+PASS M-004 suspicious_input_marker
+PASS M-005 invalid_evidence_reference
+PASS M-006 provider_refusal
+PASS M-007 provider_incomplete
+PASS M-008 invalid_json
+PASS incomplete snapshot
+PASS prompt version mismatch
+PASS invalid collection
+PASS duplicate message
+PASS invalid email id
+PASS empty subject
+PASS oversized text
+PASS duplicate line
+PASS control chars
+PASS unsupported provider status
+PASS oversized response
+PASS extra recipient property
+PASS extra draft text
+PASS missing intent
+PASS cross-message id
+PASS unsupported intent
+PASS unknown reference
+PASS duplicate reference
+PASS action not in summary
+PASS no summary
+PASS nonstring ref
+PASS inconsistent no reply
+PASS provider error
+PASS JSON null output
+PASS injection marker in subject
+PASS no case-insensitive marker false pass
+PASS empty certified batch
+PASS reverse order
+PASS deterministic replay
+38 scenarios passed. Embedded Code nodes executed with mocked n8n input; no LLM, mailbox or live n8n execution.
