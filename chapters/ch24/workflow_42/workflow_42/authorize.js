@@ -1,0 +1,14 @@
+s.status="PENDING";s.reason=null;
+const {trusted:t,policy:p,snapshot:b}=s;
+const expected=[{phrase:"on time delivery",theme:"DELIVERY",sentiment:"POSITIVE"},{phrase:"late delivery",theme:"DELIVERY",sentiment:"NEGATIVE"},{phrase:"helpful support",theme:"SUPPORT",sentiment:"POSITIVE"},{phrase:"billing issue",theme:"BILLING",sentiment:"NEGATIVE"},{phrase:"easy to use",theme:"PRODUCT",sentiment:"POSITIVE"},{phrase:"cannot sign in",theme:"ACCESS",sentiment:"NEGATIVE"}];
+if(!goodContext(t,"CX_REVIEWER"))return hold("session_invalid");
+if(!scope(p,t)||!id(p.id)||!pos(p.version)||p.status!=="APPROVED"||p.survey_id!=="CSAT-701"||p.survey_version!==2||p.satisfied_min!==4||p.escalation_max!==2||!same(p.cues,expected))return hold("policy_invalid");
+if(!scope(b,t)||!id(b.snapshot_id)||!pos(b.version)||!iso(b.as_of)||Date.parse(b.as_of)>Date.parse(t.as_of)||Date.parse(t.as_of)-Date.parse(b.as_of)>600000||b.window_start!=="2027-02-12"||b.window_end!=="2027-02-18"||b.window_end>=b.as_of.slice(0,10)||!Array.isArray(b.invitations)||b.invitations.length>100||!Array.isArray(b.responses)||b.responses.length>100)return hold("snapshot_invalid_or_stale");
+const inWindow=d=>date(d)&&d>=b.window_start&&d<=b.window_end;
+if(b.invitations.some(i=>!scope(i,t)||!id(i.invitation_id)||!id(i.source_ref)||!id(i.customer_ref)||!pos(i.version)||i.survey_id!==p.survey_id||i.survey_version!==p.survey_version||i.status!=="DELIVERED"||!inWindow(i.delivered_date)||!["ALLOWED","DENIED","UNKNOWN"].includes(i.followup_permission)))return hold("invitation_invalid");
+for(const k of ["invitation_id","source_ref","customer_ref"])if(new Set(b.invitations.map(i=>i[k])).size!==b.invitations.length)return hold("duplicate_invitation");
+const inv=new Map(b.invitations.map(i=>[i.invitation_id,i]));
+if(b.responses.some(r=>!scope(r,t)||!id(r.response_id)||!id(r.source_ref)||!id(r.invitation_id)||!id(r.customer_ref)||!pos(r.version)||!inv.has(r.invitation_id)||inv.get(r.invitation_id).customer_ref!==r.customer_ref||r.survey_id!==p.survey_id||r.survey_version!==p.survey_version||!inWindow(r.response_date)||r.response_date<inv.get(r.invitation_id).delivered_date||!Number.isInteger(r.rating)||r.rating<1||r.rating>5||!["EN","ES","HI"].includes(r.language)||!(r.comment===null||typeof r.comment==="string"&&r.comment.trim().length>0&&r.comment.length<=1000)||typeof r.followup_requested!=="boolean"))return hold("response_invalid");
+for(const k of ["response_id","source_ref","invitation_id"])if(new Set(b.responses.map(r=>r[k])).size!==b.responses.length)return hold("duplicate_response");
+if(b.responses.some(r=>b.invitations.some(i=>i.source_ref===r.source_ref)))return hold("source_ref_conflict");
+return emit();

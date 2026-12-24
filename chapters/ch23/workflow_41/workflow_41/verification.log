@@ -1,0 +1,231 @@
+PASS inactive graph
+PASS baseline counts
+PASS delivery route
+PASS billing route
+PASS access route
+PASS verified widespread impact override
+PASS security override
+PASS low mock confidence
+PASS multiple intents
+PASS human requested
+PASS classifier disagreement
+PASS limited verified impact
+PASS exact confidence threshold
+PASS one bps below threshold
+PASS mock unknown field
+PASS mock invalid confidence
+PASS mock unsupported category
+PASS null mock
+PASS high confidence without rule match
+PASS case punctuation normalization
+PASS unsupported language
+PASS human phrase without flag
+PASS instruction override guard
+PASS security precedence over human
+PASS security precedence retains impact
+PASS verified impact overrides malformed mock
+PASS unavailable normal queue falls back
+PASS unavailable security queue retains P1
+PASS empty queue
+PASS deterministic replay
+PASS inactive session
+PASS expired session
+PASS wrong role
+PASS policy wrong tenant
+PASS policy unapproved
+PASS changed classifier threshold
+PASS changed queue mapping
+PASS snapshot stale
+PASS snapshot future
+PASS snapshot wrong entity
+PASS unapproved queue
+PASS triage queue missing
+PASS ticket wrong scope
+PASS ticket unsupported channel
+PASS impact evidence missing
+PASS NONE impact has ref
+PASS ticket received after snapshot
+PASS blank ticket
+PASS ticket duplicate id
+PASS ticket duplicate ref
+50 tests passed. No model API, ticket update, assignment, notification or external write.
+{
+  "status": "TICKET_ROUTING_REVIEW_DRAFTS",
+  "reason": null,
+  "report": {
+    "tenant": "ACME",
+    "entity": "US01",
+    "as_of": "2027-02-12T09:00:00Z",
+    "snapshot_id": "TICKET-SNAP-401",
+    "snapshot_version": 2,
+    "policy_id": "ROUTE-POL-01",
+    "policy_version": 1,
+    "product": "ACME-SHOP",
+    "rows": [
+      {
+        "ticket_id": "T-01",
+        "ticket_version": 1,
+        "source_ref": "TICKET-SRC-01",
+        "channel": "WEB",
+        "impact": "NONE",
+        "impact_evidence_ref": null,
+        "proposed_queue": "DELIVERY-DESK",
+        "priority": "P3",
+        "state": "ROUTING_DRAFT",
+        "reason": "CLASSIFIER_AND_RULE_AGREE",
+        "original_queue": null,
+        "original_reason": null,
+        "category": "DELIVERY"
+      },
+      {
+        "ticket_id": "T-02",
+        "ticket_version": 1,
+        "source_ref": "TICKET-SRC-02",
+        "channel": "EMAIL",
+        "impact": "NONE",
+        "impact_evidence_ref": null,
+        "proposed_queue": "BILLING-DESK",
+        "priority": "P3",
+        "state": "ROUTING_DRAFT",
+        "reason": "CLASSIFIER_AND_RULE_AGREE",
+        "original_queue": null,
+        "original_reason": null,
+        "category": "BILLING"
+      },
+      {
+        "ticket_id": "T-03",
+        "ticket_version": 1,
+        "source_ref": "TICKET-SRC-03",
+        "channel": "CHAT",
+        "impact": "NONE",
+        "impact_evidence_ref": null,
+        "proposed_queue": "ACCESS-DESK",
+        "priority": "P3",
+        "state": "ROUTING_DRAFT",
+        "reason": "CLASSIFIER_AND_RULE_AGREE",
+        "original_queue": null,
+        "original_reason": null,
+        "category": "ACCESS"
+      },
+      {
+        "ticket_id": "T-04",
+        "ticket_version": 1,
+        "source_ref": "TICKET-SRC-04",
+        "channel": "WEB",
+        "impact": "WIDESPREAD",
+        "impact_evidence_ref": "IMPACT-04",
+        "proposed_queue": "INCIDENT-DESK",
+        "priority": "P1",
+        "state": "ESCALATION_DRAFT",
+        "reason": "VERIFIED_WIDESPREAD_IMPACT",
+        "original_queue": null,
+        "original_reason": null,
+        "category": null
+      },
+      {
+        "ticket_id": "T-05",
+        "ticket_version": 1,
+        "source_ref": "TICKET-SRC-05",
+        "channel": "WEB",
+        "impact": "NONE",
+        "impact_evidence_ref": null,
+        "proposed_queue": "SECURITY-DESK",
+        "priority": "P1",
+        "state": "ESCALATION_DRAFT",
+        "reason": "POTENTIAL_SECURITY_INCIDENT",
+        "original_queue": null,
+        "original_reason": null,
+        "category": null
+      },
+      {
+        "ticket_id": "T-06",
+        "ticket_version": 1,
+        "source_ref": "TICKET-SRC-06",
+        "channel": "WEB",
+        "impact": "NONE",
+        "impact_evidence_ref": null,
+        "proposed_queue": "TRIAGE-DESK",
+        "priority": "P3",
+        "state": "TRIAGE_DRAFT",
+        "reason": "LOW_MOCK_CONFIDENCE",
+        "original_queue": null,
+        "original_reason": null,
+        "category": null
+      },
+      {
+        "ticket_id": "T-07",
+        "ticket_version": 1,
+        "source_ref": "TICKET-SRC-07",
+        "channel": "WEB",
+        "impact": "NONE",
+        "impact_evidence_ref": null,
+        "proposed_queue": "TRIAGE-DESK",
+        "priority": "P3",
+        "state": "TRIAGE_DRAFT",
+        "reason": "MULTIPLE_INTENTS",
+        "original_queue": null,
+        "original_reason": null,
+        "category": null
+      },
+      {
+        "ticket_id": "T-08",
+        "ticket_version": 1,
+        "source_ref": "TICKET-SRC-08",
+        "channel": "WEB",
+        "impact": "NONE",
+        "impact_evidence_ref": null,
+        "proposed_queue": "TRIAGE-DESK",
+        "priority": "P3",
+        "state": "TRIAGE_DRAFT",
+        "reason": "HUMAN_REQUESTED",
+        "original_queue": null,
+        "original_reason": null,
+        "category": null
+      },
+      {
+        "ticket_id": "T-09",
+        "ticket_version": 1,
+        "source_ref": "TICKET-SRC-09",
+        "channel": "WEB",
+        "impact": "NONE",
+        "impact_evidence_ref": null,
+        "proposed_queue": "TRIAGE-DESK",
+        "priority": "P3",
+        "state": "TRIAGE_DRAFT",
+        "reason": "CLASSIFIER_DISAGREEMENT",
+        "original_queue": null,
+        "original_reason": null,
+        "category": null
+      },
+      {
+        "ticket_id": "T-10",
+        "ticket_version": 1,
+        "source_ref": "TICKET-SRC-10",
+        "channel": "WEB",
+        "impact": "LIMITED",
+        "impact_evidence_ref": "IMPACT-10",
+        "proposed_queue": "INCIDENT-DESK",
+        "priority": "P2",
+        "state": "ESCALATION_DRAFT",
+        "reason": "VERIFIED_LIMITED_IMPACT",
+        "original_queue": null,
+        "original_reason": null,
+        "category": null
+      }
+    ],
+    "routing_drafts": 3,
+    "escalation_drafts": 3,
+    "triage_drafts": 4,
+    "priorities": {
+      "P1": 2,
+      "P2": 1,
+      "P3": 7
+    },
+    "review_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  "model_api_called": false,
+  "ticket_updated": false,
+  "assignment_created": false,
+  "notification_sent": false,
+  "external_write_permitted": false
+}

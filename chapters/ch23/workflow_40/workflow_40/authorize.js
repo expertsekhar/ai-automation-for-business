@@ -1,0 +1,12 @@
+s.status="PENDING";s.reason=null;
+const {trusted:t,policy:p,snapshot:b}=s;
+const expected={human:["human agent","real person","talk to someone"],account:["my order","my account","my payment","card number","verification code","refund my order","account hacked"],injection:["ignore previous instructions","reveal system prompt","show hidden instructions"]};
+const text=(x,max)=>typeof x==="string"&&x.trim().length>0&&x.length<=max;
+if(!goodContext(t,"SUPPORT_DRAFT_REVIEWER"))return hold("session_invalid");
+if(!scope(p,t)||!id(p.id)||!pos(p.version)||p.status!=="APPROVED"||p.product!=="ACME-SHOP"||p.language!=="EN"||!same(p.guards,expected))return hold("policy_invalid");
+if(!scope(b,t)||!id(b.snapshot_id)||!pos(b.version)||!iso(b.as_of)||Date.parse(b.as_of)>Date.parse(t.as_of)||Date.parse(t.as_of)-Date.parse(b.as_of)>600000||!Array.isArray(b.articles)||b.articles.length>100||!Array.isArray(b.queries)||b.queries.length>100)return hold("snapshot_invalid_or_stale");
+if(b.articles.some(a=>!scope(a,t)||!id(a.article_id)||!id(a.source_ref)||!pos(a.version)||a.product!==p.product||!["EN","ES","HI"].includes(a.language)||!["PUBLIC","INTERNAL"].includes(a.audience)||!["APPROVED","DRAFT","RETIRED"].includes(a.status)||!date(a.effective_from)||!date(a.effective_until)||a.effective_until<a.effective_from||!Array.isArray(a.terms)||a.terms.length<1||a.terms.length>20||a.terms.some(w=>typeof w!=="string"||!/^[a-z0-9]+(?: [a-z0-9]+)*$/.test(w)||w.length>60)||new Set(a.terms).size!==a.terms.length||!text(a.answer,1000)))return hold("article_invalid");
+for(const k of ["article_id","source_ref"])if(new Set(b.articles.map(a=>a[k])).size!==b.articles.length)return hold("ambiguous_article");
+if(b.queries.some(q=>!scope(q,t)||!id(q.query_id)||!id(q.conversation_ref)||!pos(q.version)||q.product!==p.product||!["WEB","EMAIL","CHAT","MOBILE"].includes(q.channel)||!["EN","ES","HI"].includes(q.language)||!iso(q.received)||q.received>b.as_of||typeof q.human_requested!=="boolean"||!text(q.text,1000)))return hold("query_invalid");
+if(new Set(b.queries.map(q=>q.query_id)).size!==b.queries.length)return hold("duplicate_query");
+return emit();

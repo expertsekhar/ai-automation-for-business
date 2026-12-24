@@ -1,0 +1,280 @@
+PASS inactive graph
+PASS baseline counts
+PASS C-01 decline and renewal
+PASS C-02 all thresholds inclusive
+PASS C-03 weak decline
+PASS C-04 insufficient baseline
+PASS C-05 permission denied
+PASS C-06 cooldown
+PASS C-07 service recovery despite denied promotional contact
+PASS C-08 cancellation precedes open case
+PASS C-09 inactive
+PASS C-10 active outreach
+PASS renewal same day passes
+PASS renewal 31 days out
+PASS past renewal data review
+PASS below decline threshold
+PASS prior 9 below minimum
+PASS growth is negative decline no signal
+PASS cooldown 14 days inclusive passes
+PASS cooldown 13 days blocks
+PASS unknown permission blocks
+PASS multiple suppression reasons
+PASS service precedes opportunity
+PASS cancellation precedes opportunity
+PASS exact inputs reproducible
+PASS empty snapshot
+PASS source evidence retained
+PASS inactive session
+PASS expired session
+PASS wrong role
+PASS policy wrong scope
+PASS unapproved policy
+PASS changed threshold
+PASS stale snapshot
+PASS future snapshot
+PASS snapshot wrong tenant
+PASS wrong window
+PASS profile wrong entity
+PASS negative usage
+PASS fractional events
+PASS active missing renewal
+PASS invalid renewal date
+PASS inactive renewal supplied
+PASS unknown contact value
+PASS future contact date
+PASS missing usage evidence
+PASS duplicate customer
+PASS duplicate usage source
+PASS duplicate renewal source
+PASS duplicate case ref
+50 tests passed. No model API, customer contact, offer, subscription change, case or external write.
+{
+  "status": "RETENTION_REVIEW_DRAFT",
+  "reason": null,
+  "report": {
+    "tenant": "ACME",
+    "entity": "US01",
+    "as_of": "2027-02-19T09:00:00Z",
+    "snapshot_id": "RET-SNAP-601",
+    "snapshot_version": 2,
+    "policy_id": "RET-POL-01",
+    "policy_version": 1,
+    "product": "ACME-PLUS",
+    "prior_window": [
+      "2027-01-22",
+      "2027-02-04"
+    ],
+    "current_window": [
+      "2027-02-05",
+      "2027-02-18"
+    ],
+    "rows": [
+      {
+        "customer_ref": "CUST-01",
+        "profile_version": 1,
+        "source_ref": "PROFILE-SRC-01",
+        "usage_evidence_ref": "USAGE-01",
+        "renewal_evidence_ref": "RENEW-01",
+        "open_case_ref": null,
+        "cancellation_request_ref": null,
+        "prior_events": 20,
+        "current_events": 8,
+        "decline_bps": 6000,
+        "days_to_renewal": 15,
+        "contact_permission": "ALLOWED",
+        "state": "RETENTION_OPPORTUNITY_DRAFT",
+        "reasons": [
+          "USAGE_DECLINE_AND_RENEWAL_WINDOW"
+        ],
+        "next_action": "REVIEW_ADOPTION_HELP"
+      },
+      {
+        "customer_ref": "CUST-02",
+        "profile_version": 1,
+        "source_ref": "PROFILE-SRC-02",
+        "usage_evidence_ref": "USAGE-02",
+        "renewal_evidence_ref": "RENEW-02",
+        "open_case_ref": null,
+        "cancellation_request_ref": null,
+        "prior_events": 10,
+        "current_events": 5,
+        "decline_bps": 5000,
+        "days_to_renewal": 30,
+        "contact_permission": "ALLOWED",
+        "state": "RETENTION_OPPORTUNITY_DRAFT",
+        "reasons": [
+          "USAGE_DECLINE_AND_RENEWAL_WINDOW"
+        ],
+        "next_action": "REVIEW_ADOPTION_HELP"
+      },
+      {
+        "customer_ref": "CUST-03",
+        "profile_version": 1,
+        "source_ref": "PROFILE-SRC-03",
+        "usage_evidence_ref": "USAGE-03",
+        "renewal_evidence_ref": "RENEW-03",
+        "open_case_ref": null,
+        "cancellation_request_ref": null,
+        "prior_events": 20,
+        "current_events": 15,
+        "decline_bps": 2500,
+        "days_to_renewal": 10,
+        "contact_permission": "ALLOWED",
+        "state": "NO_ALERT",
+        "reasons": [
+          "RULE_NOT_MET"
+        ],
+        "next_action": null
+      },
+      {
+        "customer_ref": "CUST-04",
+        "profile_version": 1,
+        "source_ref": "PROFILE-SRC-04",
+        "usage_evidence_ref": "USAGE-04",
+        "renewal_evidence_ref": "RENEW-04",
+        "open_case_ref": null,
+        "cancellation_request_ref": null,
+        "prior_events": 0,
+        "current_events": 0,
+        "decline_bps": null,
+        "days_to_renewal": 10,
+        "contact_permission": "ALLOWED",
+        "state": "NO_ALERT",
+        "reasons": [
+          "INSUFFICIENT_USAGE_BASELINE"
+        ],
+        "next_action": null
+      },
+      {
+        "customer_ref": "CUST-05",
+        "profile_version": 1,
+        "source_ref": "PROFILE-SRC-05",
+        "usage_evidence_ref": "USAGE-05",
+        "renewal_evidence_ref": "RENEW-05",
+        "open_case_ref": null,
+        "cancellation_request_ref": null,
+        "prior_events": 40,
+        "current_events": 10,
+        "decline_bps": 7500,
+        "days_to_renewal": 7,
+        "contact_permission": "DENIED",
+        "state": "CONTACT_SUPPRESSED",
+        "reasons": [
+          "CONTACT_PERMISSION_NOT_ALLOWED"
+        ],
+        "next_action": null
+      },
+      {
+        "customer_ref": "CUST-06",
+        "profile_version": 1,
+        "source_ref": "PROFILE-SRC-06",
+        "usage_evidence_ref": "USAGE-06",
+        "renewal_evidence_ref": "RENEW-06",
+        "open_case_ref": null,
+        "cancellation_request_ref": null,
+        "prior_events": 40,
+        "current_events": 10,
+        "decline_bps": 7500,
+        "days_to_renewal": 7,
+        "contact_permission": "ALLOWED",
+        "state": "CONTACT_SUPPRESSED",
+        "reasons": [
+          "CONTACT_COOLDOWN"
+        ],
+        "next_action": null
+      },
+      {
+        "customer_ref": "CUST-07",
+        "profile_version": 1,
+        "source_ref": "PROFILE-SRC-07",
+        "usage_evidence_ref": "USAGE-07",
+        "renewal_evidence_ref": "RENEW-07",
+        "open_case_ref": "CASE-07",
+        "cancellation_request_ref": null,
+        "prior_events": 30,
+        "current_events": 4,
+        "decline_bps": 8666,
+        "days_to_renewal": 10,
+        "contact_permission": "DENIED",
+        "state": "SERVICE_RECOVERY_REVIEW",
+        "reasons": [
+          "OPEN_ESCALATED_CASE"
+        ],
+        "next_action": "REVIEW_OPEN_CASE"
+      },
+      {
+        "customer_ref": "CUST-08",
+        "profile_version": 1,
+        "source_ref": "PROFILE-SRC-08",
+        "usage_evidence_ref": "USAGE-08",
+        "renewal_evidence_ref": "RENEW-08",
+        "open_case_ref": "CASE-08",
+        "cancellation_request_ref": "CANCEL-08",
+        "prior_events": 30,
+        "current_events": 4,
+        "decline_bps": 8666,
+        "days_to_renewal": 10,
+        "contact_permission": "ALLOWED",
+        "state": "CANCELLATION_SUPPORT_REVIEW",
+        "reasons": [
+          "CANCELLATION_REQUEST"
+        ],
+        "next_action": "REVIEW_CANCELLATION_SUPPORT"
+      },
+      {
+        "customer_ref": "CUST-09",
+        "profile_version": 1,
+        "source_ref": "PROFILE-SRC-09",
+        "usage_evidence_ref": "USAGE-09",
+        "renewal_evidence_ref": null,
+        "open_case_ref": null,
+        "cancellation_request_ref": null,
+        "prior_events": 20,
+        "current_events": 0,
+        "decline_bps": 10000,
+        "days_to_renewal": null,
+        "contact_permission": "ALLOWED",
+        "state": "NO_ALERT",
+        "reasons": [
+          "INACTIVE_SUBSCRIPTION"
+        ],
+        "next_action": null
+      },
+      {
+        "customer_ref": "CUST-10",
+        "profile_version": 1,
+        "source_ref": "PROFILE-SRC-10",
+        "usage_evidence_ref": "USAGE-10",
+        "renewal_evidence_ref": "RENEW-10",
+        "open_case_ref": null,
+        "cancellation_request_ref": null,
+        "prior_events": 20,
+        "current_events": 4,
+        "decline_bps": 8000,
+        "days_to_renewal": 25,
+        "contact_permission": "ALLOWED",
+        "state": "CONTACT_SUPPRESSED",
+        "reasons": [
+          "EXISTING_OUTREACH"
+        ],
+        "next_action": null
+      }
+    ],
+    "counts": {
+      "RETENTION_OPPORTUNITY_DRAFT": 2,
+      "CONTACT_SUPPRESSED": 3,
+      "SERVICE_RECOVERY_REVIEW": 1,
+      "CANCELLATION_SUPPORT_REVIEW": 1,
+      "NO_ALERT": 3,
+      "DATA_REVIEW": 0
+    },
+    "review_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  "model_api_called": false,
+  "customer_contacted": false,
+  "offer_created": false,
+  "subscription_changed": false,
+  "case_created": false,
+  "external_write_permitted": false
+}

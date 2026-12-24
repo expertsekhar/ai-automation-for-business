@@ -1,0 +1,490 @@
+PASS inactive graph and Code nodes
+PASS exact replay
+PASS snapshot lineage
+PASS expired context
+PASS disabled context
+PASS wrong role
+PASS foreign policy
+PASS unapproved policy
+PASS unsupported age
+PASS stale snapshot
+PASS future snapshot
+PASS foreign snapshot
+PASS invalid date
+PASS baseline counts
+PASS 7 reviews including 1 existing-case draft
+PASS late recorded older scan preserves delivery
+PASS reverse input order stable
+PASS delivered late actual
+PASS forecast late only
+PASS overdue no ETA
+PASS stale tracking
+PASS within fresh ETA
+PASS cancelled not overdue
+PASS exception existing case
+PASS missing tracking
+PASS stale carrier ETA
+PASS delivery at promise on time
+PASS ETA at promise on track
+PASS promise at evaluation not yet overdue
+PASS promise passed overrides stale event
+PASS promise passed overrides carrier exception
+PASS event age exactly 24h not stale
+PASS ETA age exactly 12h usable
+PASS ETA in past
+PASS missing ETA
+PASS terminal followed by active event
+PASS two terminal events
+PASS same occurrence time
+PASS stable case key
+PASS promise change alters key
+PASS no action rows have no review key
+PASS empty snapshot
+PASS freshness boundary
+PASS foreign shipment
+PASS duplicate shipment
+PASS duplicate promise reference
+PASS missing promise
+PASS duplicate case reference
+PASS foreign carrier event
+PASS duplicate event id
+PASS duplicate carrier ref
+PASS event after record
+PASS record after snapshot
+PASS unknown status
+PASS foreign ETA
+PASS ETA before publication
+PASS ETA published after snapshot
+PASS duplicate ETA reference
+PASS case/source conflict
+59 tests passed. Offline review-only execution.
+{
+  "status": "SHIPMENT_REVIEW_DRAFT",
+  "reason": null,
+  "report": {
+    "tenant": "ACME",
+    "entity": "IN01",
+    "as_of": "2027-02-20T12:00:00Z",
+    "policy_id": "SHIP-POL-25",
+    "policy_version": 1,
+    "snapshot_id": "SHIP-SNAP-801",
+    "snapshot_version": 3,
+    "rows": [
+      {
+        "shipment_id": "SHP-01",
+        "source_ref": "TMS-01",
+        "version": 1,
+        "promise_ref": "PROMISE-01",
+        "promise_version": 2,
+        "promised_at": "2027-02-20T10:00:00Z",
+        "latest_event": {
+          "event_id": "EV-01-02",
+          "source_ref": "CARRIER-01-02",
+          "version": 1,
+          "state": "DELIVERED",
+          "event_time": "2027-02-20T09:00:00Z",
+          "record_time": "2027-02-20T09:05:00Z"
+        },
+        "event_evidence": [
+          {
+            "event_id": "EV-01-01",
+            "source_ref": "CARRIER-01-01",
+            "version": 1,
+            "state": "IN_TRANSIT",
+            "event_time": "2027-02-19T18:00:00Z",
+            "record_time": "2027-02-20T09:30:00Z"
+          },
+          {
+            "event_id": "EV-01-02",
+            "source_ref": "CARRIER-01-02",
+            "version": 1,
+            "state": "DELIVERED",
+            "event_time": "2027-02-20T09:00:00Z",
+            "record_time": "2027-02-20T09:05:00Z"
+          }
+        ],
+        "event_age_hours": 3,
+        "eta_evidence": null,
+        "eta_age_hours": null,
+        "eta_usable": false,
+        "actual_late_minutes": 0,
+        "forecast_late_minutes": null,
+        "overdue_minutes": null,
+        "disposition": "DELIVERED_ON_TIME",
+        "reason": "DELIVERY_EVENT",
+        "existing_case_ref": null,
+        "review_mode": null,
+        "review_key": null
+      },
+      {
+        "shipment_id": "SHP-02",
+        "source_ref": "TMS-02",
+        "version": 1,
+        "promise_ref": "PROMISE-02",
+        "promise_version": 2,
+        "promised_at": "2027-02-20T08:00:00Z",
+        "latest_event": {
+          "event_id": "EV-02-01",
+          "source_ref": "CARRIER-02-01",
+          "version": 1,
+          "state": "DELIVERED",
+          "event_time": "2027-02-20T10:00:00Z",
+          "record_time": "2027-02-20T10:05:00Z"
+        },
+        "event_evidence": [
+          {
+            "event_id": "EV-02-01",
+            "source_ref": "CARRIER-02-01",
+            "version": 1,
+            "state": "DELIVERED",
+            "event_time": "2027-02-20T10:00:00Z",
+            "record_time": "2027-02-20T10:05:00Z"
+          }
+        ],
+        "event_age_hours": 2,
+        "eta_evidence": null,
+        "eta_age_hours": null,
+        "eta_usable": false,
+        "actual_late_minutes": 120,
+        "forecast_late_minutes": null,
+        "overdue_minutes": null,
+        "disposition": "DELIVERED_LATE_REVIEW",
+        "reason": "DELIVERY_EVENT",
+        "existing_case_ref": null,
+        "review_mode": "NEW_REVIEW_DRAFT",
+        "review_key": "ACME:IN01:SHP-02:2"
+      },
+      {
+        "shipment_id": "SHP-03",
+        "source_ref": "TMS-03",
+        "version": 1,
+        "promise_ref": "PROMISE-03",
+        "promise_version": 2,
+        "promised_at": "2027-02-20T16:00:00Z",
+        "latest_event": {
+          "event_id": "EV-03-01",
+          "source_ref": "CARRIER-03-01",
+          "version": 1,
+          "state": "IN_TRANSIT",
+          "event_time": "2027-02-20T09:00:00Z",
+          "record_time": "2027-02-20T09:05:00Z"
+        },
+        "event_evidence": [
+          {
+            "event_id": "EV-03-01",
+            "source_ref": "CARRIER-03-01",
+            "version": 1,
+            "state": "IN_TRANSIT",
+            "event_time": "2027-02-20T09:00:00Z",
+            "record_time": "2027-02-20T09:05:00Z"
+          }
+        ],
+        "event_age_hours": 3,
+        "eta_evidence": {
+          "tenant": "ACME",
+          "entity": "IN01",
+          "source_ref": "ETA-03",
+          "version": 1,
+          "eta": "2027-02-20T20:00:00Z",
+          "published": "2027-02-20T10:00:00Z"
+        },
+        "eta_age_hours": 2,
+        "eta_usable": true,
+        "actual_late_minutes": null,
+        "forecast_late_minutes": 240,
+        "overdue_minutes": null,
+        "disposition": "FORECAST_LATE_REVIEW",
+        "reason": "CARRIER_ETA_AFTER_PROMISE",
+        "existing_case_ref": null,
+        "review_mode": "NEW_REVIEW_DRAFT",
+        "review_key": "ACME:IN01:SHP-03:2"
+      },
+      {
+        "shipment_id": "SHP-04",
+        "source_ref": "TMS-04",
+        "version": 1,
+        "promise_ref": "PROMISE-04",
+        "promise_version": 2,
+        "promised_at": "2027-02-20T11:00:00Z",
+        "latest_event": {
+          "event_id": "EV-04-01",
+          "source_ref": "CARRIER-04-01",
+          "version": 1,
+          "state": "IN_TRANSIT",
+          "event_time": "2027-02-20T08:00:00Z",
+          "record_time": "2027-02-20T08:05:00Z"
+        },
+        "event_evidence": [
+          {
+            "event_id": "EV-04-01",
+            "source_ref": "CARRIER-04-01",
+            "version": 1,
+            "state": "IN_TRANSIT",
+            "event_time": "2027-02-20T08:00:00Z",
+            "record_time": "2027-02-20T08:05:00Z"
+          }
+        ],
+        "event_age_hours": 4,
+        "eta_evidence": null,
+        "eta_age_hours": null,
+        "eta_usable": false,
+        "actual_late_minutes": null,
+        "forecast_late_minutes": null,
+        "overdue_minutes": 60,
+        "disposition": "OVERDUE_REVIEW",
+        "reason": "PROMISE_PASSED_WITHOUT_TERMINAL_EVENT",
+        "existing_case_ref": null,
+        "review_mode": "NEW_REVIEW_DRAFT",
+        "review_key": "ACME:IN01:SHP-04:2"
+      },
+      {
+        "shipment_id": "SHP-05",
+        "source_ref": "TMS-05",
+        "version": 1,
+        "promise_ref": "PROMISE-05",
+        "promise_version": 2,
+        "promised_at": "2027-02-21T18:00:00Z",
+        "latest_event": {
+          "event_id": "EV-05-01",
+          "source_ref": "CARRIER-05-01",
+          "version": 1,
+          "state": "IN_TRANSIT",
+          "event_time": "2027-02-19T10:00:00Z",
+          "record_time": "2027-02-19T10:05:00Z"
+        },
+        "event_evidence": [
+          {
+            "event_id": "EV-05-01",
+            "source_ref": "CARRIER-05-01",
+            "version": 1,
+            "state": "IN_TRANSIT",
+            "event_time": "2027-02-19T10:00:00Z",
+            "record_time": "2027-02-19T10:05:00Z"
+          }
+        ],
+        "event_age_hours": 26,
+        "eta_evidence": null,
+        "eta_age_hours": null,
+        "eta_usable": false,
+        "actual_late_minutes": null,
+        "forecast_late_minutes": null,
+        "overdue_minutes": null,
+        "disposition": "TRACKING_STALE_REVIEW",
+        "reason": "EVENT_AGE_EXCEEDS_LIMIT",
+        "existing_case_ref": null,
+        "review_mode": "NEW_REVIEW_DRAFT",
+        "review_key": "ACME:IN01:SHP-05:2"
+      },
+      {
+        "shipment_id": "SHP-06",
+        "source_ref": "TMS-06",
+        "version": 1,
+        "promise_ref": "PROMISE-06",
+        "promise_version": 2,
+        "promised_at": "2027-02-20T18:00:00Z",
+        "latest_event": {
+          "event_id": "EV-06-01",
+          "source_ref": "CARRIER-06-01",
+          "version": 1,
+          "state": "OUT_FOR_DELIVERY",
+          "event_time": "2027-02-20T10:00:00Z",
+          "record_time": "2027-02-20T10:05:00Z"
+        },
+        "event_evidence": [
+          {
+            "event_id": "EV-06-01",
+            "source_ref": "CARRIER-06-01",
+            "version": 1,
+            "state": "OUT_FOR_DELIVERY",
+            "event_time": "2027-02-20T10:00:00Z",
+            "record_time": "2027-02-20T10:05:00Z"
+          }
+        ],
+        "event_age_hours": 2,
+        "eta_evidence": {
+          "tenant": "ACME",
+          "entity": "IN01",
+          "source_ref": "ETA-06",
+          "version": 1,
+          "eta": "2027-02-20T17:00:00Z",
+          "published": "2027-02-20T11:00:00Z"
+        },
+        "eta_age_hours": 1,
+        "eta_usable": true,
+        "actual_late_minutes": null,
+        "forecast_late_minutes": 0,
+        "overdue_minutes": null,
+        "disposition": "ON_TRACK",
+        "reason": "FRESH_ETA_WITHIN_PROMISE",
+        "existing_case_ref": null,
+        "review_mode": null,
+        "review_key": null
+      },
+      {
+        "shipment_id": "SHP-07",
+        "source_ref": "TMS-07",
+        "version": 1,
+        "promise_ref": "PROMISE-07",
+        "promise_version": 2,
+        "promised_at": "2027-02-20T08:00:00Z",
+        "latest_event": {
+          "event_id": "EV-07-01",
+          "source_ref": "CARRIER-07-01",
+          "version": 1,
+          "state": "CANCELLED",
+          "event_time": "2027-02-20T07:00:00Z",
+          "record_time": "2027-02-20T07:05:00Z"
+        },
+        "event_evidence": [
+          {
+            "event_id": "EV-07-01",
+            "source_ref": "CARRIER-07-01",
+            "version": 1,
+            "state": "CANCELLED",
+            "event_time": "2027-02-20T07:00:00Z",
+            "record_time": "2027-02-20T07:05:00Z"
+          }
+        ],
+        "event_age_hours": 5,
+        "eta_evidence": null,
+        "eta_age_hours": null,
+        "eta_usable": false,
+        "actual_late_minutes": null,
+        "forecast_late_minutes": null,
+        "overdue_minutes": null,
+        "disposition": "CANCELLED",
+        "reason": "CANCELLATION_EVENT",
+        "existing_case_ref": null,
+        "review_mode": null,
+        "review_key": null
+      },
+      {
+        "shipment_id": "SHP-08",
+        "source_ref": "TMS-08",
+        "version": 1,
+        "promise_ref": "PROMISE-08",
+        "promise_version": 2,
+        "promised_at": "2027-02-20T18:00:00Z",
+        "latest_event": {
+          "event_id": "EV-08-01",
+          "source_ref": "CARRIER-08-01",
+          "version": 1,
+          "state": "EXCEPTION",
+          "event_time": "2027-02-20T11:00:00Z",
+          "record_time": "2027-02-20T11:05:00Z"
+        },
+        "event_evidence": [
+          {
+            "event_id": "EV-08-01",
+            "source_ref": "CARRIER-08-01",
+            "version": 1,
+            "state": "EXCEPTION",
+            "event_time": "2027-02-20T11:00:00Z",
+            "record_time": "2027-02-20T11:05:00Z"
+          }
+        ],
+        "event_age_hours": 1,
+        "eta_evidence": null,
+        "eta_age_hours": null,
+        "eta_usable": false,
+        "actual_late_minutes": null,
+        "forecast_late_minutes": null,
+        "overdue_minutes": null,
+        "disposition": "EXCEPTION_REVIEW",
+        "reason": "CARRIER_EXCEPTION",
+        "existing_case_ref": "CASE-08",
+        "review_mode": "UPDATE_EXISTING_DRAFT",
+        "review_key": "ACME:IN01:SHP-08:2"
+      },
+      {
+        "shipment_id": "SHP-09",
+        "source_ref": "TMS-09",
+        "version": 1,
+        "promise_ref": "PROMISE-09",
+        "promise_version": 2,
+        "promised_at": "2027-02-21T18:00:00Z",
+        "latest_event": null,
+        "event_evidence": [],
+        "event_age_hours": null,
+        "eta_evidence": null,
+        "eta_age_hours": null,
+        "eta_usable": false,
+        "actual_late_minutes": null,
+        "forecast_late_minutes": null,
+        "overdue_minutes": null,
+        "disposition": "DATA_REVIEW",
+        "reason": "NO_TRACKING_EVENTS",
+        "existing_case_ref": null,
+        "review_mode": "NEW_REVIEW_DRAFT",
+        "review_key": "ACME:IN01:SHP-09:2"
+      },
+      {
+        "shipment_id": "SHP-10",
+        "source_ref": "TMS-10",
+        "version": 1,
+        "promise_ref": "PROMISE-10",
+        "promise_version": 2,
+        "promised_at": "2027-02-21T18:00:00Z",
+        "latest_event": {
+          "event_id": "EV-10-01",
+          "source_ref": "CARRIER-10-01",
+          "version": 1,
+          "state": "IN_TRANSIT",
+          "event_time": "2027-02-20T09:00:00Z",
+          "record_time": "2027-02-20T09:05:00Z"
+        },
+        "event_evidence": [
+          {
+            "event_id": "EV-10-01",
+            "source_ref": "CARRIER-10-01",
+            "version": 1,
+            "state": "IN_TRANSIT",
+            "event_time": "2027-02-20T09:00:00Z",
+            "record_time": "2027-02-20T09:05:00Z"
+          }
+        ],
+        "event_age_hours": 3,
+        "eta_evidence": {
+          "tenant": "ACME",
+          "entity": "IN01",
+          "source_ref": "ETA-10",
+          "version": 1,
+          "eta": "2027-02-21T16:00:00Z",
+          "published": "2027-02-19T23:00:00Z"
+        },
+        "eta_age_hours": 13,
+        "eta_usable": false,
+        "actual_late_minutes": null,
+        "forecast_late_minutes": null,
+        "overdue_minutes": null,
+        "disposition": "ETA_DATA_REVIEW",
+        "reason": "ETA_STALE",
+        "existing_case_ref": null,
+        "review_mode": "NEW_REVIEW_DRAFT",
+        "review_key": "ACME:IN01:SHP-10:2"
+      }
+    ],
+    "counts": {
+      "DELIVERED_ON_TIME": 1,
+      "DELIVERED_LATE_REVIEW": 1,
+      "FORECAST_LATE_REVIEW": 1,
+      "OVERDUE_REVIEW": 1,
+      "TRACKING_STALE_REVIEW": 1,
+      "ON_TRACK": 1,
+      "CANCELLED": 1,
+      "EXCEPTION_REVIEW": 1,
+      "DATA_REVIEW": 1,
+      "ETA_DATA_REVIEW": 1
+    },
+    "review_drafts": 7,
+    "existing_case_drafts": 1,
+    "review_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  "model_api_called": false,
+  "case_created": false,
+  "case_updated": false,
+  "customer_contacted": false,
+  "carrier_contacted": false,
+  "delivery_promise_changed": false,
+  "external_write_permitted": false
+}

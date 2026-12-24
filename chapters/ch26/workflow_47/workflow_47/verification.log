@@ -1,0 +1,928 @@
+PASS inactive graph and Code nodes
+PASS exact replay
+PASS snapshot lineage
+PASS expired context
+PASS disabled context
+PASS wrong role
+PASS foreign policy
+PASS unapproved policy
+PASS unsupported age
+PASS stale snapshot
+PASS future snapshot
+PASS foreign snapshot
+PASS invalid date
+PASS baseline counts
+PASS REQ-01 paid no personal route
+PASS REQ-01 fully recorded ready
+PASS REQ-02 privacy missing at stage 2
+PASS REQ-03 stage 1 pending
+PASS REQ-04 reviewer rejected
+PASS REQ-05 expired
+PASS REQ-06 self assignment held
+PASS REQ-07 stale vote held
+PASS REQ-08 vote too early
+PASS REQ-09 free stage 3 procurement only
+PASS REQ-10 free personal complete
+PASS replay key stable
+PASS request version changes key and stales decisions
+PASS response at deadline accepted
+PASS one second late vote data review
+PASS deadline equal evaluation pending
+PASS deadline passed expires
+PASS rejection persists after deadline
+PASS all timely votes remain ready after response deadline
+PASS parallel vote order stable
+PASS missing finance vote pending at stage 3
+PASS same reviewer for two roles blocks
+PASS directory assignment missing
+PASS duplicate assignment role
+PASS unassigned decision actor
+PASS decision wrong request
+PASS decision wrong policy version
+PASS request wrong policy
+PASS unknown personal data abstains
+PASS one minor unit still finance
+PASS changed spend to zero needs reassignment/version
+PASS stage timestamp equal gate ambiguous
+PASS stage timestamp before gate blocks
+PASS later vote after rejection blocked
+PASS same stage rejection ends route
+PASS multiple decisions same role blocked
+PASS vote before submission blocks
+PASS empty snapshot
+PASS freshness boundary
+PASS finance policy altered
+PASS foreign request
+PASS duplicate request id
+PASS duplicate request source
+PASS negative spend
+PASS fractional minor unit
+PASS wrong currency
+PASS deadline before submission
+PASS foreign assignment
+PASS duplicate assignment reference
+PASS foreign decision
+PASS duplicate decision id
+PASS duplicate decision source
+PASS future decision
+PASS unknown outcome
+68 tests passed. Offline review-only execution.
+{
+  "status": "APPROVAL_REVIEW_DRAFT",
+  "reason": null,
+  "report": {
+    "tenant": "ACME",
+    "entity": "IN01",
+    "as_of": "2027-02-21T12:00:00Z",
+    "policy_id": "APP-POL-26",
+    "policy_version": 1,
+    "snapshot_id": "APP-SNAP-902",
+    "snapshot_version": 3,
+    "rows": [
+      {
+        "request_id": "REQ-01",
+        "source_ref": "REQUEST-01",
+        "request_version": 2,
+        "requester": "USER-01",
+        "policy_id": "APP-POL-26",
+        "policy_version": 1,
+        "personal_data": "NO",
+        "currency": "INR",
+        "annual_spend_minor": 2500000,
+        "submitted_at": "2027-02-20T09:00:00Z",
+        "due_at": "2027-02-22T18:00:00Z",
+        "required_stages": [
+          [
+            "DEPT_OWNER"
+          ],
+          [
+            "SECURITY"
+          ],
+          [
+            "PROCUREMENT",
+            "FINANCE"
+          ]
+        ],
+        "completed_stages": 3,
+        "stage": null,
+        "pending_roles": [],
+        "disposition": "READY_FOR_FINAL_REVIEW",
+        "reason": "ALL_REQUIRED_APPROVALS_RECORDED",
+        "assignment_evidence": [
+          {
+            "role": "DEPT_OWNER",
+            "actor": "DEPT-OWNER-01",
+            "source_ref": "ASSIGN-01-1",
+            "version": 1
+          },
+          {
+            "role": "SECURITY",
+            "actor": "SECURITY-01",
+            "source_ref": "ASSIGN-01-2",
+            "version": 1
+          },
+          {
+            "role": "PROCUREMENT",
+            "actor": "PROCUREMENT-01",
+            "source_ref": "ASSIGN-01-3",
+            "version": 1
+          },
+          {
+            "role": "FINANCE",
+            "actor": "FINANCE-01",
+            "source_ref": "ASSIGN-01-4",
+            "version": 1
+          }
+        ],
+        "decision_evidence": [
+          {
+            "decision_id": "VOTE-01-1",
+            "source_ref": "DECISION-01-1",
+            "version": 1,
+            "request_id": "REQ-01",
+            "request_version": 2,
+            "policy_id": "APP-POL-26",
+            "policy_version": 1,
+            "role": "DEPT_OWNER",
+            "actor": "DEPT-OWNER-01",
+            "outcome": "APPROVE",
+            "decided_at": "2027-02-20T10:00:00Z"
+          },
+          {
+            "decision_id": "VOTE-01-2",
+            "source_ref": "DECISION-01-2",
+            "version": 1,
+            "request_id": "REQ-01",
+            "request_version": 2,
+            "policy_id": "APP-POL-26",
+            "policy_version": 1,
+            "role": "SECURITY",
+            "actor": "SECURITY-01",
+            "outcome": "APPROVE",
+            "decided_at": "2027-02-20T11:00:00Z"
+          },
+          {
+            "decision_id": "VOTE-01-3",
+            "source_ref": "DECISION-01-3",
+            "version": 1,
+            "request_id": "REQ-01",
+            "request_version": 2,
+            "policy_id": "APP-POL-26",
+            "policy_version": 1,
+            "role": "PROCUREMENT",
+            "actor": "PROCUREMENT-01",
+            "outcome": "APPROVE",
+            "decided_at": "2027-02-20T12:00:00Z"
+          },
+          {
+            "decision_id": "VOTE-01-4",
+            "source_ref": "DECISION-01-4",
+            "version": 1,
+            "request_id": "REQ-01",
+            "request_version": 2,
+            "policy_id": "APP-POL-26",
+            "policy_version": 1,
+            "role": "FINANCE",
+            "actor": "FINANCE-01",
+            "outcome": "APPROVE",
+            "decided_at": "2027-02-20T12:00:00Z"
+          }
+        ],
+        "review_key": "ACME:IN01:REQ-01:2:APP-POL-26:1"
+      },
+      {
+        "request_id": "REQ-02",
+        "source_ref": "REQUEST-02",
+        "request_version": 2,
+        "requester": "USER-02",
+        "policy_id": "APP-POL-26",
+        "policy_version": 1,
+        "personal_data": "YES",
+        "currency": "INR",
+        "annual_spend_minor": 7500000,
+        "submitted_at": "2027-02-20T09:00:00Z",
+        "due_at": "2027-02-22T18:00:00Z",
+        "required_stages": [
+          [
+            "DEPT_OWNER"
+          ],
+          [
+            "SECURITY",
+            "PRIVACY"
+          ],
+          [
+            "PROCUREMENT",
+            "FINANCE"
+          ]
+        ],
+        "completed_stages": 1,
+        "stage": 2,
+        "pending_roles": [
+          "PRIVACY"
+        ],
+        "disposition": "PENDING",
+        "reason": "AWAITING_REQUIRED_REVIEWERS",
+        "assignment_evidence": [
+          {
+            "role": "DEPT_OWNER",
+            "actor": "DEPT-OWNER-02",
+            "source_ref": "ASSIGN-02-1",
+            "version": 1
+          },
+          {
+            "role": "SECURITY",
+            "actor": "SECURITY-02",
+            "source_ref": "ASSIGN-02-2",
+            "version": 1
+          },
+          {
+            "role": "PRIVACY",
+            "actor": "PRIVACY-02",
+            "source_ref": "ASSIGN-02-3",
+            "version": 1
+          },
+          {
+            "role": "PROCUREMENT",
+            "actor": "PROCUREMENT-02",
+            "source_ref": "ASSIGN-02-4",
+            "version": 1
+          },
+          {
+            "role": "FINANCE",
+            "actor": "FINANCE-02",
+            "source_ref": "ASSIGN-02-5",
+            "version": 1
+          }
+        ],
+        "decision_evidence": [
+          {
+            "decision_id": "VOTE-02-1",
+            "source_ref": "DECISION-02-1",
+            "version": 1,
+            "request_id": "REQ-02",
+            "request_version": 2,
+            "policy_id": "APP-POL-26",
+            "policy_version": 1,
+            "role": "DEPT_OWNER",
+            "actor": "DEPT-OWNER-02",
+            "outcome": "APPROVE",
+            "decided_at": "2027-02-20T10:00:00Z"
+          },
+          {
+            "decision_id": "VOTE-02-2",
+            "source_ref": "DECISION-02-2",
+            "version": 1,
+            "request_id": "REQ-02",
+            "request_version": 2,
+            "policy_id": "APP-POL-26",
+            "policy_version": 1,
+            "role": "SECURITY",
+            "actor": "SECURITY-02",
+            "outcome": "APPROVE",
+            "decided_at": "2027-02-20T11:00:00Z"
+          }
+        ],
+        "review_key": "ACME:IN01:REQ-02:2:APP-POL-26:1"
+      },
+      {
+        "request_id": "REQ-03",
+        "source_ref": "REQUEST-03",
+        "request_version": 2,
+        "requester": "USER-03",
+        "policy_id": "APP-POL-26",
+        "policy_version": 1,
+        "personal_data": "NO",
+        "currency": "INR",
+        "annual_spend_minor": 1200000,
+        "submitted_at": "2027-02-20T09:00:00Z",
+        "due_at": "2027-02-22T18:00:00Z",
+        "required_stages": [
+          [
+            "DEPT_OWNER"
+          ],
+          [
+            "SECURITY"
+          ],
+          [
+            "PROCUREMENT",
+            "FINANCE"
+          ]
+        ],
+        "completed_stages": 0,
+        "stage": 1,
+        "pending_roles": [
+          "DEPT_OWNER"
+        ],
+        "disposition": "PENDING",
+        "reason": "AWAITING_REQUIRED_REVIEWERS",
+        "assignment_evidence": [
+          {
+            "role": "DEPT_OWNER",
+            "actor": "DEPT-OWNER-03",
+            "source_ref": "ASSIGN-03-1",
+            "version": 1
+          },
+          {
+            "role": "SECURITY",
+            "actor": "SECURITY-03",
+            "source_ref": "ASSIGN-03-2",
+            "version": 1
+          },
+          {
+            "role": "PROCUREMENT",
+            "actor": "PROCUREMENT-03",
+            "source_ref": "ASSIGN-03-3",
+            "version": 1
+          },
+          {
+            "role": "FINANCE",
+            "actor": "FINANCE-03",
+            "source_ref": "ASSIGN-03-4",
+            "version": 1
+          }
+        ],
+        "decision_evidence": [],
+        "review_key": "ACME:IN01:REQ-03:2:APP-POL-26:1"
+      },
+      {
+        "request_id": "REQ-04",
+        "source_ref": "REQUEST-04",
+        "request_version": 2,
+        "requester": "USER-04",
+        "policy_id": "APP-POL-26",
+        "policy_version": 1,
+        "personal_data": "YES",
+        "currency": "INR",
+        "annual_spend_minor": 500000,
+        "submitted_at": "2027-02-20T09:00:00Z",
+        "due_at": "2027-02-22T18:00:00Z",
+        "required_stages": [
+          [
+            "DEPT_OWNER"
+          ],
+          [
+            "SECURITY",
+            "PRIVACY"
+          ],
+          [
+            "PROCUREMENT",
+            "FINANCE"
+          ]
+        ],
+        "completed_stages": 1,
+        "stage": 2,
+        "pending_roles": [],
+        "disposition": "REJECTED",
+        "reason": "REQUIRED_REVIEWER_REJECTED",
+        "assignment_evidence": [
+          {
+            "role": "DEPT_OWNER",
+            "actor": "DEPT-OWNER-04",
+            "source_ref": "ASSIGN-04-1",
+            "version": 1
+          },
+          {
+            "role": "SECURITY",
+            "actor": "SECURITY-04",
+            "source_ref": "ASSIGN-04-2",
+            "version": 1
+          },
+          {
+            "role": "PRIVACY",
+            "actor": "PRIVACY-04",
+            "source_ref": "ASSIGN-04-3",
+            "version": 1
+          },
+          {
+            "role": "PROCUREMENT",
+            "actor": "PROCUREMENT-04",
+            "source_ref": "ASSIGN-04-4",
+            "version": 1
+          },
+          {
+            "role": "FINANCE",
+            "actor": "FINANCE-04",
+            "source_ref": "ASSIGN-04-5",
+            "version": 1
+          }
+        ],
+        "decision_evidence": [
+          {
+            "decision_id": "VOTE-04-1",
+            "source_ref": "DECISION-04-1",
+            "version": 1,
+            "request_id": "REQ-04",
+            "request_version": 2,
+            "policy_id": "APP-POL-26",
+            "policy_version": 1,
+            "role": "DEPT_OWNER",
+            "actor": "DEPT-OWNER-04",
+            "outcome": "APPROVE",
+            "decided_at": "2027-02-20T10:00:00Z"
+          },
+          {
+            "decision_id": "VOTE-04-2",
+            "source_ref": "DECISION-04-2",
+            "version": 1,
+            "request_id": "REQ-04",
+            "request_version": 2,
+            "policy_id": "APP-POL-26",
+            "policy_version": 1,
+            "role": "SECURITY",
+            "actor": "SECURITY-04",
+            "outcome": "REJECT",
+            "decided_at": "2027-02-20T11:00:00Z"
+          }
+        ],
+        "review_key": "ACME:IN01:REQ-04:2:APP-POL-26:1"
+      },
+      {
+        "request_id": "REQ-05",
+        "source_ref": "REQUEST-05",
+        "request_version": 2,
+        "requester": "USER-05",
+        "policy_id": "APP-POL-26",
+        "policy_version": 1,
+        "personal_data": "NO",
+        "currency": "INR",
+        "annual_spend_minor": 500000,
+        "submitted_at": "2027-02-20T09:00:00Z",
+        "due_at": "2027-02-20T18:00:00Z",
+        "required_stages": [
+          [
+            "DEPT_OWNER"
+          ],
+          [
+            "SECURITY"
+          ],
+          [
+            "PROCUREMENT",
+            "FINANCE"
+          ]
+        ],
+        "completed_stages": 0,
+        "stage": 1,
+        "pending_roles": [
+          "DEPT_OWNER"
+        ],
+        "disposition": "EXPIRED",
+        "reason": "RESPONSE_DEADLINE_PASSED",
+        "assignment_evidence": [
+          {
+            "role": "DEPT_OWNER",
+            "actor": "DEPT-OWNER-05",
+            "source_ref": "ASSIGN-05-1",
+            "version": 1
+          },
+          {
+            "role": "SECURITY",
+            "actor": "SECURITY-05",
+            "source_ref": "ASSIGN-05-2",
+            "version": 1
+          },
+          {
+            "role": "PROCUREMENT",
+            "actor": "PROCUREMENT-05",
+            "source_ref": "ASSIGN-05-3",
+            "version": 1
+          },
+          {
+            "role": "FINANCE",
+            "actor": "FINANCE-05",
+            "source_ref": "ASSIGN-05-4",
+            "version": 1
+          }
+        ],
+        "decision_evidence": [],
+        "review_key": "ACME:IN01:REQ-05:2:APP-POL-26:1"
+      },
+      {
+        "request_id": "REQ-06",
+        "source_ref": "REQUEST-06",
+        "request_version": 2,
+        "requester": "USER-06",
+        "policy_id": "APP-POL-26",
+        "policy_version": 1,
+        "personal_data": "NO",
+        "currency": "INR",
+        "annual_spend_minor": 1000000,
+        "submitted_at": "2027-02-20T09:00:00Z",
+        "due_at": "2027-02-22T18:00:00Z",
+        "required_stages": [
+          [
+            "DEPT_OWNER"
+          ],
+          [
+            "SECURITY"
+          ],
+          [
+            "PROCUREMENT",
+            "FINANCE"
+          ]
+        ],
+        "completed_stages": 0,
+        "stage": null,
+        "pending_roles": [],
+        "disposition": "DATA_REVIEW",
+        "reason": "SEPARATION_OF_DUTIES",
+        "assignment_evidence": [
+          {
+            "role": "DEPT_OWNER",
+            "actor": "DEPT-OWNER-06",
+            "source_ref": "ASSIGN-06-1",
+            "version": 1
+          },
+          {
+            "role": "SECURITY",
+            "actor": "SECURITY-06",
+            "source_ref": "ASSIGN-06-2",
+            "version": 1
+          },
+          {
+            "role": "PROCUREMENT",
+            "actor": "PROCUREMENT-06",
+            "source_ref": "ASSIGN-06-3",
+            "version": 1
+          },
+          {
+            "role": "FINANCE",
+            "actor": "USER-06",
+            "source_ref": "ASSIGN-06-4",
+            "version": 1
+          }
+        ],
+        "decision_evidence": [],
+        "review_key": "ACME:IN01:REQ-06:2:APP-POL-26:1"
+      },
+      {
+        "request_id": "REQ-07",
+        "source_ref": "REQUEST-07",
+        "request_version": 2,
+        "requester": "USER-07",
+        "policy_id": "APP-POL-26",
+        "policy_version": 1,
+        "personal_data": "NO",
+        "currency": "INR",
+        "annual_spend_minor": 1000000,
+        "submitted_at": "2027-02-20T09:00:00Z",
+        "due_at": "2027-02-22T18:00:00Z",
+        "required_stages": [
+          [
+            "DEPT_OWNER"
+          ],
+          [
+            "SECURITY"
+          ],
+          [
+            "PROCUREMENT",
+            "FINANCE"
+          ]
+        ],
+        "completed_stages": 0,
+        "stage": null,
+        "pending_roles": [],
+        "disposition": "DATA_REVIEW",
+        "reason": "DECISION_VERSION_OR_REQUEST_MISMATCH",
+        "assignment_evidence": [
+          {
+            "role": "DEPT_OWNER",
+            "actor": "DEPT-OWNER-07",
+            "source_ref": "ASSIGN-07-1",
+            "version": 1
+          },
+          {
+            "role": "SECURITY",
+            "actor": "SECURITY-07",
+            "source_ref": "ASSIGN-07-2",
+            "version": 1
+          },
+          {
+            "role": "PROCUREMENT",
+            "actor": "PROCUREMENT-07",
+            "source_ref": "ASSIGN-07-3",
+            "version": 1
+          },
+          {
+            "role": "FINANCE",
+            "actor": "FINANCE-07",
+            "source_ref": "ASSIGN-07-4",
+            "version": 1
+          }
+        ],
+        "decision_evidence": [
+          {
+            "decision_id": "VOTE-07-1",
+            "source_ref": "DECISION-07-1",
+            "version": 1,
+            "request_id": "REQ-07",
+            "request_version": 1,
+            "policy_id": "APP-POL-26",
+            "policy_version": 1,
+            "role": "DEPT_OWNER",
+            "actor": "DEPT-OWNER-07",
+            "outcome": "APPROVE",
+            "decided_at": "2027-02-20T10:00:00Z"
+          }
+        ],
+        "review_key": "ACME:IN01:REQ-07:2:APP-POL-26:1"
+      },
+      {
+        "request_id": "REQ-08",
+        "source_ref": "REQUEST-08",
+        "request_version": 2,
+        "requester": "USER-08",
+        "policy_id": "APP-POL-26",
+        "policy_version": 1,
+        "personal_data": "YES",
+        "currency": "INR",
+        "annual_spend_minor": 1000000,
+        "submitted_at": "2027-02-20T09:00:00Z",
+        "due_at": "2027-02-22T18:00:00Z",
+        "required_stages": [
+          [
+            "DEPT_OWNER"
+          ],
+          [
+            "SECURITY",
+            "PRIVACY"
+          ],
+          [
+            "PROCUREMENT",
+            "FINANCE"
+          ]
+        ],
+        "completed_stages": 0,
+        "stage": null,
+        "pending_roles": [],
+        "disposition": "DATA_REVIEW",
+        "reason": "VOTE_BEFORE_STAGE_COMPLETE",
+        "assignment_evidence": [
+          {
+            "role": "DEPT_OWNER",
+            "actor": "DEPT-OWNER-08",
+            "source_ref": "ASSIGN-08-1",
+            "version": 1
+          },
+          {
+            "role": "SECURITY",
+            "actor": "SECURITY-08",
+            "source_ref": "ASSIGN-08-2",
+            "version": 1
+          },
+          {
+            "role": "PRIVACY",
+            "actor": "PRIVACY-08",
+            "source_ref": "ASSIGN-08-3",
+            "version": 1
+          },
+          {
+            "role": "PROCUREMENT",
+            "actor": "PROCUREMENT-08",
+            "source_ref": "ASSIGN-08-4",
+            "version": 1
+          },
+          {
+            "role": "FINANCE",
+            "actor": "FINANCE-08",
+            "source_ref": "ASSIGN-08-5",
+            "version": 1
+          }
+        ],
+        "decision_evidence": [
+          {
+            "decision_id": "VOTE-08-1",
+            "source_ref": "DECISION-08-1",
+            "version": 1,
+            "request_id": "REQ-08",
+            "request_version": 2,
+            "policy_id": "APP-POL-26",
+            "policy_version": 1,
+            "role": "DEPT_OWNER",
+            "actor": "DEPT-OWNER-08",
+            "outcome": "APPROVE",
+            "decided_at": "2027-02-20T10:00:00Z"
+          },
+          {
+            "decision_id": "VOTE-08-2",
+            "source_ref": "DECISION-08-2",
+            "version": 1,
+            "request_id": "REQ-08",
+            "request_version": 2,
+            "policy_id": "APP-POL-26",
+            "policy_version": 1,
+            "role": "FINANCE",
+            "actor": "FINANCE-08",
+            "outcome": "APPROVE",
+            "decided_at": "2027-02-20T11:00:00Z"
+          }
+        ],
+        "review_key": "ACME:IN01:REQ-08:2:APP-POL-26:1"
+      },
+      {
+        "request_id": "REQ-09",
+        "source_ref": "REQUEST-09",
+        "request_version": 2,
+        "requester": "USER-09",
+        "policy_id": "APP-POL-26",
+        "policy_version": 1,
+        "personal_data": "NO",
+        "currency": "INR",
+        "annual_spend_minor": 0,
+        "submitted_at": "2027-02-20T09:00:00Z",
+        "due_at": "2027-02-22T18:00:00Z",
+        "required_stages": [
+          [
+            "DEPT_OWNER"
+          ],
+          [
+            "SECURITY"
+          ],
+          [
+            "PROCUREMENT"
+          ]
+        ],
+        "completed_stages": 2,
+        "stage": 3,
+        "pending_roles": [
+          "PROCUREMENT"
+        ],
+        "disposition": "PENDING",
+        "reason": "AWAITING_REQUIRED_REVIEWERS",
+        "assignment_evidence": [
+          {
+            "role": "DEPT_OWNER",
+            "actor": "DEPT-OWNER-09",
+            "source_ref": "ASSIGN-09-1",
+            "version": 1
+          },
+          {
+            "role": "SECURITY",
+            "actor": "SECURITY-09",
+            "source_ref": "ASSIGN-09-2",
+            "version": 1
+          },
+          {
+            "role": "PROCUREMENT",
+            "actor": "PROCUREMENT-09",
+            "source_ref": "ASSIGN-09-3",
+            "version": 1
+          }
+        ],
+        "decision_evidence": [
+          {
+            "decision_id": "VOTE-09-1",
+            "source_ref": "DECISION-09-1",
+            "version": 1,
+            "request_id": "REQ-09",
+            "request_version": 2,
+            "policy_id": "APP-POL-26",
+            "policy_version": 1,
+            "role": "DEPT_OWNER",
+            "actor": "DEPT-OWNER-09",
+            "outcome": "APPROVE",
+            "decided_at": "2027-02-20T10:00:00Z"
+          },
+          {
+            "decision_id": "VOTE-09-2",
+            "source_ref": "DECISION-09-2",
+            "version": 1,
+            "request_id": "REQ-09",
+            "request_version": 2,
+            "policy_id": "APP-POL-26",
+            "policy_version": 1,
+            "role": "SECURITY",
+            "actor": "SECURITY-09",
+            "outcome": "APPROVE",
+            "decided_at": "2027-02-20T11:00:00Z"
+          }
+        ],
+        "review_key": "ACME:IN01:REQ-09:2:APP-POL-26:1"
+      },
+      {
+        "request_id": "REQ-10",
+        "source_ref": "REQUEST-10",
+        "request_version": 2,
+        "requester": "USER-10",
+        "policy_id": "APP-POL-26",
+        "policy_version": 1,
+        "personal_data": "YES",
+        "currency": "INR",
+        "annual_spend_minor": 0,
+        "submitted_at": "2027-02-20T09:00:00Z",
+        "due_at": "2027-02-22T18:00:00Z",
+        "required_stages": [
+          [
+            "DEPT_OWNER"
+          ],
+          [
+            "SECURITY",
+            "PRIVACY"
+          ],
+          [
+            "PROCUREMENT"
+          ]
+        ],
+        "completed_stages": 3,
+        "stage": null,
+        "pending_roles": [],
+        "disposition": "READY_FOR_FINAL_REVIEW",
+        "reason": "ALL_REQUIRED_APPROVALS_RECORDED",
+        "assignment_evidence": [
+          {
+            "role": "DEPT_OWNER",
+            "actor": "DEPT-OWNER-10",
+            "source_ref": "ASSIGN-10-1",
+            "version": 1
+          },
+          {
+            "role": "SECURITY",
+            "actor": "SECURITY-10",
+            "source_ref": "ASSIGN-10-2",
+            "version": 1
+          },
+          {
+            "role": "PRIVACY",
+            "actor": "PRIVACY-10",
+            "source_ref": "ASSIGN-10-3",
+            "version": 1
+          },
+          {
+            "role": "PROCUREMENT",
+            "actor": "PROCUREMENT-10",
+            "source_ref": "ASSIGN-10-4",
+            "version": 1
+          }
+        ],
+        "decision_evidence": [
+          {
+            "decision_id": "VOTE-10-1",
+            "source_ref": "DECISION-10-1",
+            "version": 1,
+            "request_id": "REQ-10",
+            "request_version": 2,
+            "policy_id": "APP-POL-26",
+            "policy_version": 1,
+            "role": "DEPT_OWNER",
+            "actor": "DEPT-OWNER-10",
+            "outcome": "APPROVE",
+            "decided_at": "2027-02-20T10:00:00Z"
+          },
+          {
+            "decision_id": "VOTE-10-2",
+            "source_ref": "DECISION-10-2",
+            "version": 1,
+            "request_id": "REQ-10",
+            "request_version": 2,
+            "policy_id": "APP-POL-26",
+            "policy_version": 1,
+            "role": "SECURITY",
+            "actor": "SECURITY-10",
+            "outcome": "APPROVE",
+            "decided_at": "2027-02-20T11:00:00Z"
+          },
+          {
+            "decision_id": "VOTE-10-3",
+            "source_ref": "DECISION-10-3",
+            "version": 1,
+            "request_id": "REQ-10",
+            "request_version": 2,
+            "policy_id": "APP-POL-26",
+            "policy_version": 1,
+            "role": "PRIVACY",
+            "actor": "PRIVACY-10",
+            "outcome": "APPROVE",
+            "decided_at": "2027-02-20T11:15:00Z"
+          },
+          {
+            "decision_id": "VOTE-10-4",
+            "source_ref": "DECISION-10-4",
+            "version": 1,
+            "request_id": "REQ-10",
+            "request_version": 2,
+            "policy_id": "APP-POL-26",
+            "policy_version": 1,
+            "role": "PROCUREMENT",
+            "actor": "PROCUREMENT-10",
+            "outcome": "APPROVE",
+            "decided_at": "2027-02-20T12:00:00Z"
+          }
+        ],
+        "review_key": "ACME:IN01:REQ-10:2:APP-POL-26:1"
+      }
+    ],
+    "counts": {
+      "READY_FOR_FINAL_REVIEW": 2,
+      "PENDING": 3,
+      "EXPIRED": 1,
+      "REJECTED": 1,
+      "DATA_REVIEW": 3
+    },
+    "review_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  "model_api_called": false,
+  "approval_recorded": false,
+  "approval_request_sent": false,
+  "purchase_authorized": false,
+  "access_provisioned": false,
+  "external_write_permitted": false
+}

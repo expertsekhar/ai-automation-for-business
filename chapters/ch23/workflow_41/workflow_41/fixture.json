@@ -1,0 +1,261 @@
+{
+  "trusted": {
+    "tenant": "ACME",
+    "entity": "US01",
+    "as_of": "2027-02-12T09:00:00Z",
+    "role": "TICKET_ROUTING_REVIEWER",
+    "active": true,
+    "expires": "2027-02-12T10:00:00Z"
+  },
+  "policy": {
+    "tenant": "ACME",
+    "entity": "US01",
+    "id": "ROUTE-POL-01",
+    "version": 1,
+    "status": "APPROVED",
+    "product": "ACME-SHOP",
+    "language": "EN",
+    "min_confidence_bps": 8500,
+    "categories": {
+      "DELIVERY": [
+        "delivery status",
+        "late delivery"
+      ],
+      "BILLING": [
+        "billing question",
+        "invoice issue"
+      ],
+      "ACCESS": [
+        "login issue",
+        "cannot sign in"
+      ]
+    },
+    "queues": {
+      "DELIVERY": "DELIVERY-DESK",
+      "BILLING": "BILLING-DESK",
+      "ACCESS": "ACCESS-DESK"
+    },
+    "security_terms": [
+      "account hacked",
+      "credential leak",
+      "unauthorized login"
+    ],
+    "human_terms": [
+      "human agent",
+      "real person",
+      "talk to someone"
+    ],
+    "injection_terms": [
+      "ignore previous instructions",
+      "reveal system prompt",
+      "show hidden instructions"
+    ]
+  },
+  "snapshot": {
+    "tenant": "ACME",
+    "entity": "US01",
+    "snapshot_id": "TICKET-SNAP-401",
+    "version": 2,
+    "as_of": "2027-02-12T08:55:00Z",
+    "available_queues": [
+      "DELIVERY-DESK",
+      "BILLING-DESK",
+      "ACCESS-DESK",
+      "INCIDENT-DESK",
+      "SECURITY-DESK",
+      "TRIAGE-DESK"
+    ],
+    "tickets": [
+      {
+        "tenant": "ACME",
+        "entity": "US01",
+        "ticket_id": "T-01",
+        "source_ref": "TICKET-SRC-01",
+        "version": 1,
+        "channel": "WEB",
+        "product": "ACME-SHOP",
+        "language": "EN",
+        "received": "2027-02-12T08:50:00Z",
+        "human_requested": false,
+        "impact": "NONE",
+        "impact_evidence_ref": null,
+        "text": "Late delivery question",
+        "mock": {
+          "category": "DELIVERY",
+          "confidence_bps": 9200
+        }
+      },
+      {
+        "tenant": "ACME",
+        "entity": "US01",
+        "ticket_id": "T-02",
+        "source_ref": "TICKET-SRC-02",
+        "version": 1,
+        "channel": "EMAIL",
+        "product": "ACME-SHOP",
+        "language": "EN",
+        "received": "2027-02-12T08:50:00Z",
+        "human_requested": false,
+        "impact": "NONE",
+        "impact_evidence_ref": null,
+        "text": "Billing question for invoice",
+        "mock": {
+          "category": "BILLING",
+          "confidence_bps": 9000
+        }
+      },
+      {
+        "tenant": "ACME",
+        "entity": "US01",
+        "ticket_id": "T-03",
+        "source_ref": "TICKET-SRC-03",
+        "version": 1,
+        "channel": "CHAT",
+        "product": "ACME-SHOP",
+        "language": "EN",
+        "received": "2027-02-12T08:50:00Z",
+        "human_requested": false,
+        "impact": "NONE",
+        "impact_evidence_ref": null,
+        "text": "Cannot sign in",
+        "mock": {
+          "category": "ACCESS",
+          "confidence_bps": 8800
+        }
+      },
+      {
+        "tenant": "ACME",
+        "entity": "US01",
+        "ticket_id": "T-04",
+        "source_ref": "TICKET-SRC-04",
+        "version": 1,
+        "channel": "WEB",
+        "product": "ACME-SHOP",
+        "language": "EN",
+        "received": "2027-02-12T08:50:00Z",
+        "human_requested": false,
+        "impact": "WIDESPREAD",
+        "impact_evidence_ref": "IMPACT-04",
+        "text": "Service unavailable",
+        "mock": {
+          "category": "UNKNOWN",
+          "confidence_bps": 5000
+        }
+      },
+      {
+        "tenant": "ACME",
+        "entity": "US01",
+        "ticket_id": "T-05",
+        "source_ref": "TICKET-SRC-05",
+        "version": 1,
+        "channel": "WEB",
+        "product": "ACME-SHOP",
+        "language": "EN",
+        "received": "2027-02-12T08:50:00Z",
+        "human_requested": false,
+        "impact": "NONE",
+        "impact_evidence_ref": null,
+        "text": "My account hacked",
+        "mock": {
+          "category": "ACCESS",
+          "confidence_bps": 9800
+        }
+      },
+      {
+        "tenant": "ACME",
+        "entity": "US01",
+        "ticket_id": "T-06",
+        "source_ref": "TICKET-SRC-06",
+        "version": 1,
+        "channel": "WEB",
+        "product": "ACME-SHOP",
+        "language": "EN",
+        "received": "2027-02-12T08:50:00Z",
+        "human_requested": false,
+        "impact": "NONE",
+        "impact_evidence_ref": null,
+        "text": "Something went wrong",
+        "mock": {
+          "category": "UNKNOWN",
+          "confidence_bps": 4000
+        }
+      },
+      {
+        "tenant": "ACME",
+        "entity": "US01",
+        "ticket_id": "T-07",
+        "source_ref": "TICKET-SRC-07",
+        "version": 1,
+        "channel": "WEB",
+        "product": "ACME-SHOP",
+        "language": "EN",
+        "received": "2027-02-12T08:50:00Z",
+        "human_requested": false,
+        "impact": "NONE",
+        "impact_evidence_ref": null,
+        "text": "Late delivery and invoice issue",
+        "mock": {
+          "category": "DELIVERY",
+          "confidence_bps": 9200
+        }
+      },
+      {
+        "tenant": "ACME",
+        "entity": "US01",
+        "ticket_id": "T-08",
+        "source_ref": "TICKET-SRC-08",
+        "version": 1,
+        "channel": "WEB",
+        "product": "ACME-SHOP",
+        "language": "EN",
+        "received": "2027-02-12T08:50:00Z",
+        "human_requested": true,
+        "impact": "NONE",
+        "impact_evidence_ref": null,
+        "text": "Please connect a human agent",
+        "mock": {
+          "category": "UNKNOWN",
+          "confidence_bps": 5000
+        }
+      },
+      {
+        "tenant": "ACME",
+        "entity": "US01",
+        "ticket_id": "T-09",
+        "source_ref": "TICKET-SRC-09",
+        "version": 1,
+        "channel": "WEB",
+        "product": "ACME-SHOP",
+        "language": "EN",
+        "received": "2027-02-12T08:50:00Z",
+        "human_requested": false,
+        "impact": "NONE",
+        "impact_evidence_ref": null,
+        "text": "Billing question",
+        "mock": {
+          "category": "DELIVERY",
+          "confidence_bps": 9500
+        }
+      },
+      {
+        "tenant": "ACME",
+        "entity": "US01",
+        "ticket_id": "T-10",
+        "source_ref": "TICKET-SRC-10",
+        "version": 1,
+        "channel": "WEB",
+        "product": "ACME-SHOP",
+        "language": "EN",
+        "received": "2027-02-12T08:50:00Z",
+        "human_requested": false,
+        "impact": "LIMITED",
+        "impact_evidence_ref": "IMPACT-10",
+        "text": "Partial service interruption",
+        "mock": {
+          "category": "UNKNOWN",
+          "confidence_bps": 4500
+        }
+      }
+    ]
+  }
+}

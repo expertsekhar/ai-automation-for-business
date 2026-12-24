@@ -1,0 +1,124 @@
+{
+  "name": "Workflow 45: Shipment Delay Detection and Escalation (simulation)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "35d84d78-4b26-5022-93db-f84a1e448321",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        250,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{json:{\n  \"trusted\": {\n    \"tenant\": \"ACME\",\n    \"entity\": \"IN01\",\n    \"as_of\": \"2027-02-20T12:00:00Z\",\n    \"role\": \"LOGISTICS_REVIEWER\",\n    \"active\": true,\n    \"expires\": \"2027-02-20T13:00:00Z\"\n  },\n  \"policy\": {\n    \"tenant\": \"ACME\",\n    \"entity\": \"IN01\",\n    \"id\": \"SHIP-POL-25\",\n    \"version\": 1,\n    \"status\": \"APPROVED\",\n    \"max_snapshot_age_min\": 10,\n    \"event_stale_hours\": 24,\n    \"eta_stale_hours\": 12\n  },\n  \"snapshot\": {\n    \"tenant\": \"ACME\",\n    \"entity\": \"IN01\",\n    \"snapshot_id\": \"SHIP-SNAP-801\",\n    \"version\": 3,\n    \"as_of\": \"2027-02-20T11:55:00Z\",\n    \"shipments\": [\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"IN01\",\n        \"shipment_id\": \"SHP-01\",\n        \"source_ref\": \"TMS-01\",\n        \"version\": 1,\n        \"promise_ref\": \"PROMISE-01\",\n        \"promise_version\": 2,\n        \"promised_at\": \"2027-02-20T10:00:00Z\",\n        \"existing_case_ref\": null,\n        \"events\": [\n          {\n            \"tenant\": \"ACME\",\n            \"entity\": \"IN01\",\n            \"event_id\": \"EV-01-01\",\n            \"source_ref\": \"CARRIER-01-01\",\n            \"version\": 1,\n            \"state\": \"IN_TRANSIT\",\n            \"event_time\": \"2027-02-19T18:00:00Z\",\n            \"record_time\": \"2027-02-20T09:30:00Z\"\n          },\n          {\n            \"tenant\": \"ACME\",\n            \"entity\": \"IN01\",\n            \"event_id\": \"EV-01-02\",\n            \"source_ref\": \"CARRIER-01-02\",\n            \"version\": 1,\n            \"state\": \"DELIVERED\",\n            \"event_time\": \"2027-02-20T09:00:00Z\",\n            \"record_time\": \"2027-02-20T09:05:00Z\"\n          }\n        ],\n        \"eta\": null\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"IN01\",\n        \"shipment_id\": \"SHP-02\",\n        \"source_ref\": \"TMS-02\",\n        \"version\": 1,\n        \"promise_ref\": \"PROMISE-02\",\n        \"promise_version\": 2,\n        \"promised_at\": \"2027-02-20T08:00:00Z\",\n        \"existing_case_ref\": null,\n        \"events\": [\n          {\n            \"tenant\": \"ACME\",\n            \"entity\": \"IN01\",\n            \"event_id\": \"EV-02-01\",\n            \"source_ref\": \"CARRIER-02-01\",\n            \"version\": 1,\n            \"state\": \"DELIVERED\",\n            \"event_time\": \"2027-02-20T10:00:00Z\",\n            \"record_time\": \"2027-02-20T10:05:00Z\"\n          }\n        ],\n        \"eta\": null\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"IN01\",\n        \"shipment_id\": \"SHP-03\",\n        \"source_ref\": \"TMS-03\",\n        \"version\": 1,\n        \"promise_ref\": \"PROMISE-03\",\n        \"promise_version\": 2,\n        \"promised_at\": \"2027-02-20T16:00:00Z\",\n        \"existing_case_ref\": null,\n        \"events\": [\n          {\n            \"tenant\": \"ACME\",\n            \"entity\": \"IN01\",\n            \"event_id\": \"EV-03-01\",\n            \"source_ref\": \"CARRIER-03-01\",\n            \"version\": 1,\n            \"state\": \"IN_TRANSIT\",\n            \"event_time\": \"2027-02-20T09:00:00Z\",\n            \"record_time\": \"2027-02-20T09:05:00Z\"\n          }\n        ],\n        \"eta\": {\n          \"tenant\": \"ACME\",\n          \"entity\": \"IN01\",\n          \"source_ref\": \"ETA-03\",\n          \"version\": 1,\n          \"eta\": \"2027-02-20T20:00:00Z\",\n          \"published\": \"2027-02-20T10:00:00Z\"\n        }\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"IN01\",\n        \"shipment_id\": \"SHP-04\",\n        \"source_ref\": \"TMS-04\",\n        \"version\": 1,\n        \"promise_ref\": \"PROMISE-04\",\n        \"promise_version\": 2,\n        \"promised_at\": \"2027-02-20T11:00:00Z\",\n        \"existing_case_ref\": null,\n        \"events\": [\n          {\n            \"tenant\": \"ACME\",\n            \"entity\": \"IN01\",\n            \"event_id\": \"EV-04-01\",\n            \"source_ref\": \"CARRIER-04-01\",\n            \"version\": 1,\n            \"state\": \"IN_TRANSIT\",\n            \"event_time\": \"2027-02-20T08:00:00Z\",\n            \"record_time\": \"2027-02-20T08:05:00Z\"\n          }\n        ],\n        \"eta\": null\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"IN01\",\n        \"shipment_id\": \"SHP-05\",\n        \"source_ref\": \"TMS-05\",\n        \"version\": 1,\n        \"promise_ref\": \"PROMISE-05\",\n        \"promise_version\": 2,\n        \"promised_at\": \"2027-02-21T18:00:00Z\",\n        \"existing_case_ref\": null,\n        \"events\": [\n          {\n            \"tenant\": \"ACME\",\n            \"entity\": \"IN01\",\n            \"event_id\": \"EV-05-01\",\n            \"source_ref\": \"CARRIER-05-01\",\n            \"version\": 1,\n            \"state\": \"IN_TRANSIT\",\n            \"event_time\": \"2027-02-19T10:00:00Z\",\n            \"record_time\": \"2027-02-19T10:05:00Z\"\n          }\n        ],\n        \"eta\": null\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"IN01\",\n        \"shipment_id\": \"SHP-06\",\n        \"source_ref\": \"TMS-06\",\n        \"version\": 1,\n        \"promise_ref\": \"PROMISE-06\",\n        \"promise_version\": 2,\n        \"promised_at\": \"2027-02-20T18:00:00Z\",\n        \"existing_case_ref\": null,\n        \"events\": [\n          {\n            \"tenant\": \"ACME\",\n            \"entity\": \"IN01\",\n            \"event_id\": \"EV-06-01\",\n            \"source_ref\": \"CARRIER-06-01\",\n            \"version\": 1,\n            \"state\": \"OUT_FOR_DELIVERY\",\n            \"event_time\": \"2027-02-20T10:00:00Z\",\n            \"record_time\": \"2027-02-20T10:05:00Z\"\n          }\n        ],\n        \"eta\": {\n          \"tenant\": \"ACME\",\n          \"entity\": \"IN01\",\n          \"source_ref\": \"ETA-06\",\n          \"version\": 1,\n          \"eta\": \"2027-02-20T17:00:00Z\",\n          \"published\": \"2027-02-20T11:00:00Z\"\n        }\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"IN01\",\n        \"shipment_id\": \"SHP-07\",\n        \"source_ref\": \"TMS-07\",\n        \"version\": 1,\n        \"promise_ref\": \"PROMISE-07\",\n        \"promise_version\": 2,\n        \"promised_at\": \"2027-02-20T08:00:00Z\",\n        \"existing_case_ref\": null,\n        \"events\": [\n          {\n            \"tenant\": \"ACME\",\n            \"entity\": \"IN01\",\n            \"event_id\": \"EV-07-01\",\n            \"source_ref\": \"CARRIER-07-01\",\n            \"version\": 1,\n            \"state\": \"CANCELLED\",\n            \"event_time\": \"2027-02-20T07:00:00Z\",\n            \"record_time\": \"2027-02-20T07:05:00Z\"\n          }\n        ],\n        \"eta\": null\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"IN01\",\n        \"shipment_id\": \"SHP-08\",\n        \"source_ref\": \"TMS-08\",\n        \"version\": 1,\n        \"promise_ref\": \"PROMISE-08\",\n        \"promise_version\": 2,\n        \"promised_at\": \"2027-02-20T18:00:00Z\",\n        \"existing_case_ref\": \"CASE-08\",\n        \"events\": [\n          {\n            \"tenant\": \"ACME\",\n            \"entity\": \"IN01\",\n            \"event_id\": \"EV-08-01\",\n            \"source_ref\": \"CARRIER-08-01\",\n            \"version\": 1,\n            \"state\": \"EXCEPTION\",\n            \"event_time\": \"2027-02-20T11:00:00Z\",\n            \"record_time\": \"2027-02-20T11:05:00Z\"\n          }\n        ],\n        \"eta\": null\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"IN01\",\n        \"shipment_id\": \"SHP-09\",\n        \"source_ref\": \"TMS-09\",\n        \"version\": 1,\n        \"promise_ref\": \"PROMISE-09\",\n        \"promise_version\": 2,\n        \"promised_at\": \"2027-02-21T18:00:00Z\",\n        \"existing_case_ref\": null,\n        \"events\": [],\n        \"eta\": null\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"IN01\",\n        \"shipment_id\": \"SHP-10\",\n        \"source_ref\": \"TMS-10\",\n        \"version\": 1,\n        \"promise_ref\": \"PROMISE-10\",\n        \"promise_version\": 2,\n        \"promised_at\": \"2027-02-21T18:00:00Z\",\n        \"existing_case_ref\": null,\n        \"events\": [\n          {\n            \"tenant\": \"ACME\",\n            \"entity\": \"IN01\",\n            \"event_id\": \"EV-10-01\",\n            \"source_ref\": \"CARRIER-10-01\",\n            \"version\": 1,\n            \"state\": \"IN_TRANSIT\",\n            \"event_time\": \"2027-02-20T09:00:00Z\",\n            \"record_time\": \"2027-02-20T09:05:00Z\"\n          }\n        ],\n        \"eta\": {\n          \"tenant\": \"ACME\",\n          \"entity\": \"IN01\",\n          \"source_ref\": \"ETA-10\",\n          \"version\": 1,\n          \"eta\": \"2027-02-21T16:00:00Z\",\n          \"published\": \"2027-02-19T23:00:00Z\"\n        }\n      }\n    ]\n  }\n}}];"
+      },
+      "id": "a05dbc96-50bf-5b34-949f-a5b0d46e45ac",
+      "name": "Synthetic Fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        470,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const s=structuredClone($input.first().json);\nconst obj=x=>x!==null&&typeof x===\"object\"&&!Array.isArray(x);\nconst id=x=>typeof x===\"string\"&&/^[A-Z0-9-]{1,50}$/.test(x);\nconst int=x=>Number.isSafeInteger(x)&&x>=0&&x<=1000000000;\nconst pos=x=>int(x)&&x>0;\nconst iso=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().replace(\".000Z\",\"Z\")===x;\nconst date=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x)&&iso(x+\"T00:00:00Z\");\nconst keys=(x,allowed)=>obj(x)&&Object.keys(x).length===allowed.length&&allowed.every(k=>Object.hasOwn(x,k));\nconst canonical=x=>Array.isArray(x)?x.map(canonical):obj(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])])):x;\nconst same=(a,b)=>JSON.stringify(canonical(a))===JSON.stringify(canonical(b));\nconst emit=()=>[{json:s}];\nconst hold=r=>{s.status=\"HOLD\";s.reason=r;return emit();};\nconst scope=(x,t)=>obj(x)&&x.tenant===t.tenant&&x.entity===t.entity;\nconst goodContext=(t,role)=>obj(t)&&id(t.tenant)&&id(t.entity)&&iso(t.as_of)&&t.role===role&&t.active===true&&iso(t.expires)&&t.expires>t.as_of;\n\ns.status=\"PENDING\";s.reason=null;\nconst {trusted:t,policy:p,snapshot:b}=s;\nif(!goodContext(t,\"LOGISTICS_REVIEWER\"))return hold(\"session_invalid\");\nif(!scope(p,t)||!id(p.id)||!pos(p.version)||p.status!==\"APPROVED\"||p.max_snapshot_age_min!==10||p.event_stale_hours!==24||p.eta_stale_hours!==12)return hold(\"policy_invalid\");\nif(!scope(b,t)||!id(b.snapshot_id)||!pos(b.version)||!iso(b.as_of)||b.as_of>t.as_of||Date.parse(t.as_of)-Date.parse(b.as_of)>600000||!Array.isArray(b.shipments)||b.shipments.length>100)return hold(\"snapshot_invalid_or_stale\");\nconst ids=new Set(),refs=new Set(),events=new Set(),cases=new Set();\nconst unique=(set,x)=>!set.has(x)&&(set.add(x),true);\nfor(const r of b.shipments){\n if(!scope(r,t)||!id(r.shipment_id)||!unique(ids,r.shipment_id)||!id(r.source_ref)||!unique(refs,r.source_ref)||!pos(r.version)||!id(r.promise_ref)||!unique(refs,r.promise_ref)||!pos(r.promise_version)||!iso(r.promised_at)||!(r.existing_case_ref===null||id(r.existing_case_ref)&&unique(cases,r.existing_case_ref))||!Array.isArray(r.events)||r.events.length>100)return hold(\"shipment_identity_or_scope\");\n for(const e of r.events){\n  if(!scope(e,t)||!id(e.event_id)||!unique(events,e.event_id)||!id(e.source_ref)||!unique(refs,e.source_ref)||!pos(e.version)||![\"IN_TRANSIT\",\"OUT_FOR_DELIVERY\",\"EXCEPTION\",\"DELIVERED\",\"CANCELLED\"].includes(e.state)||!iso(e.event_time)||!iso(e.record_time)||e.event_time>e.record_time||e.record_time>b.as_of)return hold(\"event_invalid_or_duplicate\");\n }\n if(r.eta!==null){\n  const a=r.eta;\n  if(!scope(a,t)||!id(a.source_ref)||!unique(refs,a.source_ref)||!pos(a.version)||!iso(a.eta)||!iso(a.published)||a.published>b.as_of||a.eta<a.published)return hold(\"eta_invalid\");\n }\n}\nif([...cases].some(x=>refs.has(x)))return hold(\"source_ref_conflict\");\nreturn emit();\n"
+      },
+      "id": "97c13d22-9362-5688-9bd6-fc8e0c0aba2d",
+      "name": "Authorize Shipment Snapshot",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        690,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const s=structuredClone($input.first().json);\nconst obj=x=>x!==null&&typeof x===\"object\"&&!Array.isArray(x);\nconst id=x=>typeof x===\"string\"&&/^[A-Z0-9-]{1,50}$/.test(x);\nconst int=x=>Number.isSafeInteger(x)&&x>=0&&x<=1000000000;\nconst pos=x=>int(x)&&x>0;\nconst iso=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().replace(\".000Z\",\"Z\")===x;\nconst date=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x)&&iso(x+\"T00:00:00Z\");\nconst keys=(x,allowed)=>obj(x)&&Object.keys(x).length===allowed.length&&allowed.every(k=>Object.hasOwn(x,k));\nconst canonical=x=>Array.isArray(x)?x.map(canonical):obj(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])])):x;\nconst same=(a,b)=>JSON.stringify(canonical(a))===JSON.stringify(canonical(b));\nconst emit=()=>[{json:s}];\nconst hold=r=>{s.status=\"HOLD\";s.reason=r;return emit();};\nconst scope=(x,t)=>obj(x)&&x.tenant===t.tenant&&x.entity===t.entity;\nconst goodContext=(t,role)=>obj(t)&&id(t.tenant)&&id(t.entity)&&iso(t.as_of)&&t.role===role&&t.active===true&&iso(t.expires)&&t.expires>t.as_of;\n\nif(s.status!==\"PENDING\")return emit();\nconst {trusted:t,policy:p,snapshot:b}=s;\nconst hours=(a,z)=>(Date.parse(a)-Date.parse(z))/3600000;\nconst rows=b.shipments.map(r=>{\n const sorted=[...r.events].sort((a,b)=>a.event_time.localeCompare(b.event_time));\n const latest=sorted.at(-1)||null;\n const terminals=sorted.filter(e=>[\"DELIVERED\",\"CANCELLED\"].includes(e.state));\n const badChronology=new Set(sorted.map(e=>e.event_time)).size!==sorted.length||terminals.length>1||(terminals.length===1&&terminals[0]!==latest);\n const event_age_hours=latest?hours(t.as_of,latest.event_time):null;\n const eta_age_hours=r.eta?hours(t.as_of,r.eta.published):null;\n const eta_usable=!!r.eta&&eta_age_hours<=p.eta_stale_hours&&r.eta.eta>=t.as_of;\n let disposition,reason,actual_late_minutes=null,forecast_late_minutes=null,overdue_minutes=null;\n if(badChronology){disposition=\"DATA_REVIEW\";reason=\"AMBIGUOUS_EVENT_CHRONOLOGY\";}\n else if(!latest){disposition=\"DATA_REVIEW\";reason=\"NO_TRACKING_EVENTS\";}\n else if(latest.state===\"DELIVERED\"){\n  actual_late_minutes=Math.max(0,(Date.parse(latest.event_time)-Date.parse(r.promised_at))/60000);\n  disposition=actual_late_minutes>0?\"DELIVERED_LATE_REVIEW\":\"DELIVERED_ON_TIME\";reason=\"DELIVERY_EVENT\";\n }else if(latest.state===\"CANCELLED\"){disposition=\"CANCELLED\";reason=\"CANCELLATION_EVENT\";}\n else if(t.as_of>r.promised_at){\n  overdue_minutes=(Date.parse(t.as_of)-Date.parse(r.promised_at))/60000;\n  disposition=\"OVERDUE_REVIEW\";reason=\"PROMISE_PASSED_WITHOUT_TERMINAL_EVENT\";\n }else if(latest.state===\"EXCEPTION\"){disposition=\"EXCEPTION_REVIEW\";reason=\"CARRIER_EXCEPTION\";}\n else if(event_age_hours>p.event_stale_hours){disposition=\"TRACKING_STALE_REVIEW\";reason=\"EVENT_AGE_EXCEEDS_LIMIT\";}\n else if(!eta_usable){disposition=\"ETA_DATA_REVIEW\";reason=!r.eta?\"ETA_MISSING\":eta_age_hours>p.eta_stale_hours?\"ETA_STALE\":\"ETA_IN_PAST\";}\n else {\n  forecast_late_minutes=Math.max(0,(Date.parse(r.eta.eta)-Date.parse(r.promised_at))/60000);\n  disposition=forecast_late_minutes>0?\"FORECAST_LATE_REVIEW\":\"ON_TRACK\";\n  reason=forecast_late_minutes>0?\"CARRIER_ETA_AFTER_PROMISE\":\"FRESH_ETA_WITHIN_PROMISE\";\n }\n const review=![\"DELIVERED_ON_TIME\",\"CANCELLED\",\"ON_TRACK\"].includes(disposition);\n return {shipment_id:r.shipment_id,source_ref:r.source_ref,version:r.version,promise_ref:r.promise_ref,promise_version:r.promise_version,promised_at:r.promised_at,latest_event:latest?{event_id:latest.event_id,source_ref:latest.source_ref,version:latest.version,state:latest.state,event_time:latest.event_time,record_time:latest.record_time}:null,event_evidence:sorted.map(e=>({event_id:e.event_id,source_ref:e.source_ref,version:e.version,state:e.state,event_time:e.event_time,record_time:e.record_time})),event_age_hours,eta_evidence:r.eta,eta_age_hours,eta_usable,actual_late_minutes,forecast_late_minutes,overdue_minutes,disposition,reason,existing_case_ref:r.existing_case_ref,review_mode:review?(r.existing_case_ref?\"UPDATE_EXISTING_DRAFT\":\"NEW_REVIEW_DRAFT\"):null,review_key:review?[t.tenant,t.entity,r.shipment_id,r.promise_version].join(\":\"):null};\n});\nconst counts=Object.fromEntries([\"DELIVERED_ON_TIME\",\"DELIVERED_LATE_REVIEW\",\"FORECAST_LATE_REVIEW\",\"OVERDUE_REVIEW\",\"TRACKING_STALE_REVIEW\",\"ON_TRACK\",\"CANCELLED\",\"EXCEPTION_REVIEW\",\"DATA_REVIEW\",\"ETA_DATA_REVIEW\"].map(d=>[d,rows.filter(r=>r.disposition===d).length]));\ns.plan={rows,counts,review_drafts:rows.filter(r=>r.review_mode!==null).length,existing_case_drafts:rows.filter(r=>r.review_mode===\"UPDATE_EXISTING_DRAFT\").length};\nreturn emit();\n"
+      },
+      "id": "93d4de6c-7eec-57e1-ad7f-1a8367938f99",
+      "name": "Evaluate Shipment Exception Rules",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        910,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const s=structuredClone($input.first().json);\nconst obj=x=>x!==null&&typeof x===\"object\"&&!Array.isArray(x);\nconst id=x=>typeof x===\"string\"&&/^[A-Z0-9-]{1,50}$/.test(x);\nconst int=x=>Number.isSafeInteger(x)&&x>=0&&x<=1000000000;\nconst pos=x=>int(x)&&x>0;\nconst iso=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().replace(\".000Z\",\"Z\")===x;\nconst date=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x)&&iso(x+\"T00:00:00Z\");\nconst keys=(x,allowed)=>obj(x)&&Object.keys(x).length===allowed.length&&allowed.every(k=>Object.hasOwn(x,k));\nconst canonical=x=>Array.isArray(x)?x.map(canonical):obj(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])])):x;\nconst same=(a,b)=>JSON.stringify(canonical(a))===JSON.stringify(canonical(b));\nconst emit=()=>[{json:s}];\nconst hold=r=>{s.status=\"HOLD\";s.reason=r;return emit();};\nconst scope=(x,t)=>obj(x)&&x.tenant===t.tenant&&x.entity===t.entity;\nconst goodContext=(t,role)=>obj(t)&&id(t.tenant)&&id(t.entity)&&iso(t.as_of)&&t.role===role&&t.active===true&&iso(t.expires)&&t.expires>t.as_of;\n\nlet report=null;\nif(s.status===\"PENDING\"){\n const {trusted:t,policy:p,snapshot:b}=s;\n report={tenant:t.tenant,entity:t.entity,as_of:t.as_of,policy_id:p.id,policy_version:p.version,snapshot_id:b.snapshot_id,snapshot_version:b.version,...s.plan,review_status:\"HUMAN_REVIEW_REQUIRED\"};\n}\nreturn [{json:{status:report?\"SHIPMENT_REVIEW_DRAFT\":\"HOLD\",reason:report?null:s.reason,report,model_api_called:false,case_created:false,case_updated:false,customer_contacted:false,carrier_contacted:false,delivery_promise_changed:false,external_write_permitted:false}}];\n"
+      },
+      "id": "b559720a-8a37-5b3d-9a25-fd36f1de2954",
+      "name": "Render Shipment Review",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1130,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic Fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic Fixture": {
+      "main": [
+        [
+          {
+            "node": "Authorize Shipment Snapshot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Authorize Shipment Snapshot": {
+      "main": [
+        [
+          {
+            "node": "Evaluate Shipment Exception Rules",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Evaluate Shipment Exception Rules": {
+      "main": [
+        [
+          {
+            "node": "Render Shipment Review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "versionId": "c7c06047-8ba3-5294-92cc-6ed30aeec193"
+}

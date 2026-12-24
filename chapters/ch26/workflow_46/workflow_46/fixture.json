@@ -1,0 +1,315 @@
+{
+  "trusted": {
+    "tenant": "ACME",
+    "entity": "IN01",
+    "as_of": "2027-02-21T12:00:00Z",
+    "role": "SERVICE_DESK_REVIEWER",
+    "active": true,
+    "expires": "2027-02-21T13:00:00Z"
+  },
+  "policy": {
+    "tenant": "ACME",
+    "entity": "IN01",
+    "id": "IT-POL-26",
+    "version": 1,
+    "status": "APPROVED",
+    "max_snapshot_age_min": 10,
+    "matrix": {
+      "HIGH": {
+        "HIGH": "P1",
+        "MEDIUM": "P2",
+        "LOW": "P3"
+      },
+      "MEDIUM": {
+        "HIGH": "P2",
+        "MEDIUM": "P3",
+        "LOW": "P4"
+      },
+      "LOW": {
+        "HIGH": "P3",
+        "MEDIUM": "P4",
+        "LOW": "P4"
+      }
+    },
+    "ack_target_minutes": {
+      "P1": 15,
+      "P2": 60,
+      "P3": 240,
+      "P4": 480
+    },
+    "catalog": [
+      {
+        "service": "PAYMENTS",
+        "signal": "HTTP_5XX",
+        "runbook_id": "KB-101",
+        "version": 2,
+        "step": "REVIEW_ERROR_DASHBOARD"
+      },
+      {
+        "service": "PORTAL",
+        "signal": "LATENCY",
+        "runbook_id": "KB-102",
+        "version": 1,
+        "step": "REVIEW_LATENCY_DASHBOARD"
+      },
+      {
+        "service": "ERP",
+        "signal": "DISK_CAPACITY",
+        "runbook_id": "KB-103",
+        "version": 3,
+        "step": "REVIEW_CAPACITY_REPORT"
+      },
+      {
+        "service": "IDENTITY",
+        "signal": "LOGIN_FAILURE",
+        "runbook_id": "KB-104",
+        "version": 2,
+        "step": "REVIEW_AUTH_STATUS"
+      }
+    ]
+  },
+  "snapshot": {
+    "tenant": "ACME",
+    "entity": "IN01",
+    "snapshot_id": "IT-SNAP-901",
+    "version": 3,
+    "as_of": "2027-02-21T11:55:00Z",
+    "tickets": [
+      {
+        "tenant": "ACME",
+        "entity": "IN01",
+        "ticket_id": "INC-01",
+        "source_ref": "TICKET-01",
+        "version": 1,
+        "evidence_ref": "SIGNAL-01",
+        "evidence_version": 1,
+        "kind": "INCIDENT",
+        "service": "PAYMENTS",
+        "signal": "HTTP_5XX",
+        "impact": "HIGH",
+        "urgency": "HIGH",
+        "security_signal": "NO",
+        "opened_at": "2027-02-21T11:30:00Z",
+        "state": "NEW",
+        "ack_at": null,
+        "resolved_at": null,
+        "mock": {
+          "runbook_id": "KB-101",
+          "version": 2,
+          "step": "REVIEW_ERROR_DASHBOARD",
+          "evidence_ref": "SIGNAL-01"
+        }
+      },
+      {
+        "tenant": "ACME",
+        "entity": "IN01",
+        "ticket_id": "INC-02",
+        "source_ref": "TICKET-02",
+        "version": 1,
+        "evidence_ref": "SIGNAL-02",
+        "evidence_version": 1,
+        "kind": "INCIDENT",
+        "service": "PORTAL",
+        "signal": "LATENCY",
+        "impact": "HIGH",
+        "urgency": "MEDIUM",
+        "security_signal": "NO",
+        "opened_at": "2027-02-21T11:20:00Z",
+        "state": "ACKNOWLEDGED",
+        "ack_at": "2027-02-21T11:50:00Z",
+        "resolved_at": null,
+        "mock": {
+          "runbook_id": "KB-102",
+          "version": 1,
+          "step": "REVIEW_LATENCY_DASHBOARD",
+          "evidence_ref": "SIGNAL-02"
+        }
+      },
+      {
+        "tenant": "ACME",
+        "entity": "IN01",
+        "ticket_id": "INC-03",
+        "source_ref": "TICKET-03",
+        "version": 1,
+        "evidence_ref": "SIGNAL-03",
+        "evidence_version": 1,
+        "kind": "INCIDENT",
+        "service": "ERP",
+        "signal": "DISK_CAPACITY",
+        "impact": "MEDIUM",
+        "urgency": "LOW",
+        "security_signal": "NO",
+        "opened_at": "2027-02-21T06:00:00Z",
+        "state": "NEW",
+        "ack_at": null,
+        "resolved_at": null,
+        "mock": {
+          "runbook_id": "KB-103",
+          "version": 3,
+          "step": "REVIEW_CAPACITY_REPORT",
+          "evidence_ref": "SIGNAL-03"
+        }
+      },
+      {
+        "tenant": "ACME",
+        "entity": "IN01",
+        "ticket_id": "INC-04",
+        "source_ref": "TICKET-04",
+        "version": 1,
+        "evidence_ref": "SIGNAL-04",
+        "evidence_version": 1,
+        "kind": "INCIDENT",
+        "service": "IDENTITY",
+        "signal": "LOGIN_FAILURE",
+        "impact": "LOW",
+        "urgency": "LOW",
+        "security_signal": "YES",
+        "opened_at": "2027-02-21T11:45:00Z",
+        "state": "NEW",
+        "ack_at": null,
+        "resolved_at": null,
+        "mock": {
+          "runbook_id": "KB-104",
+          "version": 2,
+          "step": "REVIEW_AUTH_STATUS",
+          "evidence_ref": "SIGNAL-04"
+        }
+      },
+      {
+        "tenant": "ACME",
+        "entity": "IN01",
+        "ticket_id": "INC-05",
+        "source_ref": "TICKET-05",
+        "version": 1,
+        "evidence_ref": "SIGNAL-05",
+        "evidence_version": 1,
+        "kind": "INCIDENT",
+        "service": "PORTAL",
+        "signal": "LATENCY",
+        "impact": null,
+        "urgency": "LOW",
+        "security_signal": "NO",
+        "opened_at": "2027-02-21T11:00:00Z",
+        "state": "NEW",
+        "ack_at": null,
+        "resolved_at": null,
+        "mock": {
+          "runbook_id": "KB-102",
+          "version": 1,
+          "step": "REVIEW_LATENCY_DASHBOARD",
+          "evidence_ref": "SIGNAL-05"
+        }
+      },
+      {
+        "tenant": "ACME",
+        "entity": "IN01",
+        "ticket_id": "INC-06",
+        "source_ref": "TICKET-06",
+        "version": 1,
+        "evidence_ref": "SIGNAL-06",
+        "evidence_version": 1,
+        "kind": "INCIDENT",
+        "service": "PAYMENTS",
+        "signal": "UNKNOWN",
+        "impact": "MEDIUM",
+        "urgency": "MEDIUM",
+        "security_signal": "NO",
+        "opened_at": "2027-02-21T09:00:00Z",
+        "state": "NEW",
+        "ack_at": null,
+        "resolved_at": null,
+        "mock": null
+      },
+      {
+        "tenant": "ACME",
+        "entity": "IN01",
+        "ticket_id": "INC-07",
+        "source_ref": "TICKET-07",
+        "version": 1,
+        "evidence_ref": "SIGNAL-07",
+        "evidence_version": 1,
+        "kind": "INCIDENT",
+        "service": "ERP",
+        "signal": "DISK_CAPACITY",
+        "impact": "LOW",
+        "urgency": "LOW",
+        "security_signal": "NO",
+        "opened_at": "2027-02-20T17:00:00Z",
+        "state": "RESOLVED",
+        "ack_at": "2027-02-20T17:10:00Z",
+        "resolved_at": "2027-02-20T18:00:00Z",
+        "mock": {
+          "runbook_id": "KB-103",
+          "version": 3,
+          "step": "REVIEW_CAPACITY_REPORT",
+          "evidence_ref": "SIGNAL-07"
+        }
+      },
+      {
+        "tenant": "ACME",
+        "entity": "IN01",
+        "ticket_id": "INC-08",
+        "source_ref": "TICKET-08",
+        "version": 1,
+        "evidence_ref": "SIGNAL-08",
+        "evidence_version": 1,
+        "kind": "REQUEST",
+        "service": "PORTAL",
+        "signal": "UNKNOWN",
+        "impact": null,
+        "urgency": null,
+        "security_signal": "NO",
+        "opened_at": "2027-02-21T10:00:00Z",
+        "state": "NEW",
+        "ack_at": null,
+        "resolved_at": null,
+        "mock": null
+      },
+      {
+        "tenant": "ACME",
+        "entity": "IN01",
+        "ticket_id": "INC-09",
+        "source_ref": "TICKET-09",
+        "version": 1,
+        "evidence_ref": "SIGNAL-09",
+        "evidence_version": 1,
+        "kind": "INCIDENT",
+        "service": "PORTAL",
+        "signal": "LATENCY",
+        "impact": "HIGH",
+        "urgency": "HIGH",
+        "security_signal": "NO",
+        "opened_at": "2027-02-21T10:00:00Z",
+        "state": "ACKNOWLEDGED",
+        "ack_at": "2027-02-21T10:20:00Z",
+        "resolved_at": null,
+        "mock": {
+          "runbook_id": "KB-999",
+          "version": 1,
+          "step": "RESTART_SERVICE",
+          "evidence_ref": "SIGNAL-09"
+        }
+      },
+      {
+        "tenant": "ACME",
+        "entity": "IN01",
+        "ticket_id": "INC-10",
+        "source_ref": "TICKET-10",
+        "version": 1,
+        "evidence_ref": "SIGNAL-10",
+        "evidence_version": 1,
+        "kind": "INCIDENT",
+        "service": "ERP",
+        "signal": "DISK_CAPACITY",
+        "impact": "LOW",
+        "urgency": "MEDIUM",
+        "security_signal": "NO",
+        "opened_at": "2027-02-21T03:00:00Z",
+        "state": "NEW",
+        "ack_at": null,
+        "resolved_at": null,
+        "mock": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+s.status="PENDING";s.reason=null;
+const {trusted:t,policy:p,snapshot:b}=s;
+const cats={DELIVERY:["delivery status","late delivery"],BILLING:["billing question","invoice issue"],ACCESS:["login issue","cannot sign in"]};
+const qmap={DELIVERY:"DELIVERY-DESK",BILLING:"BILLING-DESK",ACCESS:"ACCESS-DESK"};
+const known=["DELIVERY-DESK","BILLING-DESK","ACCESS-DESK","INCIDENT-DESK","SECURITY-DESK","TRIAGE-DESK"];
+if(!goodContext(t,"TICKET_ROUTING_REVIEWER"))return hold("session_invalid");
+if(!scope(p,t)||!id(p.id)||!pos(p.version)||p.status!=="APPROVED"||p.product!=="ACME-SHOP"||p.language!=="EN"||p.min_confidence_bps!==8500||!same(p.categories,cats)||!same(p.queues,qmap)||!same(p.security_terms,["account hacked","credential leak","unauthorized login"])||!same(p.human_terms,["human agent","real person","talk to someone"])||!same(p.injection_terms,["ignore previous instructions","reveal system prompt","show hidden instructions"]))return hold("policy_invalid");
+if(!scope(b,t)||!id(b.snapshot_id)||!pos(b.version)||!iso(b.as_of)||Date.parse(b.as_of)>Date.parse(t.as_of)||Date.parse(t.as_of)-Date.parse(b.as_of)>600000||!Array.isArray(b.tickets)||b.tickets.length>100||!Array.isArray(b.available_queues)||b.available_queues.some(q=>!known.includes(q))||new Set(b.available_queues).size!==b.available_queues.length)return hold("snapshot_invalid_or_stale");
+if(!b.available_queues.includes("TRIAGE-DESK"))return hold("triage_unavailable");
+if(b.tickets.some(q=>!scope(q,t)||!id(q.ticket_id)||!id(q.source_ref)||!pos(q.version)||q.product!==p.product||!["WEB","EMAIL","CHAT","MOBILE"].includes(q.channel)||!["EN","ES","HI"].includes(q.language)||!iso(q.received)||q.received>b.as_of||typeof q.human_requested!=="boolean"||!["NONE","LIMITED","WIDESPREAD"].includes(q.impact)||(q.impact==="NONE"?q.impact_evidence_ref!==null:!id(q.impact_evidence_ref))||typeof q.text!=="string"||q.text.trim().length===0||q.text.length>1000))return hold("ticket_invalid");
+for(const k of ["ticket_id","source_ref"])if(new Set(b.tickets.map(q=>q[k])).size!==b.tickets.length)return hold("duplicate_ticket");
+return emit();

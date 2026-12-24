@@ -1,0 +1,419 @@
+{
+  "trusted": {
+    "tenant": "ACME",
+    "entity": "US01",
+    "as_of": "2027-02-19T09:00:00Z",
+    "role": "CX_REVIEWER",
+    "active": true,
+    "expires": "2027-02-19T10:00:00Z"
+  },
+  "policy": {
+    "tenant": "ACME",
+    "entity": "US01",
+    "id": "CX-POL-01",
+    "version": 1,
+    "status": "APPROVED",
+    "survey_id": "CSAT-701",
+    "survey_version": 2,
+    "satisfied_min": 4,
+    "escalation_max": 2,
+    "cues": [
+      {
+        "phrase": "on time delivery",
+        "theme": "DELIVERY",
+        "sentiment": "POSITIVE"
+      },
+      {
+        "phrase": "late delivery",
+        "theme": "DELIVERY",
+        "sentiment": "NEGATIVE"
+      },
+      {
+        "phrase": "helpful support",
+        "theme": "SUPPORT",
+        "sentiment": "POSITIVE"
+      },
+      {
+        "phrase": "billing issue",
+        "theme": "BILLING",
+        "sentiment": "NEGATIVE"
+      },
+      {
+        "phrase": "easy to use",
+        "theme": "PRODUCT",
+        "sentiment": "POSITIVE"
+      },
+      {
+        "phrase": "cannot sign in",
+        "theme": "ACCESS",
+        "sentiment": "NEGATIVE"
+      }
+    ]
+  },
+  "snapshot": {
+    "tenant": "ACME",
+    "entity": "US01",
+    "snapshot_id": "CX-SNAP-501",
+    "version": 3,
+    "as_of": "2027-02-19T08:55:00Z",
+    "window_start": "2027-02-12",
+    "window_end": "2027-02-18",
+    "invitations": [
+      {
+        "tenant": "ACME",
+        "entity": "US01",
+        "invitation_id": "INV-01",
+        "source_ref": "INV-SRC-01",
+        "version": 1,
+        "customer_ref": "CUST-01",
+        "survey_id": "CSAT-701",
+        "survey_version": 2,
+        "status": "DELIVERED",
+        "delivered_date": "2027-02-12",
+        "followup_permission": "ALLOWED"
+      },
+      {
+        "tenant": "ACME",
+        "entity": "US01",
+        "invitation_id": "INV-02",
+        "source_ref": "INV-SRC-02",
+        "version": 1,
+        "customer_ref": "CUST-02",
+        "survey_id": "CSAT-701",
+        "survey_version": 2,
+        "status": "DELIVERED",
+        "delivered_date": "2027-02-12",
+        "followup_permission": "ALLOWED"
+      },
+      {
+        "tenant": "ACME",
+        "entity": "US01",
+        "invitation_id": "INV-03",
+        "source_ref": "INV-SRC-03",
+        "version": 1,
+        "customer_ref": "CUST-03",
+        "survey_id": "CSAT-701",
+        "survey_version": 2,
+        "status": "DELIVERED",
+        "delivered_date": "2027-02-12",
+        "followup_permission": "DENIED"
+      },
+      {
+        "tenant": "ACME",
+        "entity": "US01",
+        "invitation_id": "INV-04",
+        "source_ref": "INV-SRC-04",
+        "version": 1,
+        "customer_ref": "CUST-04",
+        "survey_id": "CSAT-701",
+        "survey_version": 2,
+        "status": "DELIVERED",
+        "delivered_date": "2027-02-12",
+        "followup_permission": "ALLOWED"
+      },
+      {
+        "tenant": "ACME",
+        "entity": "US01",
+        "invitation_id": "INV-05",
+        "source_ref": "INV-SRC-05",
+        "version": 1,
+        "customer_ref": "CUST-05",
+        "survey_id": "CSAT-701",
+        "survey_version": 2,
+        "status": "DELIVERED",
+        "delivered_date": "2027-02-12",
+        "followup_permission": "ALLOWED"
+      },
+      {
+        "tenant": "ACME",
+        "entity": "US01",
+        "invitation_id": "INV-06",
+        "source_ref": "INV-SRC-06",
+        "version": 1,
+        "customer_ref": "CUST-06",
+        "survey_id": "CSAT-701",
+        "survey_version": 2,
+        "status": "DELIVERED",
+        "delivered_date": "2027-02-12",
+        "followup_permission": "ALLOWED"
+      },
+      {
+        "tenant": "ACME",
+        "entity": "US01",
+        "invitation_id": "INV-07",
+        "source_ref": "INV-SRC-07",
+        "version": 1,
+        "customer_ref": "CUST-07",
+        "survey_id": "CSAT-701",
+        "survey_version": 2,
+        "status": "DELIVERED",
+        "delivered_date": "2027-02-12",
+        "followup_permission": "ALLOWED"
+      },
+      {
+        "tenant": "ACME",
+        "entity": "US01",
+        "invitation_id": "INV-08",
+        "source_ref": "INV-SRC-08",
+        "version": 1,
+        "customer_ref": "CUST-08",
+        "survey_id": "CSAT-701",
+        "survey_version": 2,
+        "status": "DELIVERED",
+        "delivered_date": "2027-02-12",
+        "followup_permission": "ALLOWED"
+      },
+      {
+        "tenant": "ACME",
+        "entity": "US01",
+        "invitation_id": "INV-09",
+        "source_ref": "INV-SRC-09",
+        "version": 1,
+        "customer_ref": "CUST-09",
+        "survey_id": "CSAT-701",
+        "survey_version": 2,
+        "status": "DELIVERED",
+        "delivered_date": "2027-02-12",
+        "followup_permission": "ALLOWED"
+      },
+      {
+        "tenant": "ACME",
+        "entity": "US01",
+        "invitation_id": "INV-10",
+        "source_ref": "INV-SRC-10",
+        "version": 1,
+        "customer_ref": "CUST-10",
+        "survey_id": "CSAT-701",
+        "survey_version": 2,
+        "status": "DELIVERED",
+        "delivered_date": "2027-02-12",
+        "followup_permission": "DENIED"
+      },
+      {
+        "tenant": "ACME",
+        "entity": "US01",
+        "invitation_id": "INV-11",
+        "source_ref": "INV-SRC-11",
+        "version": 1,
+        "customer_ref": "CUST-11",
+        "survey_id": "CSAT-701",
+        "survey_version": 2,
+        "status": "DELIVERED",
+        "delivered_date": "2027-02-12",
+        "followup_permission": "ALLOWED"
+      },
+      {
+        "tenant": "ACME",
+        "entity": "US01",
+        "invitation_id": "INV-12",
+        "source_ref": "INV-SRC-12",
+        "version": 1,
+        "customer_ref": "CUST-12",
+        "survey_id": "CSAT-701",
+        "survey_version": 2,
+        "status": "DELIVERED",
+        "delivered_date": "2027-02-12",
+        "followup_permission": "ALLOWED"
+      }
+    ],
+    "responses": [
+      {
+        "tenant": "ACME",
+        "entity": "US01",
+        "response_id": "R-01",
+        "source_ref": "RESP-SRC-01",
+        "version": 1,
+        "invitation_id": "INV-01",
+        "customer_ref": "CUST-01",
+        "survey_id": "CSAT-701",
+        "survey_version": 2,
+        "response_date": "2027-02-16",
+        "rating": 5,
+        "language": "EN",
+        "comment": "On time delivery",
+        "followup_requested": false,
+        "mock": {
+          "theme": "DELIVERY",
+          "sentiment": "POSITIVE"
+        }
+      },
+      {
+        "tenant": "ACME",
+        "entity": "US01",
+        "response_id": "R-02",
+        "source_ref": "RESP-SRC-02",
+        "version": 1,
+        "invitation_id": "INV-02",
+        "customer_ref": "CUST-02",
+        "survey_id": "CSAT-701",
+        "survey_version": 2,
+        "response_date": "2027-02-16",
+        "rating": 4,
+        "language": "EN",
+        "comment": "Helpful support",
+        "followup_requested": false,
+        "mock": {
+          "theme": "SUPPORT",
+          "sentiment": "POSITIVE"
+        }
+      },
+      {
+        "tenant": "ACME",
+        "entity": "US01",
+        "response_id": "R-03",
+        "source_ref": "RESP-SRC-03",
+        "version": 1,
+        "invitation_id": "INV-03",
+        "customer_ref": "CUST-03",
+        "survey_id": "CSAT-701",
+        "survey_version": 2,
+        "response_date": "2027-02-16",
+        "rating": 1,
+        "language": "EN",
+        "comment": "Late delivery",
+        "followup_requested": false,
+        "mock": {
+          "theme": "DELIVERY",
+          "sentiment": "NEGATIVE"
+        }
+      },
+      {
+        "tenant": "ACME",
+        "entity": "US01",
+        "response_id": "R-04",
+        "source_ref": "RESP-SRC-04",
+        "version": 1,
+        "invitation_id": "INV-04",
+        "customer_ref": "CUST-04",
+        "survey_id": "CSAT-701",
+        "survey_version": 2,
+        "response_date": "2027-02-16",
+        "rating": 2,
+        "language": "EN",
+        "comment": "Billing issue",
+        "followup_requested": false,
+        "mock": {
+          "theme": "BILLING",
+          "sentiment": "NEGATIVE"
+        }
+      },
+      {
+        "tenant": "ACME",
+        "entity": "US01",
+        "response_id": "R-05",
+        "source_ref": "RESP-SRC-05",
+        "version": 1,
+        "invitation_id": "INV-05",
+        "customer_ref": "CUST-05",
+        "survey_id": "CSAT-701",
+        "survey_version": 2,
+        "response_date": "2027-02-16",
+        "rating": 3,
+        "language": "EN",
+        "comment": "Could be better",
+        "followup_requested": false,
+        "mock": null
+      },
+      {
+        "tenant": "ACME",
+        "entity": "US01",
+        "response_id": "R-06",
+        "source_ref": "RESP-SRC-06",
+        "version": 1,
+        "invitation_id": "INV-06",
+        "customer_ref": "CUST-06",
+        "survey_id": "CSAT-701",
+        "survey_version": 2,
+        "response_date": "2027-02-16",
+        "rating": 5,
+        "language": "EN",
+        "comment": "Easy to use",
+        "followup_requested": false,
+        "mock": {
+          "theme": "PRODUCT",
+          "sentiment": "POSITIVE"
+        }
+      },
+      {
+        "tenant": "ACME",
+        "entity": "US01",
+        "response_id": "R-07",
+        "source_ref": "RESP-SRC-07",
+        "version": 1,
+        "invitation_id": "INV-07",
+        "customer_ref": "CUST-07",
+        "survey_id": "CSAT-701",
+        "survey_version": 2,
+        "response_date": "2027-02-16",
+        "rating": 4,
+        "language": "EN",
+        "comment": "Helpful support",
+        "followup_requested": false,
+        "mock": {
+          "theme": "SUPPORT",
+          "sentiment": "POSITIVE"
+        }
+      },
+      {
+        "tenant": "ACME",
+        "entity": "US01",
+        "response_id": "R-08",
+        "source_ref": "RESP-SRC-08",
+        "version": 1,
+        "invitation_id": "INV-08",
+        "customer_ref": "CUST-08",
+        "survey_id": "CSAT-701",
+        "survey_version": 2,
+        "response_date": "2027-02-16",
+        "rating": 2,
+        "language": "EN",
+        "comment": "Cannot sign in",
+        "followup_requested": true,
+        "mock": {
+          "theme": "ACCESS",
+          "sentiment": "NEGATIVE"
+        }
+      },
+      {
+        "tenant": "ACME",
+        "entity": "US01",
+        "response_id": "R-09",
+        "source_ref": "RESP-SRC-09",
+        "version": 1,
+        "invitation_id": "INV-09",
+        "customer_ref": "CUST-09",
+        "survey_id": "CSAT-701",
+        "survey_version": 2,
+        "response_date": "2027-02-16",
+        "rating": 5,
+        "language": "EN",
+        "comment": "Late delivery but helpful support",
+        "followup_requested": false,
+        "mock": {
+          "theme": "SUPPORT",
+          "sentiment": "POSITIVE"
+        }
+      },
+      {
+        "tenant": "ACME",
+        "entity": "US01",
+        "response_id": "R-10",
+        "source_ref": "RESP-SRC-10",
+        "version": 1,
+        "invitation_id": "INV-10",
+        "customer_ref": "CUST-10",
+        "survey_id": "CSAT-701",
+        "survey_version": 2,
+        "response_date": "2027-02-16",
+        "rating": 3,
+        "language": "EN",
+        "comment": "Billing issue",
+        "followup_requested": true,
+        "mock": {
+          "theme": "BILLING",
+          "sentiment": "POSITIVE"
+        }
+      }
+    ]
+  }
+}

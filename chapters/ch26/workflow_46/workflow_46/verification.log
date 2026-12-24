@@ -1,0 +1,372 @@
+PASS inactive graph and Code nodes
+PASS exact replay
+PASS snapshot lineage
+PASS expired context
+PASS disabled context
+PASS wrong role
+PASS foreign policy
+PASS unapproved policy
+PASS unsupported age
+PASS stale snapshot
+PASS future snapshot
+PASS foreign snapshot
+PASS invalid date
+PASS baseline disposition counts
+PASS priority counts
+PASS ack counts
+PASS three mock matches
+PASS INC-01 P1 breach
+PASS INC-01 linked approved mock
+PASS INC-02 P2 acknowledged within
+PASS INC-03 P4 target
+PASS security bypasses routine match
+PASS missing impact data review
+PASS unknown signal no approved match
+PASS resolved no active triage
+PASS request separate
+PASS mock disagreement no recommendation but actual breach
+PASS missing mock not fabricated
+PASS all accepted recommendations are routine only
+PASS unack exactly target pending
+PASS unack one second beyond target breached
+PASS ack exactly target met
+PASS ack one second beyond target late
+PASS unknown security goes to security review
+PASS security flag on resolved record still reviewed
+PASS security unknown on service request still reviewed
+PASS urgency missing data review
+PASS valid signal for wrong service not approved
+PASS wrong evidence reference abstains
+PASS wrong catalog version abstains
+PASS extra command field abstains
+PASS wrong step abstains
+PASS missing mock abstains
+PASS malformed mock abstains
+PASS empty snapshot
+PASS freshness boundary
+PASS matrix altered
+PASS target altered
+PASS catalog altered
+PASS foreign ticket
+PASS duplicate ticket id
+PASS duplicate ticket source
+PASS duplicate evidence
+PASS evidence version zero
+PASS unknown service
+PASS invalid urgency
+PASS invalid security flag
+PASS ticket opened after snapshot
+PASS ack before open
+PASS ack after snapshot
+PASS resolution before ack
+PASS new with ack
+PASS acknowledged without ack
+PASS resolved without resolution
+64 tests passed. Offline review-only execution.
+{
+  "status": "IT_TRIAGE_REVIEW_DRAFT",
+  "reason": null,
+  "report": {
+    "tenant": "ACME",
+    "entity": "IN01",
+    "as_of": "2027-02-21T12:00:00Z",
+    "policy_id": "IT-POL-26",
+    "policy_version": 1,
+    "snapshot_id": "IT-SNAP-901",
+    "snapshot_version": 3,
+    "rows": [
+      {
+        "ticket_id": "INC-01",
+        "source_ref": "TICKET-01",
+        "source_version": 1,
+        "evidence_ref": "SIGNAL-01",
+        "evidence_version": 1,
+        "kind": "INCIDENT",
+        "service": "PAYMENTS",
+        "signal": "HTTP_5XX",
+        "source_state": "NEW",
+        "impact": "HIGH",
+        "urgency": "HIGH",
+        "security_signal": "NO",
+        "opened_at": "2027-02-21T11:30:00Z",
+        "ack_at": null,
+        "resolved_at": null,
+        "disposition": "INCIDENT_TRIAGE_DRAFT",
+        "reason": "APPROVED_PRIORITY_MATRIX",
+        "priority": "P1",
+        "ack_target_minutes": 15,
+        "ack_elapsed_minutes": 30,
+        "ack_state": "BREACHED_UNACKNOWLEDGED",
+        "recommendation_state": "VERIFIED_SAMPLE_PROPOSAL",
+        "recommendation": {
+          "runbook_id": "KB-101",
+          "version": 2,
+          "step": "REVIEW_ERROR_DASHBOARD",
+          "evidence_ref": "SIGNAL-01"
+        }
+      },
+      {
+        "ticket_id": "INC-02",
+        "source_ref": "TICKET-02",
+        "source_version": 1,
+        "evidence_ref": "SIGNAL-02",
+        "evidence_version": 1,
+        "kind": "INCIDENT",
+        "service": "PORTAL",
+        "signal": "LATENCY",
+        "source_state": "ACKNOWLEDGED",
+        "impact": "HIGH",
+        "urgency": "MEDIUM",
+        "security_signal": "NO",
+        "opened_at": "2027-02-21T11:20:00Z",
+        "ack_at": "2027-02-21T11:50:00Z",
+        "resolved_at": null,
+        "disposition": "INCIDENT_TRIAGE_DRAFT",
+        "reason": "APPROVED_PRIORITY_MATRIX",
+        "priority": "P2",
+        "ack_target_minutes": 60,
+        "ack_elapsed_minutes": 30,
+        "ack_state": "ACKNOWLEDGED_WITHIN_TARGET",
+        "recommendation_state": "VERIFIED_SAMPLE_PROPOSAL",
+        "recommendation": {
+          "runbook_id": "KB-102",
+          "version": 1,
+          "step": "REVIEW_LATENCY_DASHBOARD",
+          "evidence_ref": "SIGNAL-02"
+        }
+      },
+      {
+        "ticket_id": "INC-03",
+        "source_ref": "TICKET-03",
+        "source_version": 1,
+        "evidence_ref": "SIGNAL-03",
+        "evidence_version": 1,
+        "kind": "INCIDENT",
+        "service": "ERP",
+        "signal": "DISK_CAPACITY",
+        "source_state": "NEW",
+        "impact": "MEDIUM",
+        "urgency": "LOW",
+        "security_signal": "NO",
+        "opened_at": "2027-02-21T06:00:00Z",
+        "ack_at": null,
+        "resolved_at": null,
+        "disposition": "INCIDENT_TRIAGE_DRAFT",
+        "reason": "APPROVED_PRIORITY_MATRIX",
+        "priority": "P4",
+        "ack_target_minutes": 480,
+        "ack_elapsed_minutes": 360,
+        "ack_state": "PENDING_WITHIN_TARGET",
+        "recommendation_state": "VERIFIED_SAMPLE_PROPOSAL",
+        "recommendation": {
+          "runbook_id": "KB-103",
+          "version": 3,
+          "step": "REVIEW_CAPACITY_REPORT",
+          "evidence_ref": "SIGNAL-03"
+        }
+      },
+      {
+        "ticket_id": "INC-04",
+        "source_ref": "TICKET-04",
+        "source_version": 1,
+        "evidence_ref": "SIGNAL-04",
+        "evidence_version": 1,
+        "kind": "INCIDENT",
+        "service": "IDENTITY",
+        "signal": "LOGIN_FAILURE",
+        "source_state": "NEW",
+        "impact": "LOW",
+        "urgency": "LOW",
+        "security_signal": "YES",
+        "opened_at": "2027-02-21T11:45:00Z",
+        "ack_at": null,
+        "resolved_at": null,
+        "disposition": "SECURITY_REVIEW",
+        "reason": "SECURITY_SIGNAL_PRESENT",
+        "priority": "P1",
+        "ack_target_minutes": 15,
+        "ack_elapsed_minutes": 15,
+        "ack_state": "PENDING_WITHIN_TARGET",
+        "recommendation_state": "NOT_EVALUATED",
+        "recommendation": null
+      },
+      {
+        "ticket_id": "INC-05",
+        "source_ref": "TICKET-05",
+        "source_version": 1,
+        "evidence_ref": "SIGNAL-05",
+        "evidence_version": 1,
+        "kind": "INCIDENT",
+        "service": "PORTAL",
+        "signal": "LATENCY",
+        "source_state": "NEW",
+        "impact": null,
+        "urgency": "LOW",
+        "security_signal": "NO",
+        "opened_at": "2027-02-21T11:00:00Z",
+        "ack_at": null,
+        "resolved_at": null,
+        "disposition": "DATA_REVIEW",
+        "reason": "IMPACT_OR_URGENCY_MISSING",
+        "priority": null,
+        "ack_target_minutes": null,
+        "ack_elapsed_minutes": null,
+        "ack_state": null,
+        "recommendation_state": "NOT_EVALUATED",
+        "recommendation": null
+      },
+      {
+        "ticket_id": "INC-06",
+        "source_ref": "TICKET-06",
+        "source_version": 1,
+        "evidence_ref": "SIGNAL-06",
+        "evidence_version": 1,
+        "kind": "INCIDENT",
+        "service": "PAYMENTS",
+        "signal": "UNKNOWN",
+        "source_state": "NEW",
+        "impact": "MEDIUM",
+        "urgency": "MEDIUM",
+        "security_signal": "NO",
+        "opened_at": "2027-02-21T09:00:00Z",
+        "ack_at": null,
+        "resolved_at": null,
+        "disposition": "INCIDENT_TRIAGE_DRAFT",
+        "reason": "APPROVED_PRIORITY_MATRIX",
+        "priority": "P3",
+        "ack_target_minutes": 240,
+        "ack_elapsed_minutes": 180,
+        "ack_state": "PENDING_WITHIN_TARGET",
+        "recommendation_state": "NO_APPROVED_MATCH",
+        "recommendation": null
+      },
+      {
+        "ticket_id": "INC-07",
+        "source_ref": "TICKET-07",
+        "source_version": 1,
+        "evidence_ref": "SIGNAL-07",
+        "evidence_version": 1,
+        "kind": "INCIDENT",
+        "service": "ERP",
+        "signal": "DISK_CAPACITY",
+        "source_state": "RESOLVED",
+        "impact": "LOW",
+        "urgency": "LOW",
+        "security_signal": "NO",
+        "opened_at": "2027-02-20T17:00:00Z",
+        "ack_at": "2027-02-20T17:10:00Z",
+        "resolved_at": "2027-02-20T18:00:00Z",
+        "disposition": "RESOLVED_NO_ACTIVE_TRIAGE",
+        "reason": "RESOLUTION_EVIDENCE_PRESENT",
+        "priority": null,
+        "ack_target_minutes": null,
+        "ack_elapsed_minutes": null,
+        "ack_state": null,
+        "recommendation_state": "NOT_EVALUATED",
+        "recommendation": null
+      },
+      {
+        "ticket_id": "INC-08",
+        "source_ref": "TICKET-08",
+        "source_version": 1,
+        "evidence_ref": "SIGNAL-08",
+        "evidence_version": 1,
+        "kind": "REQUEST",
+        "service": "PORTAL",
+        "signal": "UNKNOWN",
+        "source_state": "NEW",
+        "impact": null,
+        "urgency": null,
+        "security_signal": "NO",
+        "opened_at": "2027-02-21T10:00:00Z",
+        "ack_at": null,
+        "resolved_at": null,
+        "disposition": "SERVICE_REQUEST_ROUTE",
+        "reason": "REQUEST_NOT_INCIDENT",
+        "priority": null,
+        "ack_target_minutes": null,
+        "ack_elapsed_minutes": null,
+        "ack_state": null,
+        "recommendation_state": "NOT_EVALUATED",
+        "recommendation": null
+      },
+      {
+        "ticket_id": "INC-09",
+        "source_ref": "TICKET-09",
+        "source_version": 1,
+        "evidence_ref": "SIGNAL-09",
+        "evidence_version": 1,
+        "kind": "INCIDENT",
+        "service": "PORTAL",
+        "signal": "LATENCY",
+        "source_state": "ACKNOWLEDGED",
+        "impact": "HIGH",
+        "urgency": "HIGH",
+        "security_signal": "NO",
+        "opened_at": "2027-02-21T10:00:00Z",
+        "ack_at": "2027-02-21T10:20:00Z",
+        "resolved_at": null,
+        "disposition": "INCIDENT_TRIAGE_DRAFT",
+        "reason": "APPROVED_PRIORITY_MATRIX",
+        "priority": "P1",
+        "ack_target_minutes": 15,
+        "ack_elapsed_minutes": 20,
+        "ack_state": "ACKNOWLEDGED_LATE",
+        "recommendation_state": "MOCK_DISAGREEMENT_OR_SCHEMA",
+        "recommendation": null
+      },
+      {
+        "ticket_id": "INC-10",
+        "source_ref": "TICKET-10",
+        "source_version": 1,
+        "evidence_ref": "SIGNAL-10",
+        "evidence_version": 1,
+        "kind": "INCIDENT",
+        "service": "ERP",
+        "signal": "DISK_CAPACITY",
+        "source_state": "NEW",
+        "impact": "LOW",
+        "urgency": "MEDIUM",
+        "security_signal": "NO",
+        "opened_at": "2027-02-21T03:00:00Z",
+        "ack_at": null,
+        "resolved_at": null,
+        "disposition": "INCIDENT_TRIAGE_DRAFT",
+        "reason": "APPROVED_PRIORITY_MATRIX",
+        "priority": "P4",
+        "ack_target_minutes": 480,
+        "ack_elapsed_minutes": 540,
+        "ack_state": "BREACHED_UNACKNOWLEDGED",
+        "recommendation_state": "MOCK_UNAVAILABLE",
+        "recommendation": null
+      }
+    ],
+    "counts": {
+      "INCIDENT_TRIAGE_DRAFT": 6,
+      "SECURITY_REVIEW": 1,
+      "DATA_REVIEW": 1,
+      "RESOLVED_NO_ACTIVE_TRIAGE": 1,
+      "SERVICE_REQUEST_ROUTE": 1
+    },
+    "priorities": {
+      "P1": 3,
+      "P2": 1,
+      "P3": 1,
+      "P4": 2
+    },
+    "ack_counts": {
+      "BREACHED_UNACKNOWLEDGED": 2,
+      "PENDING_WITHIN_TARGET": 3,
+      "ACKNOWLEDGED_LATE": 1,
+      "ACKNOWLEDGED_WITHIN_TARGET": 1
+    },
+    "accepted_recommendations": 3,
+    "review_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  "model_api_called": false,
+  "incident_created": false,
+  "incident_updated": false,
+  "command_executed": false,
+  "escalation_sent": false,
+  "external_write_permitted": false
+}

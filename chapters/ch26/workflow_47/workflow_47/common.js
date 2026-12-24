@@ -1,0 +1,14 @@
+const s=structuredClone($input.first().json);
+const obj=x=>x!==null&&typeof x==="object"&&!Array.isArray(x);
+const id=x=>typeof x==="string"&&/^[A-Z0-9-]{1,50}$/.test(x);
+const int=x=>Number.isSafeInteger(x)&&x>=0&&x<=1000000000;
+const pos=x=>int(x)&&x>0;
+const iso=x=>typeof x==="string"&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().replace(".000Z","Z")===x;
+const date=x=>typeof x==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(x)&&iso(x+"T00:00:00Z");
+const keys=(x,allowed)=>obj(x)&&Object.keys(x).length===allowed.length&&allowed.every(k=>Object.hasOwn(x,k));
+const canonical=x=>Array.isArray(x)?x.map(canonical):obj(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])])):x;
+const same=(a,b)=>JSON.stringify(canonical(a))===JSON.stringify(canonical(b));
+const emit=()=>[{json:s}];
+const hold=r=>{s.status="HOLD";s.reason=r;return emit();};
+const scope=(x,t)=>obj(x)&&x.tenant===t.tenant&&x.entity===t.entity;
+const goodContext=(t,role)=>obj(t)&&id(t.tenant)&&id(t.entity)&&iso(t.as_of)&&t.role===role&&t.active===true&&iso(t.expires)&&t.expires>t.as_of;

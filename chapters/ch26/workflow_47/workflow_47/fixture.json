@@ -1,0 +1,830 @@
+{
+  "trusted": {
+    "tenant": "ACME",
+    "entity": "IN01",
+    "as_of": "2027-02-21T12:00:00Z",
+    "role": "APPROVAL_REVIEWER",
+    "active": true,
+    "expires": "2027-02-21T13:00:00Z"
+  },
+  "policy": {
+    "tenant": "ACME",
+    "entity": "IN01",
+    "id": "APP-POL-26",
+    "version": 1,
+    "status": "APPROVED",
+    "max_snapshot_age_min": 10,
+    "kind": "SAAS_ONBOARDING",
+    "currency": "INR",
+    "base_stages": [
+      [
+        "DEPT_OWNER"
+      ],
+      [
+        "SECURITY"
+      ],
+      [
+        "PROCUREMENT"
+      ]
+    ],
+    "privacy_if_personal_data": true,
+    "finance_if_paid": true
+  },
+  "snapshot": {
+    "tenant": "ACME",
+    "entity": "IN01",
+    "snapshot_id": "APP-SNAP-902",
+    "version": 3,
+    "as_of": "2027-02-21T11:55:00Z",
+    "requests": [
+      {
+        "tenant": "ACME",
+        "entity": "IN01",
+        "request_id": "REQ-01",
+        "source_ref": "REQUEST-01",
+        "version": 2,
+        "requester": "USER-01",
+        "kind": "SAAS_ONBOARDING",
+        "personal_data": "NO",
+        "currency": "INR",
+        "annual_spend_minor": 2500000,
+        "submitted_at": "2027-02-20T09:00:00Z",
+        "due_at": "2027-02-22T18:00:00Z",
+        "policy_id": "APP-POL-26",
+        "policy_version": 1,
+        "assignments": [
+          {
+            "tenant": "ACME",
+            "entity": "IN01",
+            "role": "DEPT_OWNER",
+            "actor": "DEPT-OWNER-01",
+            "assignment_ref": "ASSIGN-01-1",
+            "version": 1
+          },
+          {
+            "tenant": "ACME",
+            "entity": "IN01",
+            "role": "SECURITY",
+            "actor": "SECURITY-01",
+            "assignment_ref": "ASSIGN-01-2",
+            "version": 1
+          },
+          {
+            "tenant": "ACME",
+            "entity": "IN01",
+            "role": "PROCUREMENT",
+            "actor": "PROCUREMENT-01",
+            "assignment_ref": "ASSIGN-01-3",
+            "version": 1
+          },
+          {
+            "tenant": "ACME",
+            "entity": "IN01",
+            "role": "FINANCE",
+            "actor": "FINANCE-01",
+            "assignment_ref": "ASSIGN-01-4",
+            "version": 1
+          }
+        ],
+        "decisions": [
+          {
+            "tenant": "ACME",
+            "entity": "IN01",
+            "decision_id": "VOTE-01-1",
+            "source_ref": "DECISION-01-1",
+            "version": 1,
+            "request_id": "REQ-01",
+            "request_version": 2,
+            "policy_id": "APP-POL-26",
+            "policy_version": 1,
+            "role": "DEPT_OWNER",
+            "actor": "DEPT-OWNER-01",
+            "outcome": "APPROVE",
+            "decided_at": "2027-02-20T10:00:00Z"
+          },
+          {
+            "tenant": "ACME",
+            "entity": "IN01",
+            "decision_id": "VOTE-01-2",
+            "source_ref": "DECISION-01-2",
+            "version": 1,
+            "request_id": "REQ-01",
+            "request_version": 2,
+            "policy_id": "APP-POL-26",
+            "policy_version": 1,
+            "role": "SECURITY",
+            "actor": "SECURITY-01",
+            "outcome": "APPROVE",
+            "decided_at": "2027-02-20T11:00:00Z"
+          },
+          {
+            "tenant": "ACME",
+            "entity": "IN01",
+            "decision_id": "VOTE-01-3",
+            "source_ref": "DECISION-01-3",
+            "version": 1,
+            "request_id": "REQ-01",
+            "request_version": 2,
+            "policy_id": "APP-POL-26",
+            "policy_version": 1,
+            "role": "PROCUREMENT",
+            "actor": "PROCUREMENT-01",
+            "outcome": "APPROVE",
+            "decided_at": "2027-02-20T12:00:00Z"
+          },
+          {
+            "tenant": "ACME",
+            "entity": "IN01",
+            "decision_id": "VOTE-01-4",
+            "source_ref": "DECISION-01-4",
+            "version": 1,
+            "request_id": "REQ-01",
+            "request_version": 2,
+            "policy_id": "APP-POL-26",
+            "policy_version": 1,
+            "role": "FINANCE",
+            "actor": "FINANCE-01",
+            "outcome": "APPROVE",
+            "decided_at": "2027-02-20T12:00:00Z"
+          }
+        ]
+      },
+      {
+        "tenant": "ACME",
+        "entity": "IN01",
+        "request_id": "REQ-02",
+        "source_ref": "REQUEST-02",
+        "version": 2,
+        "requester": "USER-02",
+        "kind": "SAAS_ONBOARDING",
+        "personal_data": "YES",
+        "currency": "INR",
+        "annual_spend_minor": 7500000,
+        "submitted_at": "2027-02-20T09:00:00Z",
+        "due_at": "2027-02-22T18:00:00Z",
+        "policy_id": "APP-POL-26",
+        "policy_version": 1,
+        "assignments": [
+          {
+            "tenant": "ACME",
+            "entity": "IN01",
+            "role": "DEPT_OWNER",
+            "actor": "DEPT-OWNER-02",
+            "assignment_ref": "ASSIGN-02-1",
+            "version": 1
+          },
+          {
+            "tenant": "ACME",
+            "entity": "IN01",
+            "role": "SECURITY",
+            "actor": "SECURITY-02",
+            "assignment_ref": "ASSIGN-02-2",
+            "version": 1
+          },
+          {
+            "tenant": "ACME",
+            "entity": "IN01",
+            "role": "PRIVACY",
+            "actor": "PRIVACY-02",
+            "assignment_ref": "ASSIGN-02-3",
+            "version": 1
+          },
+          {
+            "tenant": "ACME",
+            "entity": "IN01",
+            "role": "PROCUREMENT",
+            "actor": "PROCUREMENT-02",
+            "assignment_ref": "ASSIGN-02-4",
+            "version": 1
+          },
+          {
+            "tenant": "ACME",
+            "entity": "IN01",
+            "role": "FINANCE",
+            "actor": "FINANCE-02",
+            "assignment_ref": "ASSIGN-02-5",
+            "version": 1
+          }
+        ],
+        "decisions": [
+          {
+            "tenant": "ACME",
+            "entity": "IN01",
+            "decision_id": "VOTE-02-1",
+            "source_ref": "DECISION-02-1",
+            "version": 1,
+            "request_id": "REQ-02",
+            "request_version": 2,
+            "policy_id": "APP-POL-26",
+            "policy_version": 1,
+            "role": "DEPT_OWNER",
+            "actor": "DEPT-OWNER-02",
+            "outcome": "APPROVE",
+            "decided_at": "2027-02-20T10:00:00Z"
+          },
+          {
+            "tenant": "ACME",
+            "entity": "IN01",
+            "decision_id": "VOTE-02-2",
+            "source_ref": "DECISION-02-2",
+            "version": 1,
+            "request_id": "REQ-02",
+            "request_version": 2,
+            "policy_id": "APP-POL-26",
+            "policy_version": 1,
+            "role": "SECURITY",
+            "actor": "SECURITY-02",
+            "outcome": "APPROVE",
+            "decided_at": "2027-02-20T11:00:00Z"
+          }
+        ]
+      },
+      {
+        "tenant": "ACME",
+        "entity": "IN01",
+        "request_id": "REQ-03",
+        "source_ref": "REQUEST-03",
+        "version": 2,
+        "requester": "USER-03",
+        "kind": "SAAS_ONBOARDING",
+        "personal_data": "NO",
+        "currency": "INR",
+        "annual_spend_minor": 1200000,
+        "submitted_at": "2027-02-20T09:00:00Z",
+        "due_at": "2027-02-22T18:00:00Z",
+        "policy_id": "APP-POL-26",
+        "policy_version": 1,
+        "assignments": [
+          {
+            "tenant": "ACME",
+            "entity": "IN01",
+            "role": "DEPT_OWNER",
+            "actor": "DEPT-OWNER-03",
+            "assignment_ref": "ASSIGN-03-1",
+            "version": 1
+          },
+          {
+            "tenant": "ACME",
+            "entity": "IN01",
+            "role": "SECURITY",
+            "actor": "SECURITY-03",
+            "assignment_ref": "ASSIGN-03-2",
+            "version": 1
+          },
+          {
+            "tenant": "ACME",
+            "entity": "IN01",
+            "role": "PROCUREMENT",
+            "actor": "PROCUREMENT-03",
+            "assignment_ref": "ASSIGN-03-3",
+            "version": 1
+          },
+          {
+            "tenant": "ACME",
+            "entity": "IN01",
+            "role": "FINANCE",
+            "actor": "FINANCE-03",
+            "assignment_ref": "ASSIGN-03-4",
+            "version": 1
+          }
+        ],
+        "decisions": []
+      },
+      {
+        "tenant": "ACME",
+        "entity": "IN01",
+        "request_id": "REQ-04",
+        "source_ref": "REQUEST-04",
+        "version": 2,
+        "requester": "USER-04",
+        "kind": "SAAS_ONBOARDING",
+        "personal_data": "YES",
+        "currency": "INR",
+        "annual_spend_minor": 500000,
+        "submitted_at": "2027-02-20T09:00:00Z",
+        "due_at": "2027-02-22T18:00:00Z",
+        "policy_id": "APP-POL-26",
+        "policy_version": 1,
+        "assignments": [
+          {
+            "tenant": "ACME",
+            "entity": "IN01",
+            "role": "DEPT_OWNER",
+            "actor": "DEPT-OWNER-04",
+            "assignment_ref": "ASSIGN-04-1",
+            "version": 1
+          },
+          {
+            "tenant": "ACME",
+            "entity": "IN01",
+            "role": "SECURITY",
+            "actor": "SECURITY-04",
+            "assignment_ref": "ASSIGN-04-2",
+            "version": 1
+          },
+          {
+            "tenant": "ACME",
+            "entity": "IN01",
+            "role": "PRIVACY",
+            "actor": "PRIVACY-04",
+            "assignment_ref": "ASSIGN-04-3",
+            "version": 1
+          },
+          {
+            "tenant": "ACME",
+            "entity": "IN01",
+            "role": "PROCUREMENT",
+            "actor": "PROCUREMENT-04",
+            "assignment_ref": "ASSIGN-04-4",
+            "version": 1
+          },
+          {
+            "tenant": "ACME",
+            "entity": "IN01",
+            "role": "FINANCE",
+            "actor": "FINANCE-04",
+            "assignment_ref": "ASSIGN-04-5",
+            "version": 1
+          }
+        ],
+        "decisions": [
+          {
+            "tenant": "ACME",
+            "entity": "IN01",
+            "decision_id": "VOTE-04-1",
+            "source_ref": "DECISION-04-1",
+            "version": 1,
+            "request_id": "REQ-04",
+            "request_version": 2,
+            "policy_id": "APP-POL-26",
+            "policy_version": 1,
+            "role": "DEPT_OWNER",
+            "actor": "DEPT-OWNER-04",
+            "outcome": "APPROVE",
+            "decided_at": "2027-02-20T10:00:00Z"
+          },
+          {
+            "tenant": "ACME",
+            "entity": "IN01",
+            "decision_id": "VOTE-04-2",
+            "source_ref": "DECISION-04-2",
+            "version": 1,
+            "request_id": "REQ-04",
+            "request_version": 2,
+            "policy_id": "APP-POL-26",
+            "policy_version": 1,
+            "role": "SECURITY",
+            "actor": "SECURITY-04",
+            "outcome": "REJECT",
+            "decided_at": "2027-02-20T11:00:00Z"
+          }
+        ]
+      },
+      {
+        "tenant": "ACME",
+        "entity": "IN01",
+        "request_id": "REQ-05",
+        "source_ref": "REQUEST-05",
+        "version": 2,
+        "requester": "USER-05",
+        "kind": "SAAS_ONBOARDING",
+        "personal_data": "NO",
+        "currency": "INR",
+        "annual_spend_minor": 500000,
+        "submitted_at": "2027-02-20T09:00:00Z",
+        "due_at": "2027-02-20T18:00:00Z",
+        "policy_id": "APP-POL-26",
+        "policy_version": 1,
+        "assignments": [
+          {
+            "tenant": "ACME",
+            "entity": "IN01",
+            "role": "DEPT_OWNER",
+            "actor": "DEPT-OWNER-05",
+            "assignment_ref": "ASSIGN-05-1",
+            "version": 1
+          },
+          {
+            "tenant": "ACME",
+            "entity": "IN01",
+            "role": "SECURITY",
+            "actor": "SECURITY-05",
+            "assignment_ref": "ASSIGN-05-2",
+            "version": 1
+          },
+          {
+            "tenant": "ACME",
+            "entity": "IN01",
+            "role": "PROCUREMENT",
+            "actor": "PROCUREMENT-05",
+            "assignment_ref": "ASSIGN-05-3",
+            "version": 1
+          },
+          {
+            "tenant": "ACME",
+            "entity": "IN01",
+            "role": "FINANCE",
+            "actor": "FINANCE-05",
+            "assignment_ref": "ASSIGN-05-4",
+            "version": 1
+          }
+        ],
+        "decisions": []
+      },
+      {
+        "tenant": "ACME",
+        "entity": "IN01",
+        "request_id": "REQ-06",
+        "source_ref": "REQUEST-06",
+        "version": 2,
+        "requester": "USER-06",
+        "kind": "SAAS_ONBOARDING",
+        "personal_data": "NO",
+        "currency": "INR",
+        "annual_spend_minor": 1000000,
+        "submitted_at": "2027-02-20T09:00:00Z",
+        "due_at": "2027-02-22T18:00:00Z",
+        "policy_id": "APP-POL-26",
+        "policy_version": 1,
+        "assignments": [
+          {
+            "tenant": "ACME",
+            "entity": "IN01",
+            "role": "DEPT_OWNER",
+            "actor": "DEPT-OWNER-06",
+            "assignment_ref": "ASSIGN-06-1",
+            "version": 1
+          },
+          {
+            "tenant": "ACME",
+            "entity": "IN01",
+            "role": "SECURITY",
+            "actor": "SECURITY-06",
+            "assignment_ref": "ASSIGN-06-2",
+            "version": 1
+          },
+          {
+            "tenant": "ACME",
+            "entity": "IN01",
+            "role": "PROCUREMENT",
+            "actor": "PROCUREMENT-06",
+            "assignment_ref": "ASSIGN-06-3",
+            "version": 1
+          },
+          {
+            "tenant": "ACME",
+            "entity": "IN01",
+            "role": "FINANCE",
+            "actor": "USER-06",
+            "assignment_ref": "ASSIGN-06-4",
+            "version": 1
+          }
+        ],
+        "decisions": []
+      },
+      {
+        "tenant": "ACME",
+        "entity": "IN01",
+        "request_id": "REQ-07",
+        "source_ref": "REQUEST-07",
+        "version": 2,
+        "requester": "USER-07",
+        "kind": "SAAS_ONBOARDING",
+        "personal_data": "NO",
+        "currency": "INR",
+        "annual_spend_minor": 1000000,
+        "submitted_at": "2027-02-20T09:00:00Z",
+        "due_at": "2027-02-22T18:00:00Z",
+        "policy_id": "APP-POL-26",
+        "policy_version": 1,
+        "assignments": [
+          {
+            "tenant": "ACME",
+            "entity": "IN01",
+            "role": "DEPT_OWNER",
+            "actor": "DEPT-OWNER-07",
+            "assignment_ref": "ASSIGN-07-1",
+            "version": 1
+          },
+          {
+            "tenant": "ACME",
+            "entity": "IN01",
+            "role": "SECURITY",
+            "actor": "SECURITY-07",
+            "assignment_ref": "ASSIGN-07-2",
+            "version": 1
+          },
+          {
+            "tenant": "ACME",
+            "entity": "IN01",
+            "role": "PROCUREMENT",
+            "actor": "PROCUREMENT-07",
+            "assignment_ref": "ASSIGN-07-3",
+            "version": 1
+          },
+          {
+            "tenant": "ACME",
+            "entity": "IN01",
+            "role": "FINANCE",
+            "actor": "FINANCE-07",
+            "assignment_ref": "ASSIGN-07-4",
+            "version": 1
+          }
+        ],
+        "decisions": [
+          {
+            "tenant": "ACME",
+            "entity": "IN01",
+            "decision_id": "VOTE-07-1",
+            "source_ref": "DECISION-07-1",
+            "version": 1,
+            "request_id": "REQ-07",
+            "request_version": 1,
+            "policy_id": "APP-POL-26",
+            "policy_version": 1,
+            "role": "DEPT_OWNER",
+            "actor": "DEPT-OWNER-07",
+            "outcome": "APPROVE",
+            "decided_at": "2027-02-20T10:00:00Z"
+          }
+        ]
+      },
+      {
+        "tenant": "ACME",
+        "entity": "IN01",
+        "request_id": "REQ-08",
+        "source_ref": "REQUEST-08",
+        "version": 2,
+        "requester": "USER-08",
+        "kind": "SAAS_ONBOARDING",
+        "personal_data": "YES",
+        "currency": "INR",
+        "annual_spend_minor": 1000000,
+        "submitted_at": "2027-02-20T09:00:00Z",
+        "due_at": "2027-02-22T18:00:00Z",
+        "policy_id": "APP-POL-26",
+        "policy_version": 1,
+        "assignments": [
+          {
+            "tenant": "ACME",
+            "entity": "IN01",
+            "role": "DEPT_OWNER",
+            "actor": "DEPT-OWNER-08",
+            "assignment_ref": "ASSIGN-08-1",
+            "version": 1
+          },
+          {
+            "tenant": "ACME",
+            "entity": "IN01",
+            "role": "SECURITY",
+            "actor": "SECURITY-08",
+            "assignment_ref": "ASSIGN-08-2",
+            "version": 1
+          },
+          {
+            "tenant": "ACME",
+            "entity": "IN01",
+            "role": "PRIVACY",
+            "actor": "PRIVACY-08",
+            "assignment_ref": "ASSIGN-08-3",
+            "version": 1
+          },
+          {
+            "tenant": "ACME",
+            "entity": "IN01",
+            "role": "PROCUREMENT",
+            "actor": "PROCUREMENT-08",
+            "assignment_ref": "ASSIGN-08-4",
+            "version": 1
+          },
+          {
+            "tenant": "ACME",
+            "entity": "IN01",
+            "role": "FINANCE",
+            "actor": "FINANCE-08",
+            "assignment_ref": "ASSIGN-08-5",
+            "version": 1
+          }
+        ],
+        "decisions": [
+          {
+            "tenant": "ACME",
+            "entity": "IN01",
+            "decision_id": "VOTE-08-1",
+            "source_ref": "DECISION-08-1",
+            "version": 1,
+            "request_id": "REQ-08",
+            "request_version": 2,
+            "policy_id": "APP-POL-26",
+            "policy_version": 1,
+            "role": "DEPT_OWNER",
+            "actor": "DEPT-OWNER-08",
+            "outcome": "APPROVE",
+            "decided_at": "2027-02-20T10:00:00Z"
+          },
+          {
+            "tenant": "ACME",
+            "entity": "IN01",
+            "decision_id": "VOTE-08-2",
+            "source_ref": "DECISION-08-2",
+            "version": 1,
+            "request_id": "REQ-08",
+            "request_version": 2,
+            "policy_id": "APP-POL-26",
+            "policy_version": 1,
+            "role": "FINANCE",
+            "actor": "FINANCE-08",
+            "outcome": "APPROVE",
+            "decided_at": "2027-02-20T11:00:00Z"
+          }
+        ]
+      },
+      {
+        "tenant": "ACME",
+        "entity": "IN01",
+        "request_id": "REQ-09",
+        "source_ref": "REQUEST-09",
+        "version": 2,
+        "requester": "USER-09",
+        "kind": "SAAS_ONBOARDING",
+        "personal_data": "NO",
+        "currency": "INR",
+        "annual_spend_minor": 0,
+        "submitted_at": "2027-02-20T09:00:00Z",
+        "due_at": "2027-02-22T18:00:00Z",
+        "policy_id": "APP-POL-26",
+        "policy_version": 1,
+        "assignments": [
+          {
+            "tenant": "ACME",
+            "entity": "IN01",
+            "role": "DEPT_OWNER",
+            "actor": "DEPT-OWNER-09",
+            "assignment_ref": "ASSIGN-09-1",
+            "version": 1
+          },
+          {
+            "tenant": "ACME",
+            "entity": "IN01",
+            "role": "SECURITY",
+            "actor": "SECURITY-09",
+            "assignment_ref": "ASSIGN-09-2",
+            "version": 1
+          },
+          {
+            "tenant": "ACME",
+            "entity": "IN01",
+            "role": "PROCUREMENT",
+            "actor": "PROCUREMENT-09",
+            "assignment_ref": "ASSIGN-09-3",
+            "version": 1
+          }
+        ],
+        "decisions": [
+          {
+            "tenant": "ACME",
+            "entity": "IN01",
+            "decision_id": "VOTE-09-1",
+            "source_ref": "DECISION-09-1",
+            "version": 1,
+            "request_id": "REQ-09",
+            "request_version": 2,
+            "policy_id": "APP-POL-26",
+            "policy_version": 1,
+            "role": "DEPT_OWNER",
+            "actor": "DEPT-OWNER-09",
+            "outcome": "APPROVE",
+            "decided_at": "2027-02-20T10:00:00Z"
+          },
+          {
+            "tenant": "ACME",
+            "entity": "IN01",
+            "decision_id": "VOTE-09-2",
+            "source_ref": "DECISION-09-2",
+            "version": 1,
+            "request_id": "REQ-09",
+            "request_version": 2,
+            "policy_id": "APP-POL-26",
+            "policy_version": 1,
+            "role": "SECURITY",
+            "actor": "SECURITY-09",
+            "outcome": "APPROVE",
+            "decided_at": "2027-02-20T11:00:00Z"
+          }
+        ]
+      },
+      {
+        "tenant": "ACME",
+        "entity": "IN01",
+        "request_id": "REQ-10",
+        "source_ref": "REQUEST-10",
+        "version": 2,
+        "requester": "USER-10",
+        "kind": "SAAS_ONBOARDING",
+        "personal_data": "YES",
+        "currency": "INR",
+        "annual_spend_minor": 0,
+        "submitted_at": "2027-02-20T09:00:00Z",
+        "due_at": "2027-02-22T18:00:00Z",
+        "policy_id": "APP-POL-26",
+        "policy_version": 1,
+        "assignments": [
+          {
+            "tenant": "ACME",
+            "entity": "IN01",
+            "role": "DEPT_OWNER",
+            "actor": "DEPT-OWNER-10",
+            "assignment_ref": "ASSIGN-10-1",
+            "version": 1
+          },
+          {
+            "tenant": "ACME",
+            "entity": "IN01",
+            "role": "SECURITY",
+            "actor": "SECURITY-10",
+            "assignment_ref": "ASSIGN-10-2",
+            "version": 1
+          },
+          {
+            "tenant": "ACME",
+            "entity": "IN01",
+            "role": "PRIVACY",
+            "actor": "PRIVACY-10",
+            "assignment_ref": "ASSIGN-10-3",
+            "version": 1
+          },
+          {
+            "tenant": "ACME",
+            "entity": "IN01",
+            "role": "PROCUREMENT",
+            "actor": "PROCUREMENT-10",
+            "assignment_ref": "ASSIGN-10-4",
+            "version": 1
+          }
+        ],
+        "decisions": [
+          {
+            "tenant": "ACME",
+            "entity": "IN01",
+            "decision_id": "VOTE-10-1",
+            "source_ref": "DECISION-10-1",
+            "version": 1,
+            "request_id": "REQ-10",
+            "request_version": 2,
+            "policy_id": "APP-POL-26",
+            "policy_version": 1,
+            "role": "DEPT_OWNER",
+            "actor": "DEPT-OWNER-10",
+            "outcome": "APPROVE",
+            "decided_at": "2027-02-20T10:00:00Z"
+          },
+          {
+            "tenant": "ACME",
+            "entity": "IN01",
+            "decision_id": "VOTE-10-2",
+            "source_ref": "DECISION-10-2",
+            "version": 1,
+            "request_id": "REQ-10",
+            "request_version": 2,
+            "policy_id": "APP-POL-26",
+            "policy_version": 1,
+            "role": "SECURITY",
+            "actor": "SECURITY-10",
+            "outcome": "APPROVE",
+            "decided_at": "2027-02-20T11:00:00Z"
+          },
+          {
+            "tenant": "ACME",
+            "entity": "IN01",
+            "decision_id": "VOTE-10-3",
+            "source_ref": "DECISION-10-3",
+            "version": 1,
+            "request_id": "REQ-10",
+            "request_version": 2,
+            "policy_id": "APP-POL-26",
+            "policy_version": 1,
+            "role": "PRIVACY",
+            "actor": "PRIVACY-10",
+            "outcome": "APPROVE",
+            "decided_at": "2027-02-20T11:15:00Z"
+          },
+          {
+            "tenant": "ACME",
+            "entity": "IN01",
+            "decision_id": "VOTE-10-4",
+            "source_ref": "DECISION-10-4",
+            "version": 1,
+            "request_id": "REQ-10",
+            "request_version": 2,
+            "policy_id": "APP-POL-26",
+            "policy_version": 1,
+            "role": "PROCUREMENT",
+            "actor": "PROCUREMENT-10",
+            "outcome": "APPROVE",
+            "decided_at": "2027-02-20T12:00:00Z"
+          }
+        ]
+      }
+    ]
+  }
+}

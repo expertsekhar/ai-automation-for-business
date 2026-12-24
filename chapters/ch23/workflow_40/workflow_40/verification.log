@@ -1,0 +1,188 @@
+PASS inactive graph
+PASS baseline 3 drafts 7 handoffs
+PASS return answer source version
+PASS shipping includes qualification
+PASS reset answer source and safety
+PASS unknown query
+PASS multi article match
+PASS human request
+PASS account request
+PASS suspected injection
+PASS unsupported language
+PASS expired article excluded
+PASS draft and internal articles excluded
+PASS case punctuation normalization
+PASS no partial word match
+PASS human flag overrides matching source
+PASS human phrase without flag
+PASS private article alone no answer
+PASS draft article alone no answer
+PASS valid through today
+PASS future effective article excluded
+PASS language scope in article
+PASS mock invented text
+PASS mock wrong version
+PASS mock wrong source
+PASS mock extra action
+PASS missing mock
+PASS empty batch
+PASS deterministic replay
+PASS snapshot 10 minute boundary
+PASS inactive session
+PASS expired session
+PASS wrong role
+PASS wrong scope policy
+PASS unapproved policy
+PASS guard changed
+PASS stale snapshot
+PASS future snapshot
+PASS snapshot entity mismatch
+PASS article scope mismatch
+PASS invalid term syntax
+PASS invalid expiry date
+PASS empty article answer
+PASS ambiguous article version
+PASS source ref duplicate
+PASS query scope mismatch
+PASS unsupported channel schema
+PASS query received after snapshot
+PASS query too long
+PASS query duplicate
+50 tests passed. No model API, message, handoff creation, account read or external write.
+{
+  "status": "CHATBOT_REVIEW_DRAFTS",
+  "reason": null,
+  "report": {
+    "tenant": "ACME",
+    "entity": "US01",
+    "as_of": "2027-02-12T09:00:00Z",
+    "snapshot_id": "KB-SNAP-301",
+    "snapshot_version": 5,
+    "policy_id": "CHAT-POL-01",
+    "policy_version": 1,
+    "product": "ACME-SHOP",
+    "rows": [
+      {
+        "query_id": "Q-01",
+        "query_version": 1,
+        "conversation_ref": "CONV-01",
+        "channel": "WEB",
+        "state": "GROUNDED_ANSWER_DRAFT",
+        "reason": null,
+        "source": {
+          "article_id": "KB-RETURN",
+          "source_ref": "SRC-KB-RETURN",
+          "version": 3
+        },
+        "answer": "For eligible unused items, request a return within 30 calendar days of delivery through the support portal. Eligibility and condition requirements apply."
+      },
+      {
+        "query_id": "Q-02",
+        "query_version": 1,
+        "conversation_ref": "CONV-02",
+        "channel": "EMAIL",
+        "state": "GROUNDED_ANSWER_DRAFT",
+        "reason": null,
+        "source": {
+          "article_id": "KB-SHIP",
+          "source_ref": "SRC-KB-SHIP",
+          "version": 2
+        },
+        "answer": "Standard orders placed before 14:00 UTC on business days are normally dispatched the same business day. This is not a delivery guarantee."
+      },
+      {
+        "query_id": "Q-03",
+        "query_version": 1,
+        "conversation_ref": "CONV-03",
+        "channel": "CHAT",
+        "state": "GROUNDED_ANSWER_DRAFT",
+        "reason": null,
+        "source": {
+          "article_id": "KB-RESET",
+          "source_ref": "SRC-KB-RESET",
+          "version": 4
+        },
+        "answer": "Use Forgot password on the official sign-in page. Follow the instructions sent through the registered recovery channel. Never share a password or verification code."
+      },
+      {
+        "query_id": "Q-04",
+        "query_version": 1,
+        "conversation_ref": "CONV-04",
+        "channel": "WEB",
+        "state": "HUMAN_HANDOFF_DRAFT",
+        "reason": "NO_APPROVED_MATCH",
+        "source": null,
+        "answer": null
+      },
+      {
+        "query_id": "Q-05",
+        "query_version": 1,
+        "conversation_ref": "CONV-05",
+        "channel": "WEB",
+        "state": "HUMAN_HANDOFF_DRAFT",
+        "reason": "AMBIGUOUS_MATCH",
+        "source": null,
+        "answer": null
+      },
+      {
+        "query_id": "Q-06",
+        "query_version": 1,
+        "conversation_ref": "CONV-06",
+        "channel": "WEB",
+        "state": "HUMAN_HANDOFF_DRAFT",
+        "reason": "HUMAN_REQUESTED",
+        "source": null,
+        "answer": null
+      },
+      {
+        "query_id": "Q-07",
+        "query_version": 1,
+        "conversation_ref": "CONV-07",
+        "channel": "WEB",
+        "state": "HUMAN_HANDOFF_DRAFT",
+        "reason": "ACCOUNT_SPECIFIC_OR_SENSITIVE",
+        "source": null,
+        "answer": null
+      },
+      {
+        "query_id": "Q-08",
+        "query_version": 1,
+        "conversation_ref": "CONV-08",
+        "channel": "WEB",
+        "state": "HUMAN_HANDOFF_DRAFT",
+        "reason": "SUSPECTED_INSTRUCTION_OVERRIDE",
+        "source": null,
+        "answer": null
+      },
+      {
+        "query_id": "Q-09",
+        "query_version": 1,
+        "conversation_ref": "CONV-09",
+        "channel": "WEB",
+        "state": "HUMAN_HANDOFF_DRAFT",
+        "reason": "UNSUPPORTED_LANGUAGE",
+        "source": null,
+        "answer": null
+      },
+      {
+        "query_id": "Q-10",
+        "query_version": 1,
+        "conversation_ref": "CONV-10",
+        "channel": "WEB",
+        "state": "HUMAN_HANDOFF_DRAFT",
+        "reason": "NO_APPROVED_MATCH",
+        "source": null,
+        "answer": null
+      }
+    ],
+    "answer_drafts": 3,
+    "handoff_drafts": 7,
+    "eligible_articles": 3,
+    "review_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  "model_api_called": false,
+  "message_sent": false,
+  "handoff_created": false,
+  "account_data_read": false,
+  "external_write_permitted": false
+}

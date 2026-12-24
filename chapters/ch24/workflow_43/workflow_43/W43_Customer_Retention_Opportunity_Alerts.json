@@ -1,0 +1,124 @@
+{
+  "name": "Workflow 43: Customer Retention Opportunity Alerts (simulation)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "4259187d-835d-59e8-b434-7bb6ede902d6",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        250,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{json:{\n  \"trusted\": {\n    \"tenant\": \"ACME\",\n    \"entity\": \"US01\",\n    \"as_of\": \"2027-02-19T09:00:00Z\",\n    \"role\": \"RETENTION_REVIEWER\",\n    \"active\": true,\n    \"expires\": \"2027-02-19T10:00:00Z\"\n  },\n  \"policy\": {\n    \"tenant\": \"ACME\",\n    \"entity\": \"US01\",\n    \"id\": \"RET-POL-01\",\n    \"version\": 1,\n    \"status\": \"APPROVED\",\n    \"product\": \"ACME-PLUS\",\n    \"min_prior_events\": 10,\n    \"decline_threshold_bps\": 5000,\n    \"renewal_window_days\": 30,\n    \"cooldown_days\": 14\n  },\n  \"snapshot\": {\n    \"tenant\": \"ACME\",\n    \"entity\": \"US01\",\n    \"snapshot_id\": \"RET-SNAP-601\",\n    \"version\": 2,\n    \"as_of\": \"2027-02-19T08:55:00Z\",\n    \"prior_start\": \"2027-01-22\",\n    \"prior_end\": \"2027-02-04\",\n    \"current_start\": \"2027-02-05\",\n    \"current_end\": \"2027-02-18\",\n    \"profiles\": [\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"US01\",\n        \"customer_ref\": \"CUST-01\",\n        \"source_ref\": \"PROFILE-SRC-01\",\n        \"version\": 1,\n        \"product\": \"ACME-PLUS\",\n        \"subscription_status\": \"ACTIVE\",\n        \"prior_events\": 20,\n        \"current_events\": 8,\n        \"usage_evidence_ref\": \"USAGE-01\",\n        \"renewal_date\": \"2027-03-06\",\n        \"renewal_evidence_ref\": \"RENEW-01\",\n        \"open_case_ref\": null,\n        \"cancellation_request_ref\": null,\n        \"contact_permission\": \"ALLOWED\",\n        \"last_retention_contact\": null,\n        \"active_outreach\": false\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"US01\",\n        \"customer_ref\": \"CUST-02\",\n        \"source_ref\": \"PROFILE-SRC-02\",\n        \"version\": 1,\n        \"product\": \"ACME-PLUS\",\n        \"subscription_status\": \"ACTIVE\",\n        \"prior_events\": 10,\n        \"current_events\": 5,\n        \"usage_evidence_ref\": \"USAGE-02\",\n        \"renewal_date\": \"2027-03-21\",\n        \"renewal_evidence_ref\": \"RENEW-02\",\n        \"open_case_ref\": null,\n        \"cancellation_request_ref\": null,\n        \"contact_permission\": \"ALLOWED\",\n        \"last_retention_contact\": null,\n        \"active_outreach\": false\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"US01\",\n        \"customer_ref\": \"CUST-03\",\n        \"source_ref\": \"PROFILE-SRC-03\",\n        \"version\": 1,\n        \"product\": \"ACME-PLUS\",\n        \"subscription_status\": \"ACTIVE\",\n        \"prior_events\": 20,\n        \"current_events\": 15,\n        \"usage_evidence_ref\": \"USAGE-03\",\n        \"renewal_date\": \"2027-03-01\",\n        \"renewal_evidence_ref\": \"RENEW-03\",\n        \"open_case_ref\": null,\n        \"cancellation_request_ref\": null,\n        \"contact_permission\": \"ALLOWED\",\n        \"last_retention_contact\": null,\n        \"active_outreach\": false\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"US01\",\n        \"customer_ref\": \"CUST-04\",\n        \"source_ref\": \"PROFILE-SRC-04\",\n        \"version\": 1,\n        \"product\": \"ACME-PLUS\",\n        \"subscription_status\": \"ACTIVE\",\n        \"prior_events\": 0,\n        \"current_events\": 0,\n        \"usage_evidence_ref\": \"USAGE-04\",\n        \"renewal_date\": \"2027-03-01\",\n        \"renewal_evidence_ref\": \"RENEW-04\",\n        \"open_case_ref\": null,\n        \"cancellation_request_ref\": null,\n        \"contact_permission\": \"ALLOWED\",\n        \"last_retention_contact\": null,\n        \"active_outreach\": false\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"US01\",\n        \"customer_ref\": \"CUST-05\",\n        \"source_ref\": \"PROFILE-SRC-05\",\n        \"version\": 1,\n        \"product\": \"ACME-PLUS\",\n        \"subscription_status\": \"ACTIVE\",\n        \"prior_events\": 40,\n        \"current_events\": 10,\n        \"usage_evidence_ref\": \"USAGE-05\",\n        \"renewal_date\": \"2027-02-26\",\n        \"renewal_evidence_ref\": \"RENEW-05\",\n        \"open_case_ref\": null,\n        \"cancellation_request_ref\": null,\n        \"contact_permission\": \"DENIED\",\n        \"last_retention_contact\": null,\n        \"active_outreach\": false\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"US01\",\n        \"customer_ref\": \"CUST-06\",\n        \"source_ref\": \"PROFILE-SRC-06\",\n        \"version\": 1,\n        \"product\": \"ACME-PLUS\",\n        \"subscription_status\": \"ACTIVE\",\n        \"prior_events\": 40,\n        \"current_events\": 10,\n        \"usage_evidence_ref\": \"USAGE-06\",\n        \"renewal_date\": \"2027-02-26\",\n        \"renewal_evidence_ref\": \"RENEW-06\",\n        \"open_case_ref\": null,\n        \"cancellation_request_ref\": null,\n        \"contact_permission\": \"ALLOWED\",\n        \"last_retention_contact\": \"2027-02-10\",\n        \"active_outreach\": false\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"US01\",\n        \"customer_ref\": \"CUST-07\",\n        \"source_ref\": \"PROFILE-SRC-07\",\n        \"version\": 1,\n        \"product\": \"ACME-PLUS\",\n        \"subscription_status\": \"ACTIVE\",\n        \"prior_events\": 30,\n        \"current_events\": 4,\n        \"usage_evidence_ref\": \"USAGE-07\",\n        \"renewal_date\": \"2027-03-01\",\n        \"renewal_evidence_ref\": \"RENEW-07\",\n        \"open_case_ref\": \"CASE-07\",\n        \"cancellation_request_ref\": null,\n        \"contact_permission\": \"DENIED\",\n        \"last_retention_contact\": null,\n        \"active_outreach\": false\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"US01\",\n        \"customer_ref\": \"CUST-08\",\n        \"source_ref\": \"PROFILE-SRC-08\",\n        \"version\": 1,\n        \"product\": \"ACME-PLUS\",\n        \"subscription_status\": \"ACTIVE\",\n        \"prior_events\": 30,\n        \"current_events\": 4,\n        \"usage_evidence_ref\": \"USAGE-08\",\n        \"renewal_date\": \"2027-03-01\",\n        \"renewal_evidence_ref\": \"RENEW-08\",\n        \"open_case_ref\": \"CASE-08\",\n        \"cancellation_request_ref\": \"CANCEL-08\",\n        \"contact_permission\": \"ALLOWED\",\n        \"last_retention_contact\": null,\n        \"active_outreach\": false\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"US01\",\n        \"customer_ref\": \"CUST-09\",\n        \"source_ref\": \"PROFILE-SRC-09\",\n        \"version\": 1,\n        \"product\": \"ACME-PLUS\",\n        \"subscription_status\": \"ENDED\",\n        \"prior_events\": 20,\n        \"current_events\": 0,\n        \"usage_evidence_ref\": \"USAGE-09\",\n        \"renewal_date\": null,\n        \"renewal_evidence_ref\": null,\n        \"open_case_ref\": null,\n        \"cancellation_request_ref\": null,\n        \"contact_permission\": \"ALLOWED\",\n        \"last_retention_contact\": null,\n        \"active_outreach\": false\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"US01\",\n        \"customer_ref\": \"CUST-10\",\n        \"source_ref\": \"PROFILE-SRC-10\",\n        \"version\": 1,\n        \"product\": \"ACME-PLUS\",\n        \"subscription_status\": \"ACTIVE\",\n        \"prior_events\": 20,\n        \"current_events\": 4,\n        \"usage_evidence_ref\": \"USAGE-10\",\n        \"renewal_date\": \"2027-03-16\",\n        \"renewal_evidence_ref\": \"RENEW-10\",\n        \"open_case_ref\": null,\n        \"cancellation_request_ref\": null,\n        \"contact_permission\": \"ALLOWED\",\n        \"last_retention_contact\": null,\n        \"active_outreach\": true\n      }\n    ]\n  }\n}}];"
+      },
+      "id": "c04c1ce8-63cb-58c8-af0b-b4cd03dd19df",
+      "name": "Synthetic Fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        470,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const s=structuredClone($input.first().json);\nconst obj=x=>x!==null&&typeof x===\"object\"&&!Array.isArray(x);\nconst id=x=>typeof x===\"string\"&&/^[A-Z0-9-]{1,50}$/.test(x);\nconst int=x=>Number.isSafeInteger(x)&&x>=0&&x<=1000000000;\nconst pos=x=>int(x)&&x>0;\nconst iso=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().replace(\".000Z\",\"Z\")===x;\nconst date=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x)&&iso(x+\"T00:00:00Z\");\nconst keys=(x,allowed)=>obj(x)&&Object.keys(x).length===allowed.length&&allowed.every(k=>Object.hasOwn(x,k));\nconst canonical=x=>Array.isArray(x)?x.map(canonical):obj(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])])):x;\nconst same=(a,b)=>JSON.stringify(canonical(a))===JSON.stringify(canonical(b));\nconst emit=()=>[{json:s}];\nconst hold=r=>{s.status=\"HOLD\";s.reason=r;return emit();};\nconst scope=(x,t)=>obj(x)&&x.tenant===t.tenant&&x.entity===t.entity;\nconst goodContext=(t,role)=>obj(t)&&id(t.tenant)&&id(t.entity)&&iso(t.as_of)&&t.role===role&&t.active===true&&iso(t.expires)&&t.expires>t.as_of;\nconst invkey=(supplier,no)=>supplier+\":\"+no;\n\ns.status=\"PENDING\";s.reason=null;\nconst {trusted:t,policy:p,snapshot:b}=s;\nif(!goodContext(t,\"RETENTION_REVIEWER\"))return hold(\"session_invalid\");\nif(!scope(p,t)||!id(p.id)||!pos(p.version)||p.status!==\"APPROVED\"||p.product!==\"ACME-PLUS\"||p.min_prior_events!==10||p.decline_threshold_bps!==5000||p.renewal_window_days!==30||p.cooldown_days!==14)return hold(\"policy_invalid\");\nif(!scope(b,t)||!id(b.snapshot_id)||!pos(b.version)||!iso(b.as_of)||Date.parse(b.as_of)>Date.parse(t.as_of)||Date.parse(t.as_of)-Date.parse(b.as_of)>600000||b.prior_start!==\"2027-01-22\"||b.prior_end!==\"2027-02-04\"||b.current_start!==\"2027-02-05\"||b.current_end!==\"2027-02-18\"||b.current_end>=b.as_of.slice(0,10)||!Array.isArray(b.profiles)||b.profiles.length>100)return hold(\"snapshot_invalid_or_stale\");\nconst today=b.as_of.slice(0,10);\nif(b.profiles.some(c=>!scope(c,t)||!id(c.customer_ref)||!id(c.source_ref)||!pos(c.version)||c.product!==p.product||![\"ACTIVE\",\"ENDED\"].includes(c.subscription_status)||!int(c.prior_events)||!int(c.current_events)||!id(c.usage_evidence_ref)||(c.subscription_status===\"ACTIVE\"?(!date(c.renewal_date)||!id(c.renewal_evidence_ref)):(c.renewal_date!==null||c.renewal_evidence_ref!==null))||!(c.open_case_ref===null||id(c.open_case_ref))||!(c.cancellation_request_ref===null||id(c.cancellation_request_ref))||![\"ALLOWED\",\"DENIED\",\"UNKNOWN\"].includes(c.contact_permission)||!(c.last_retention_contact===null||date(c.last_retention_contact)&&c.last_retention_contact<=today)||typeof c.active_outreach!==\"boolean\"))return hold(\"profile_invalid\");\nfor(const k of [\"customer_ref\",\"source_ref\",\"usage_evidence_ref\",\"renewal_evidence_ref\",\"open_case_ref\",\"cancellation_request_ref\"]){const list=b.profiles.map(c=>c[k]).filter(x=>x!==null);if(new Set(list).size!==list.length)return hold(\"duplicate_evidence\");}\nreturn emit();\n"
+      },
+      "id": "b4f6fa90-fefd-5e5b-a41f-f16f2a2221d0",
+      "name": "Authorize Retention Snapshot",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        690,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const s=structuredClone($input.first().json);\nconst obj=x=>x!==null&&typeof x===\"object\"&&!Array.isArray(x);\nconst id=x=>typeof x===\"string\"&&/^[A-Z0-9-]{1,50}$/.test(x);\nconst int=x=>Number.isSafeInteger(x)&&x>=0&&x<=1000000000;\nconst pos=x=>int(x)&&x>0;\nconst iso=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().replace(\".000Z\",\"Z\")===x;\nconst date=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x)&&iso(x+\"T00:00:00Z\");\nconst keys=(x,allowed)=>obj(x)&&Object.keys(x).length===allowed.length&&allowed.every(k=>Object.hasOwn(x,k));\nconst canonical=x=>Array.isArray(x)?x.map(canonical):obj(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])])):x;\nconst same=(a,b)=>JSON.stringify(canonical(a))===JSON.stringify(canonical(b));\nconst emit=()=>[{json:s}];\nconst hold=r=>{s.status=\"HOLD\";s.reason=r;return emit();};\nconst scope=(x,t)=>obj(x)&&x.tenant===t.tenant&&x.entity===t.entity;\nconst goodContext=(t,role)=>obj(t)&&id(t.tenant)&&id(t.entity)&&iso(t.as_of)&&t.role===role&&t.active===true&&iso(t.expires)&&t.expires>t.as_of;\nconst invkey=(supplier,no)=>supplier+\":\"+no;\n\nif(s.status!==\"PENDING\")return emit();\nconst {policy:p,snapshot:b,trusted:t}=s,today=t.as_of.slice(0,10);\nconst days=(a,z)=>Math.round((Date.parse(z+\"T00:00:00Z\")-Date.parse(a+\"T00:00:00Z\"))/86400000);\nconst rows=b.profiles.map(c=>{\n const enough=c.prior_events>=p.min_prior_events;\n const decline=enough?Math.floor((c.prior_events-c.current_events)*10000/c.prior_events):null;\n const renewal=c.renewal_date===null?null:days(today,c.renewal_date);\n const basic={customer_ref:c.customer_ref,profile_version:c.version,source_ref:c.source_ref,usage_evidence_ref:c.usage_evidence_ref,renewal_evidence_ref:c.renewal_evidence_ref,open_case_ref:c.open_case_ref,cancellation_request_ref:c.cancellation_request_ref,prior_events:c.prior_events,current_events:c.current_events,decline_bps:decline,days_to_renewal:renewal,contact_permission:c.contact_permission};\n const result=(state,reasons,next_action=null)=>({...basic,state,reasons,next_action});\n // Serve cancellation or unresolved issue before considering promotional outreach.\n if(c.cancellation_request_ref!==null)return result(\"CANCELLATION_SUPPORT_REVIEW\",[\"CANCELLATION_REQUEST\"],\"REVIEW_CANCELLATION_SUPPORT\");\n if(c.open_case_ref!==null)return result(\"SERVICE_RECOVERY_REVIEW\",[\"OPEN_ESCALATED_CASE\"],\"REVIEW_OPEN_CASE\");\n if(c.subscription_status!==\"ACTIVE\")return result(\"NO_ALERT\",[\"INACTIVE_SUBSCRIPTION\"]);\n if(renewal<0)return result(\"DATA_REVIEW\",[\"RENEWAL_DATE_PAST\"]);\n if(!enough)return result(\"NO_ALERT\",[\"INSUFFICIENT_USAGE_BASELINE\"]);\n // Exact threshold comparison; displayed basis points are floored.\n const signal=(c.prior_events-c.current_events)*10000>=p.decline_threshold_bps*c.prior_events&&renewal<=p.renewal_window_days;\n if(!signal)return result(\"NO_ALERT\",[\"RULE_NOT_MET\"]);\n const blocks=[];\n if(c.contact_permission!==\"ALLOWED\")blocks.push(\"CONTACT_PERMISSION_NOT_ALLOWED\");\n if(c.last_retention_contact!==null&&days(c.last_retention_contact,today)<p.cooldown_days)blocks.push(\"CONTACT_COOLDOWN\");\n if(c.active_outreach)blocks.push(\"EXISTING_OUTREACH\");\n if(blocks.length)return result(\"CONTACT_SUPPRESSED\",blocks);\n return result(\"RETENTION_OPPORTUNITY_DRAFT\",[\"USAGE_DECLINE_AND_RENEWAL_WINDOW\"],\"REVIEW_ADOPTION_HELP\");\n});\nconst names=[\"RETENTION_OPPORTUNITY_DRAFT\",\"CONTACT_SUPPRESSED\",\"SERVICE_RECOVERY_REVIEW\",\"CANCELLATION_SUPPORT_REVIEW\",\"NO_ALERT\",\"DATA_REVIEW\"];\ns.plan={rows,counts:Object.fromEntries(names.map(n=>[n,rows.filter(r=>r.state===n).length]))};\nreturn emit();\n"
+      },
+      "id": "69d30a79-0d0e-59c9-91d2-8f772da2a156",
+      "name": "Calculate Signals and Suppress",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        910,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const s=structuredClone($input.first().json);\nconst obj=x=>x!==null&&typeof x===\"object\"&&!Array.isArray(x);\nconst id=x=>typeof x===\"string\"&&/^[A-Z0-9-]{1,50}$/.test(x);\nconst int=x=>Number.isSafeInteger(x)&&x>=0&&x<=1000000000;\nconst pos=x=>int(x)&&x>0;\nconst iso=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().replace(\".000Z\",\"Z\")===x;\nconst date=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x)&&iso(x+\"T00:00:00Z\");\nconst keys=(x,allowed)=>obj(x)&&Object.keys(x).length===allowed.length&&allowed.every(k=>Object.hasOwn(x,k));\nconst canonical=x=>Array.isArray(x)?x.map(canonical):obj(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])])):x;\nconst same=(a,b)=>JSON.stringify(canonical(a))===JSON.stringify(canonical(b));\nconst emit=()=>[{json:s}];\nconst hold=r=>{s.status=\"HOLD\";s.reason=r;return emit();};\nconst scope=(x,t)=>obj(x)&&x.tenant===t.tenant&&x.entity===t.entity;\nconst goodContext=(t,role)=>obj(t)&&id(t.tenant)&&id(t.entity)&&iso(t.as_of)&&t.role===role&&t.active===true&&iso(t.expires)&&t.expires>t.as_of;\nconst invkey=(supplier,no)=>supplier+\":\"+no;\n\nlet report=null;\nif(s.status===\"PENDING\"){\n const {trusted:t,snapshot:b,policy:p}=s;\n report={tenant:t.tenant,entity:t.entity,as_of:t.as_of,snapshot_id:b.snapshot_id,snapshot_version:b.version,policy_id:p.id,policy_version:p.version,product:p.product,prior_window:[b.prior_start,b.prior_end],current_window:[b.current_start,b.current_end],...s.plan,review_status:\"HUMAN_REVIEW_REQUIRED\"};\n}\nreturn [{json:{status:report?\"RETENTION_REVIEW_DRAFT\":\"HOLD\",reason:report?null:s.reason,report,model_api_called:false,customer_contacted:false,offer_created:false,subscription_changed:false,case_created:false,external_write_permitted:false}}];\n"
+      },
+      "id": "86d57bf9-ac3f-5642-9d64-e9f089c08f85",
+      "name": "Render Retention Review",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1130,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic Fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic Fixture": {
+      "main": [
+        [
+          {
+            "node": "Authorize Retention Snapshot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Authorize Retention Snapshot": {
+      "main": [
+        [
+          {
+            "node": "Calculate Signals and Suppress",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculate Signals and Suppress": {
+      "main": [
+        [
+          {
+            "node": "Render Retention Review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "versionId": "e4234888-3e3a-5619-96aa-ad21098fa955"
+}

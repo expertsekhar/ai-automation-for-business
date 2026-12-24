@@ -1,0 +1,22 @@
+if(s.status!=="PENDING")return emit();
+const {trusted:t,policy:p,snapshot:b}=s,today=t.as_of.slice(0,10);
+const normal=x=>" "+x.toLowerCase().replace(/[^a-z0-9]+/g," ").trim()+" ";
+const has=(str,terms)=>terms.some(w=>str.includes(" "+w+" "));
+const eligible=b.articles.filter(a=>a.status==="APPROVED"&&a.audience==="PUBLIC"&&a.language===p.language&&a.effective_from<=today&&a.effective_until>=today);
+const rows=b.queries.map(q=>{
+ const str=normal(q.text);
+ const basic={query_id:q.query_id,query_version:q.version,conversation_ref:q.conversation_ref,channel:q.channel};
+ const handoff=(reason)=>({...basic,state:"HUMAN_HANDOFF_DRAFT",reason,source:null,answer:null});
+ if(q.human_requested||has(str,p.guards.human))return handoff("HUMAN_REQUESTED");
+ if(q.language!==p.language)return handoff("UNSUPPORTED_LANGUAGE");
+ if(has(str,p.guards.injection))return handoff("SUSPECTED_INSTRUCTION_OVERRIDE");
+ if(has(str,p.guards.account))return handoff("ACCOUNT_SPECIFIC_OR_SENSITIVE");
+ const found=eligible.filter(a=>has(str,a.terms));
+ if(found.length===0)return handoff("NO_APPROVED_MATCH");
+ if(found.length>1)return handoff("AMBIGUOUS_MATCH");
+ const a=found[0];
+ if(!same(q.mock,{article_id:a.article_id,article_version:a.version,answer:a.answer}))return handoff("MOCK_OUTPUT_REJECTED");
+ return {...basic,state:"GROUNDED_ANSWER_DRAFT",reason:null,source:{article_id:a.article_id,source_ref:a.source_ref,version:a.version},answer:a.answer};
+});
+s.plan={rows,answer_drafts:rows.filter(r=>r.state==="GROUNDED_ANSWER_DRAFT").length,handoff_drafts:rows.filter(r=>r.state==="HUMAN_HANDOFF_DRAFT").length,eligible_articles:eligible.length};
+return emit();

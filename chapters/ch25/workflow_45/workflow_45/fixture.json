@@ -1,0 +1,289 @@
+{
+  "trusted": {
+    "tenant": "ACME",
+    "entity": "IN01",
+    "as_of": "2027-02-20T12:00:00Z",
+    "role": "LOGISTICS_REVIEWER",
+    "active": true,
+    "expires": "2027-02-20T13:00:00Z"
+  },
+  "policy": {
+    "tenant": "ACME",
+    "entity": "IN01",
+    "id": "SHIP-POL-25",
+    "version": 1,
+    "status": "APPROVED",
+    "max_snapshot_age_min": 10,
+    "event_stale_hours": 24,
+    "eta_stale_hours": 12
+  },
+  "snapshot": {
+    "tenant": "ACME",
+    "entity": "IN01",
+    "snapshot_id": "SHIP-SNAP-801",
+    "version": 3,
+    "as_of": "2027-02-20T11:55:00Z",
+    "shipments": [
+      {
+        "tenant": "ACME",
+        "entity": "IN01",
+        "shipment_id": "SHP-01",
+        "source_ref": "TMS-01",
+        "version": 1,
+        "promise_ref": "PROMISE-01",
+        "promise_version": 2,
+        "promised_at": "2027-02-20T10:00:00Z",
+        "existing_case_ref": null,
+        "events": [
+          {
+            "tenant": "ACME",
+            "entity": "IN01",
+            "event_id": "EV-01-01",
+            "source_ref": "CARRIER-01-01",
+            "version": 1,
+            "state": "IN_TRANSIT",
+            "event_time": "2027-02-19T18:00:00Z",
+            "record_time": "2027-02-20T09:30:00Z"
+          },
+          {
+            "tenant": "ACME",
+            "entity": "IN01",
+            "event_id": "EV-01-02",
+            "source_ref": "CARRIER-01-02",
+            "version": 1,
+            "state": "DELIVERED",
+            "event_time": "2027-02-20T09:00:00Z",
+            "record_time": "2027-02-20T09:05:00Z"
+          }
+        ],
+        "eta": null
+      },
+      {
+        "tenant": "ACME",
+        "entity": "IN01",
+        "shipment_id": "SHP-02",
+        "source_ref": "TMS-02",
+        "version": 1,
+        "promise_ref": "PROMISE-02",
+        "promise_version": 2,
+        "promised_at": "2027-02-20T08:00:00Z",
+        "existing_case_ref": null,
+        "events": [
+          {
+            "tenant": "ACME",
+            "entity": "IN01",
+            "event_id": "EV-02-01",
+            "source_ref": "CARRIER-02-01",
+            "version": 1,
+            "state": "DELIVERED",
+            "event_time": "2027-02-20T10:00:00Z",
+            "record_time": "2027-02-20T10:05:00Z"
+          }
+        ],
+        "eta": null
+      },
+      {
+        "tenant": "ACME",
+        "entity": "IN01",
+        "shipment_id": "SHP-03",
+        "source_ref": "TMS-03",
+        "version": 1,
+        "promise_ref": "PROMISE-03",
+        "promise_version": 2,
+        "promised_at": "2027-02-20T16:00:00Z",
+        "existing_case_ref": null,
+        "events": [
+          {
+            "tenant": "ACME",
+            "entity": "IN01",
+            "event_id": "EV-03-01",
+            "source_ref": "CARRIER-03-01",
+            "version": 1,
+            "state": "IN_TRANSIT",
+            "event_time": "2027-02-20T09:00:00Z",
+            "record_time": "2027-02-20T09:05:00Z"
+          }
+        ],
+        "eta": {
+          "tenant": "ACME",
+          "entity": "IN01",
+          "source_ref": "ETA-03",
+          "version": 1,
+          "eta": "2027-02-20T20:00:00Z",
+          "published": "2027-02-20T10:00:00Z"
+        }
+      },
+      {
+        "tenant": "ACME",
+        "entity": "IN01",
+        "shipment_id": "SHP-04",
+        "source_ref": "TMS-04",
+        "version": 1,
+        "promise_ref": "PROMISE-04",
+        "promise_version": 2,
+        "promised_at": "2027-02-20T11:00:00Z",
+        "existing_case_ref": null,
+        "events": [
+          {
+            "tenant": "ACME",
+            "entity": "IN01",
+            "event_id": "EV-04-01",
+            "source_ref": "CARRIER-04-01",
+            "version": 1,
+            "state": "IN_TRANSIT",
+            "event_time": "2027-02-20T08:00:00Z",
+            "record_time": "2027-02-20T08:05:00Z"
+          }
+        ],
+        "eta": null
+      },
+      {
+        "tenant": "ACME",
+        "entity": "IN01",
+        "shipment_id": "SHP-05",
+        "source_ref": "TMS-05",
+        "version": 1,
+        "promise_ref": "PROMISE-05",
+        "promise_version": 2,
+        "promised_at": "2027-02-21T18:00:00Z",
+        "existing_case_ref": null,
+        "events": [
+          {
+            "tenant": "ACME",
+            "entity": "IN01",
+            "event_id": "EV-05-01",
+            "source_ref": "CARRIER-05-01",
+            "version": 1,
+            "state": "IN_TRANSIT",
+            "event_time": "2027-02-19T10:00:00Z",
+            "record_time": "2027-02-19T10:05:00Z"
+          }
+        ],
+        "eta": null
+      },
+      {
+        "tenant": "ACME",
+        "entity": "IN01",
+        "shipment_id": "SHP-06",
+        "source_ref": "TMS-06",
+        "version": 1,
+        "promise_ref": "PROMISE-06",
+        "promise_version": 2,
+        "promised_at": "2027-02-20T18:00:00Z",
+        "existing_case_ref": null,
+        "events": [
+          {
+            "tenant": "ACME",
+            "entity": "IN01",
+            "event_id": "EV-06-01",
+            "source_ref": "CARRIER-06-01",
+            "version": 1,
+            "state": "OUT_FOR_DELIVERY",
+            "event_time": "2027-02-20T10:00:00Z",
+            "record_time": "2027-02-20T10:05:00Z"
+          }
+        ],
+        "eta": {
+          "tenant": "ACME",
+          "entity": "IN01",
+          "source_ref": "ETA-06",
+          "version": 1,
+          "eta": "2027-02-20T17:00:00Z",
+          "published": "2027-02-20T11:00:00Z"
+        }
+      },
+      {
+        "tenant": "ACME",
+        "entity": "IN01",
+        "shipment_id": "SHP-07",
+        "source_ref": "TMS-07",
+        "version": 1,
+        "promise_ref": "PROMISE-07",
+        "promise_version": 2,
+        "promised_at": "2027-02-20T08:00:00Z",
+        "existing_case_ref": null,
+        "events": [
+          {
+            "tenant": "ACME",
+            "entity": "IN01",
+            "event_id": "EV-07-01",
+            "source_ref": "CARRIER-07-01",
+            "version": 1,
+            "state": "CANCELLED",
+            "event_time": "2027-02-20T07:00:00Z",
+            "record_time": "2027-02-20T07:05:00Z"
+          }
+        ],
+        "eta": null
+      },
+      {
+        "tenant": "ACME",
+        "entity": "IN01",
+        "shipment_id": "SHP-08",
+        "source_ref": "TMS-08",
+        "version": 1,
+        "promise_ref": "PROMISE-08",
+        "promise_version": 2,
+        "promised_at": "2027-02-20T18:00:00Z",
+        "existing_case_ref": "CASE-08",
+        "events": [
+          {
+            "tenant": "ACME",
+            "entity": "IN01",
+            "event_id": "EV-08-01",
+            "source_ref": "CARRIER-08-01",
+            "version": 1,
+            "state": "EXCEPTION",
+            "event_time": "2027-02-20T11:00:00Z",
+            "record_time": "2027-02-20T11:05:00Z"
+          }
+        ],
+        "eta": null
+      },
+      {
+        "tenant": "ACME",
+        "entity": "IN01",
+        "shipment_id": "SHP-09",
+        "source_ref": "TMS-09",
+        "version": 1,
+        "promise_ref": "PROMISE-09",
+        "promise_version": 2,
+        "promised_at": "2027-02-21T18:00:00Z",
+        "existing_case_ref": null,
+        "events": [],
+        "eta": null
+      },
+      {
+        "tenant": "ACME",
+        "entity": "IN01",
+        "shipment_id": "SHP-10",
+        "source_ref": "TMS-10",
+        "version": 1,
+        "promise_ref": "PROMISE-10",
+        "promise_version": 2,
+        "promised_at": "2027-02-21T18:00:00Z",
+        "existing_case_ref": null,
+        "events": [
+          {
+            "tenant": "ACME",
+            "entity": "IN01",
+            "event_id": "EV-10-01",
+            "source_ref": "CARRIER-10-01",
+            "version": 1,
+            "state": "IN_TRANSIT",
+            "event_time": "2027-02-20T09:00:00Z",
+            "record_time": "2027-02-20T09:05:00Z"
+          }
+        ],
+        "eta": {
+          "tenant": "ACME",
+          "entity": "IN01",
+          "source_ref": "ETA-10",
+          "version": 1,
+          "eta": "2027-02-21T16:00:00Z",
+          "published": "2027-02-19T23:00:00Z"
+        }
+      }
+    ]
+  }
+}

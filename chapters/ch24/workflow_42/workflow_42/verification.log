@@ -1,0 +1,286 @@
+PASS inactive graph
+PASS baseline counts and rating distribution
+PASS CSAT and response rate
+PASS comment classification totals
+PASS escalations and candidate counts
+PASS R-01 source-linked positive
+PASS R-03 low rating denied contact
+PASS R-04 low rating only
+PASS R-05 no cue
+PASS R-08 two reasons one escalation
+PASS R-09 multiple cues rating retained
+PASS R-10 mock disagreement and request denied
+PASS rating alone does not define sentiment
+PASS missing comment preserves rating
+PASS unsupported comment language preserves rating
+PASS normalization
+PASS extra mock fields rejected
+PASS uncertain followup permission blocks candidate
+PASS no request means no followup candidate
+PASS no responses implies null CSAT
+PASS no invitations or responses implies null rates
+PASS response on delivery day
+PASS window end inclusive
+PASS deterministic replay
+PASS inactive session
+PASS expired session
+PASS wrong role
+PASS policy wrong scope
+PASS unapproved policy
+PASS policy changed threshold
+PASS stale snapshot
+PASS future snapshot
+PASS snapshot wrong entity
+PASS changed window
+PASS invitation not delivered
+PASS invitation wrong entity
+PASS invalid permission
+PASS duplicate invitation customer
+PASS unknown invitation
+PASS response customer mismatch
+PASS response survey version mismatch
+PASS rating zero
+PASS rating fractional
+PASS response before delivery
+PASS response outside window
+PASS long comment
+PASS duplicate response
+PASS duplicate invitation response
+PASS cross-stream source reuse
+49 tests passed. No model API, case, contact, publication or external write.
+{
+  "status": "SATISFACTION_REVIEW_DRAFT",
+  "reason": null,
+  "report": {
+    "tenant": "ACME",
+    "entity": "US01",
+    "as_of": "2027-02-19T09:00:00Z",
+    "snapshot_id": "CX-SNAP-501",
+    "snapshot_version": 3,
+    "policy_id": "CX-POL-01",
+    "policy_version": 1,
+    "survey_id": "CSAT-701",
+    "survey_version": 2,
+    "window_start": "2027-02-12",
+    "window_end": "2027-02-18",
+    "rows": [
+      {
+        "response_id": "R-01",
+        "response_version": 1,
+        "source_ref": "RESP-SRC-01",
+        "invitation_id": "INV-01",
+        "invitation_version": 1,
+        "invitation_source_ref": "INV-SRC-01",
+        "customer_ref": "CUST-01",
+        "rating": 5,
+        "comment_state": "VERIFIED_SAMPLE_CUE",
+        "observation": {
+          "theme": "DELIVERY",
+          "sentiment": "POSITIVE"
+        },
+        "escalation_reasons": [],
+        "internal_escalation_draft": false,
+        "followup_permission": "ALLOWED",
+        "followup_review_candidate": false
+      },
+      {
+        "response_id": "R-02",
+        "response_version": 1,
+        "source_ref": "RESP-SRC-02",
+        "invitation_id": "INV-02",
+        "invitation_version": 1,
+        "invitation_source_ref": "INV-SRC-02",
+        "customer_ref": "CUST-02",
+        "rating": 4,
+        "comment_state": "VERIFIED_SAMPLE_CUE",
+        "observation": {
+          "theme": "SUPPORT",
+          "sentiment": "POSITIVE"
+        },
+        "escalation_reasons": [],
+        "internal_escalation_draft": false,
+        "followup_permission": "ALLOWED",
+        "followup_review_candidate": false
+      },
+      {
+        "response_id": "R-03",
+        "response_version": 1,
+        "source_ref": "RESP-SRC-03",
+        "invitation_id": "INV-03",
+        "invitation_version": 1,
+        "invitation_source_ref": "INV-SRC-03",
+        "customer_ref": "CUST-03",
+        "rating": 1,
+        "comment_state": "VERIFIED_SAMPLE_CUE",
+        "observation": {
+          "theme": "DELIVERY",
+          "sentiment": "NEGATIVE"
+        },
+        "escalation_reasons": [
+          "LOW_RATING"
+        ],
+        "internal_escalation_draft": true,
+        "followup_permission": "DENIED",
+        "followup_review_candidate": false
+      },
+      {
+        "response_id": "R-04",
+        "response_version": 1,
+        "source_ref": "RESP-SRC-04",
+        "invitation_id": "INV-04",
+        "invitation_version": 1,
+        "invitation_source_ref": "INV-SRC-04",
+        "customer_ref": "CUST-04",
+        "rating": 2,
+        "comment_state": "VERIFIED_SAMPLE_CUE",
+        "observation": {
+          "theme": "BILLING",
+          "sentiment": "NEGATIVE"
+        },
+        "escalation_reasons": [
+          "LOW_RATING"
+        ],
+        "internal_escalation_draft": true,
+        "followup_permission": "ALLOWED",
+        "followup_review_candidate": false
+      },
+      {
+        "response_id": "R-05",
+        "response_version": 1,
+        "source_ref": "RESP-SRC-05",
+        "invitation_id": "INV-05",
+        "invitation_version": 1,
+        "invitation_source_ref": "INV-SRC-05",
+        "customer_ref": "CUST-05",
+        "rating": 3,
+        "comment_state": "NO_CUE",
+        "observation": null,
+        "escalation_reasons": [],
+        "internal_escalation_draft": false,
+        "followup_permission": "ALLOWED",
+        "followup_review_candidate": false
+      },
+      {
+        "response_id": "R-06",
+        "response_version": 1,
+        "source_ref": "RESP-SRC-06",
+        "invitation_id": "INV-06",
+        "invitation_version": 1,
+        "invitation_source_ref": "INV-SRC-06",
+        "customer_ref": "CUST-06",
+        "rating": 5,
+        "comment_state": "VERIFIED_SAMPLE_CUE",
+        "observation": {
+          "theme": "PRODUCT",
+          "sentiment": "POSITIVE"
+        },
+        "escalation_reasons": [],
+        "internal_escalation_draft": false,
+        "followup_permission": "ALLOWED",
+        "followup_review_candidate": false
+      },
+      {
+        "response_id": "R-07",
+        "response_version": 1,
+        "source_ref": "RESP-SRC-07",
+        "invitation_id": "INV-07",
+        "invitation_version": 1,
+        "invitation_source_ref": "INV-SRC-07",
+        "customer_ref": "CUST-07",
+        "rating": 4,
+        "comment_state": "VERIFIED_SAMPLE_CUE",
+        "observation": {
+          "theme": "SUPPORT",
+          "sentiment": "POSITIVE"
+        },
+        "escalation_reasons": [],
+        "internal_escalation_draft": false,
+        "followup_permission": "ALLOWED",
+        "followup_review_candidate": false
+      },
+      {
+        "response_id": "R-08",
+        "response_version": 1,
+        "source_ref": "RESP-SRC-08",
+        "invitation_id": "INV-08",
+        "invitation_version": 1,
+        "invitation_source_ref": "INV-SRC-08",
+        "customer_ref": "CUST-08",
+        "rating": 2,
+        "comment_state": "VERIFIED_SAMPLE_CUE",
+        "observation": {
+          "theme": "ACCESS",
+          "sentiment": "NEGATIVE"
+        },
+        "escalation_reasons": [
+          "LOW_RATING",
+          "FOLLOWUP_REQUESTED"
+        ],
+        "internal_escalation_draft": true,
+        "followup_permission": "ALLOWED",
+        "followup_review_candidate": true
+      },
+      {
+        "response_id": "R-09",
+        "response_version": 1,
+        "source_ref": "RESP-SRC-09",
+        "invitation_id": "INV-09",
+        "invitation_version": 1,
+        "invitation_source_ref": "INV-SRC-09",
+        "customer_ref": "CUST-09",
+        "rating": 5,
+        "comment_state": "MULTIPLE_CUES",
+        "observation": null,
+        "escalation_reasons": [],
+        "internal_escalation_draft": false,
+        "followup_permission": "ALLOWED",
+        "followup_review_candidate": false
+      },
+      {
+        "response_id": "R-10",
+        "response_version": 1,
+        "source_ref": "RESP-SRC-10",
+        "invitation_id": "INV-10",
+        "invitation_version": 1,
+        "invitation_source_ref": "INV-SRC-10",
+        "customer_ref": "CUST-10",
+        "rating": 3,
+        "comment_state": "MOCK_DISAGREEMENT_OR_SCHEMA",
+        "observation": null,
+        "escalation_reasons": [
+          "FOLLOWUP_REQUESTED"
+        ],
+        "internal_escalation_draft": true,
+        "followup_permission": "DENIED",
+        "followup_review_candidate": false
+      }
+    ],
+    "delivered": 12,
+    "responses": 10,
+    "nonresponses": 2,
+    "ratings": {
+      "1": 1,
+      "2": 2,
+      "3": 2,
+      "4": 2,
+      "5": 3
+    },
+    "satisfied": 5,
+    "csat_bps": 5000,
+    "response_rate_bps": 8333,
+    "accepted_observations": 7,
+    "unclassified_observations": 3,
+    "sentiment": {
+      "POSITIVE": 4,
+      "NEGATIVE": 3
+    },
+    "escalation_drafts": 4,
+    "followup_review_candidates": 1,
+    "review_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  "model_api_called": false,
+  "case_created": false,
+  "customer_contacted": false,
+  "report_published": false,
+  "external_write_permitted": false
+}

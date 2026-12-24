@@ -1,0 +1,9 @@
+# Workflow 41 — Automated support-ticket classification and routing
+
+Inactive n8n teaching export, fictional ACME-SHOP queue and ticket data. Classification proposals and numeric confidence are simulated inputs; no trained classifier, calibrated probability, real model, CRM, helpdesk or actual assignment. Verified impact fields and actor roles are synthetic metadata, not independent monitoring or identity proof.
+
+## Run locally
+Requires Node.js (tested 24.24.0); no packages. `node test_workflow.js` runs 50 named checks against the actual serialized Code nodes via a one-item adapter, producing the baseline report. After editing fixture or JS run `python rebuild.py`, then tests. Baseline assertions intentionally depend on original inputs. The workflow JSON can optionally be imported into an isolated non-production n8n instance (keep inactive, inspect before manual testing); actual n8n execution was not tested.
+
+## Baseline
+Ten tickets: T-01 Delivery, T-02 Billing, T-03 Access P3 routing drafts; T-04 verified widespread P1 and T-10 limited P2 incident drafts; T-05 potential security P1 escalation draft; T-06 low confidence, T-07 multiple intents, T-08 human request, T-09 disagreement triage drafts (P3). Total routing 3, escalation 3, triage 4; P1 2, P2 1, P3 7. Security phrase signal precedes impact, then human/language/override, multiple matches, schema, 8500 bps mock threshold, no match, disagreement. A missing target queue falls back to triage preserving priority and original route/reason; if triage is unavailable, hold. Phrase matching is illustrative only and does not guarantee safety or accurate intent/security detection. Confidence is an arbitrary fixture score, not probability. No ticket mutation, assignment or real notification occurs. Production requires queue staffing, SLA clocks, trusted security/incident detection, authorized execution, authorized human handoff and monitoring for errors or unfair routing.

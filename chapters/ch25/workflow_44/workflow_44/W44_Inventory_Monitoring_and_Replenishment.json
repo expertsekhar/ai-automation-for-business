@@ -1,0 +1,124 @@
+{
+  "name": "Workflow 44: Inventory Monitoring and Replenishment (simulation)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b31f6e2e-5929-5360-8767-1cbc3b4333ee",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        250,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{json:{\n  \"trusted\": {\n    \"tenant\": \"ACME\",\n    \"entity\": \"IN01\",\n    \"as_of\": \"2027-02-20T12:00:00Z\",\n    \"role\": \"INVENTORY_PLANNER\",\n    \"active\": true,\n    \"expires\": \"2027-02-20T13:00:00Z\"\n  },\n  \"policy\": {\n    \"tenant\": \"ACME\",\n    \"entity\": \"IN01\",\n    \"id\": \"INV-POL-25\",\n    \"version\": 1,\n    \"status\": \"APPROVED\",\n    \"warehouse\": \"WH-01\",\n    \"uom\": \"EA\",\n    \"max_snapshot_age_min\": 10,\n    \"horizon_max_days\": 30\n  },\n  \"snapshot\": {\n    \"tenant\": \"ACME\",\n    \"entity\": \"IN01\",\n    \"snapshot_id\": \"INV-SNAP-701\",\n    \"version\": 3,\n    \"as_of\": \"2027-02-20T11:55:00Z\",\n    \"stocks\": [\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"IN01\",\n        \"sku\": \"SKU-01\",\n        \"warehouse\": \"WH-01\",\n        \"uom\": \"EA\",\n        \"source_ref\": \"STOCK-01\",\n        \"version\": 1,\n        \"planning_ref\": \"PLAN-01\",\n        \"planning_version\": 2,\n        \"physical\": 45,\n        \"blocked\": 5,\n        \"reserved\": 10,\n        \"daily_uncommitted\": 5,\n        \"lead_days\": 4,\n        \"safety\": 15,\n        \"review_days\": 2,\n        \"moq\": 10,\n        \"pack\": 5,\n        \"max_order\": 60,\n        \"receipts\": []\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"IN01\",\n        \"sku\": \"SKU-02\",\n        \"warehouse\": \"WH-01\",\n        \"uom\": \"EA\",\n        \"source_ref\": \"STOCK-02\",\n        \"version\": 1,\n        \"planning_ref\": \"PLAN-02\",\n        \"planning_version\": 2,\n        \"physical\": 100,\n        \"blocked\": 10,\n        \"reserved\": 20,\n        \"daily_uncommitted\": 5,\n        \"lead_days\": 4,\n        \"safety\": 15,\n        \"review_days\": 2,\n        \"moq\": 10,\n        \"pack\": 5,\n        \"max_order\": 60,\n        \"receipts\": []\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"IN01\",\n        \"sku\": \"SKU-03\",\n        \"warehouse\": \"WH-01\",\n        \"uom\": \"EA\",\n        \"source_ref\": \"STOCK-03\",\n        \"version\": 1,\n        \"planning_ref\": \"PLAN-03\",\n        \"planning_version\": 2,\n        \"physical\": 6,\n        \"blocked\": 0,\n        \"reserved\": 0,\n        \"daily_uncommitted\": 4,\n        \"lead_days\": 4,\n        \"safety\": 8,\n        \"review_days\": 2,\n        \"moq\": 5,\n        \"pack\": 5,\n        \"max_order\": 60,\n        \"receipts\": [\n          {\n            \"tenant\": \"ACME\",\n            \"entity\": \"IN01\",\n            \"receipt_id\": \"REC-03\",\n            \"source_ref\": \"PO-LINE-03\",\n            \"version\": 1,\n            \"qty\": 30,\n            \"due\": \"2027-02-23\",\n            \"state\": \"CONFIRMED\"\n          }\n        ]\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"IN01\",\n        \"sku\": \"SKU-04\",\n        \"warehouse\": \"WH-01\",\n        \"uom\": \"EA\",\n        \"source_ref\": \"STOCK-04\",\n        \"version\": 1,\n        \"planning_ref\": \"PLAN-04\",\n        \"planning_version\": 2,\n        \"physical\": 10,\n        \"blocked\": 0,\n        \"reserved\": 0,\n        \"daily_uncommitted\": 2,\n        \"lead_days\": 4,\n        \"safety\": 18,\n        \"review_days\": 2,\n        \"moq\": 12,\n        \"pack\": 12,\n        \"max_order\": 20,\n        \"receipts\": []\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"IN01\",\n        \"sku\": \"SKU-05\",\n        \"warehouse\": \"WH-01\",\n        \"uom\": \"EA\",\n        \"source_ref\": \"STOCK-05\",\n        \"version\": 1,\n        \"planning_ref\": \"PLAN-05\",\n        \"planning_version\": 2,\n        \"physical\": 20,\n        \"blocked\": 0,\n        \"reserved\": 0,\n        \"daily_uncommitted\": 4,\n        \"lead_days\": 4,\n        \"safety\": 8,\n        \"review_days\": 2,\n        \"moq\": 5,\n        \"pack\": 5,\n        \"max_order\": 60,\n        \"receipts\": [\n          {\n            \"tenant\": \"ACME\",\n            \"entity\": \"IN01\",\n            \"receipt_id\": \"REC-05\",\n            \"source_ref\": \"PO-LINE-05\",\n            \"version\": 1,\n            \"qty\": 10,\n            \"due\": \"2027-02-19\",\n            \"state\": \"CONFIRMED\"\n          }\n        ]\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"IN01\",\n        \"sku\": \"SKU-06\",\n        \"warehouse\": \"WH-01\",\n        \"uom\": \"EA\",\n        \"source_ref\": \"STOCK-06\",\n        \"version\": 1,\n        \"planning_ref\": \"PLAN-06\",\n        \"planning_version\": 2,\n        \"physical\": 18,\n        \"blocked\": 0,\n        \"reserved\": 0,\n        \"daily_uncommitted\": 3,\n        \"lead_days\": 4,\n        \"safety\": 6,\n        \"review_days\": 2,\n        \"moq\": 10,\n        \"pack\": 5,\n        \"max_order\": 60,\n        \"receipts\": []\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"IN01\",\n        \"sku\": \"SKU-07\",\n        \"warehouse\": \"WH-01\",\n        \"uom\": \"EA\",\n        \"source_ref\": \"STOCK-07\",\n        \"version\": 1,\n        \"planning_ref\": \"PLAN-07\",\n        \"planning_version\": 2,\n        \"physical\": 28,\n        \"blocked\": 0,\n        \"reserved\": 0,\n        \"daily_uncommitted\": 4,\n        \"lead_days\": 4,\n        \"safety\": 8,\n        \"review_days\": 2,\n        \"moq\": 5,\n        \"pack\": 5,\n        \"max_order\": 60,\n        \"receipts\": [\n          {\n            \"tenant\": \"ACME\",\n            \"entity\": \"IN01\",\n            \"receipt_id\": \"REC-07\",\n            \"source_ref\": \"PO-LINE-07\",\n            \"version\": 1,\n            \"qty\": 50,\n            \"due\": \"2027-02-25\",\n            \"state\": \"CONFIRMED\"\n          }\n        ]\n      },\n      {\n        \"tenant\": \"ACME\",\n        \"entity\": \"IN01\",\n        \"sku\": \"SKU-08\",\n        \"warehouse\": \"WH-01\",\n        \"uom\": \"EA\",\n        \"source_ref\": \"STOCK-08\",\n        \"version\": 1,\n        \"planning_ref\": \"PLAN-08\",\n        \"planning_version\": 2,\n        \"physical\": 15,\n        \"blocked\": 0,\n        \"reserved\": 0,\n        \"daily_uncommitted\": 2,\n        \"lead_days\": 4,\n        \"safety\": 10,\n        \"review_days\": 2,\n        \"moq\": 5,\n        \"pack\": 5,\n        \"max_order\": 60,\n        \"receipts\": [\n          {\n            \"tenant\": \"ACME\",\n            \"entity\": \"IN01\",\n            \"receipt_id\": \"REC-08\",\n            \"source_ref\": \"PO-LINE-08\",\n            \"version\": 1,\n            \"qty\": 50,\n            \"due\": \"2027-02-22\",\n            \"state\": \"UNCONFIRMED\"\n          }\n        ]\n      }\n    ]\n  }\n}}];"
+      },
+      "id": "966801fc-59e1-5498-b5ce-8284e1c8ed57",
+      "name": "Synthetic Fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        470,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const s=structuredClone($input.first().json);\nconst obj=x=>x!==null&&typeof x===\"object\"&&!Array.isArray(x);\nconst id=x=>typeof x===\"string\"&&/^[A-Z0-9-]{1,50}$/.test(x);\nconst int=x=>Number.isSafeInteger(x)&&x>=0&&x<=1000000000;\nconst pos=x=>int(x)&&x>0;\nconst iso=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().replace(\".000Z\",\"Z\")===x;\nconst date=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x)&&iso(x+\"T00:00:00Z\");\nconst keys=(x,allowed)=>obj(x)&&Object.keys(x).length===allowed.length&&allowed.every(k=>Object.hasOwn(x,k));\nconst canonical=x=>Array.isArray(x)?x.map(canonical):obj(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])])):x;\nconst same=(a,b)=>JSON.stringify(canonical(a))===JSON.stringify(canonical(b));\nconst emit=()=>[{json:s}];\nconst hold=r=>{s.status=\"HOLD\";s.reason=r;return emit();};\nconst scope=(x,t)=>obj(x)&&x.tenant===t.tenant&&x.entity===t.entity;\nconst goodContext=(t,role)=>obj(t)&&id(t.tenant)&&id(t.entity)&&iso(t.as_of)&&t.role===role&&t.active===true&&iso(t.expires)&&t.expires>t.as_of;\n\ns.status=\"PENDING\";s.reason=null;\nconst {trusted:t,policy:p,snapshot:b}=s;\nif(!goodContext(t,\"INVENTORY_PLANNER\"))return hold(\"session_invalid\");\nif(!scope(p,t)||!id(p.id)||!pos(p.version)||p.status!==\"APPROVED\"||p.warehouse!==\"WH-01\"||p.uom!==\"EA\"||p.max_snapshot_age_min!==10||p.horizon_max_days!==30)return hold(\"policy_invalid\");\nif(!scope(b,t)||!id(b.snapshot_id)||!pos(b.version)||!iso(b.as_of)||b.as_of>t.as_of||Date.parse(t.as_of)-Date.parse(b.as_of)>600000||b.as_of.slice(0,10)!==t.as_of.slice(0,10)||!Array.isArray(b.stocks)||b.stocks.length>100)return hold(\"snapshot_invalid_or_stale\");\nconst refs=new Set(),skus=new Set(),receipts=new Set(),plans=new Set();\nconst unique=(set,x)=>!set.has(x)&&(set.add(x),true);\nfor(const r of b.stocks){\n if(!scope(r,t)||!id(r.sku)||r.warehouse!==p.warehouse||r.uom!==p.uom||!id(r.source_ref)||!pos(r.version)||!id(r.planning_ref)||!pos(r.planning_version)||!unique(skus,r.sku)||!unique(refs,r.source_ref)||!unique(plans,r.planning_ref))return hold(\"stock_identity_or_scope\");\n if(![r.physical,r.blocked,r.reserved,r.daily_uncommitted,r.safety].every(int)||r.blocked+r.reserved>r.physical||!pos(r.lead_days)||!pos(r.review_days)||r.lead_days+r.review_days>p.horizon_max_days||![r.moq,r.pack,r.max_order].every(pos)||!Array.isArray(r.receipts)||r.receipts.length>100)return hold(\"stock_quantities_or_policy\");\n for(const q of r.receipts){\n  if(!scope(q,t)||!id(q.receipt_id)||!id(q.source_ref)||!pos(q.version)||!unique(receipts,q.receipt_id)||!unique(refs,q.source_ref)||!pos(q.qty)||!date(q.due)||![\"CONFIRMED\",\"UNCONFIRMED\"].includes(q.state))return hold(\"receipt_invalid_or_duplicate\");\n }\n}\nif([...plans].some(x=>refs.has(x)))return hold(\"source_ref_conflict\");\nreturn emit();\n"
+      },
+      "id": "6d91de75-c83f-5173-a8c0-681347ff49be",
+      "name": "Authorize Inventory Snapshot",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        690,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const s=structuredClone($input.first().json);\nconst obj=x=>x!==null&&typeof x===\"object\"&&!Array.isArray(x);\nconst id=x=>typeof x===\"string\"&&/^[A-Z0-9-]{1,50}$/.test(x);\nconst int=x=>Number.isSafeInteger(x)&&x>=0&&x<=1000000000;\nconst pos=x=>int(x)&&x>0;\nconst iso=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().replace(\".000Z\",\"Z\")===x;\nconst date=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x)&&iso(x+\"T00:00:00Z\");\nconst keys=(x,allowed)=>obj(x)&&Object.keys(x).length===allowed.length&&allowed.every(k=>Object.hasOwn(x,k));\nconst canonical=x=>Array.isArray(x)?x.map(canonical):obj(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])])):x;\nconst same=(a,b)=>JSON.stringify(canonical(a))===JSON.stringify(canonical(b));\nconst emit=()=>[{json:s}];\nconst hold=r=>{s.status=\"HOLD\";s.reason=r;return emit();};\nconst scope=(x,t)=>obj(x)&&x.tenant===t.tenant&&x.entity===t.entity;\nconst goodContext=(t,role)=>obj(t)&&id(t.tenant)&&id(t.entity)&&iso(t.as_of)&&t.role===role&&t.active===true&&iso(t.expires)&&t.expires>t.as_of;\n\nif(s.status!==\"PENDING\")return emit();\nconst {trusted:t,snapshot:b}=s;\nconst today=t.as_of.slice(0,10);\nconst dayAfter=n=>new Date(Date.parse(today+\"T00:00:00Z\")+n*86400000).toISOString().slice(0,10);\nconst rows=b.stocks.map(r=>{\n const available=r.physical-r.blocked-r.reserved;\n const horizon_end=dayAfter(r.lead_days);\n const eligible=r.receipts.filter(q=>q.state===\"CONFIRMED\"&&q.due>today&&q.due<=horizon_end);\n const unresolved=r.receipts.filter(q=>q.state===\"CONFIRMED\"&&q.due<=today);\n const excluded=r.receipts.filter(q=>!eligible.includes(q));\n const incoming=eligible.reduce((a,q)=>a+q.qty,0);\n const position=available+incoming;\n const reorder_point=r.daily_uncommitted*r.lead_days+r.safety;\n const target=reorder_point+r.daily_uncommitted*r.review_days;\n const daily_projection=[{day:0,date:today,receipts:0,demand:0,closing:available}];\n let closing=available,min_projected=available,first_shortage_date=null;\n for(let d=1;d<=r.lead_days;d++){\n  const date=dayAfter(d),receipts=eligible.filter(q=>q.due===date).reduce((a,q)=>a+q.qty,0);\n  closing+=receipts-r.daily_uncommitted;\n  if(closing<0&&first_shortage_date===null)first_shortage_date=date;\n  min_projected=Math.min(min_projected,closing);\n  daily_projection.push({day:d,date,receipts,demand:r.daily_uncommitted,closing});\n }\n let disposition=\"NO_ACTION\",reason=\"ABOVE_REORDER_POINT\",raw_gap=null,rounded_candidate=null,recommended_qty=null;\n if(unresolved.length){disposition=\"DATA_REVIEW\";reason=\"CONFIRMED_RECEIPT_DUE_TODAY_OR_PAST\";}\n else if(first_shortage_date){disposition=\"EXPEDITE_REVIEW\";reason=\"PROJECTED_NEGATIVE_BEFORE_OR_AT_HORIZON\";}\n else if(position<=reorder_point&&target>position){\n  raw_gap=target-position;\n  rounded_candidate=Math.ceil(Math.max(raw_gap,r.moq)/r.pack)*r.pack;\n  if(rounded_candidate>r.max_order){disposition=\"CONSTRAINT_REVIEW\";reason=\"ORDER_CAP_EXCEEDED\";}\n  else{disposition=\"REPLENISH_REVIEW\";reason=\"REORDER_POINT_MET\";recommended_qty=rounded_candidate;}\n }else if(position<=reorder_point){reason=\"NO_POSITIVE_TARGET_GAP\";}\n return {sku:r.sku,warehouse:r.warehouse,uom:r.uom,source_ref:r.source_ref,source_version:r.version,planning_ref:r.planning_ref,planning_version:r.planning_version,available,horizon_end,incoming,position,reorder_point,target,daily_projection,min_projected,first_shortage_date,eligible_receipts:eligible.map(q=>({receipt_id:q.receipt_id,source_ref:q.source_ref,version:q.version,qty:q.qty,due:q.due})),excluded_receipts:excluded.map(q=>({receipt_id:q.receipt_id,source_ref:q.source_ref,version:q.version,reason:q.state===\"UNCONFIRMED\"?\"UNCONFIRMED\":q.due<=today?\"DUE_TODAY_OR_PAST\":\"AFTER_HORIZON\"})),disposition,reason,raw_gap,rounded_candidate,recommended_qty};\n});\ns.plan={rows,counts:Object.fromEntries([\"REPLENISH_REVIEW\",\"EXPEDITE_REVIEW\",\"CONSTRAINT_REVIEW\",\"DATA_REVIEW\",\"NO_ACTION\"].map(d=>[d,rows.filter(r=>r.disposition===d).length]))};\nreturn emit();\n"
+      },
+      "id": "02415cb5-86ae-55e9-bdcd-44bcd3668534",
+      "name": "Project Stock and Evaluate Replenishment",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        910,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const s=structuredClone($input.first().json);\nconst obj=x=>x!==null&&typeof x===\"object\"&&!Array.isArray(x);\nconst id=x=>typeof x===\"string\"&&/^[A-Z0-9-]{1,50}$/.test(x);\nconst int=x=>Number.isSafeInteger(x)&&x>=0&&x<=1000000000;\nconst pos=x=>int(x)&&x>0;\nconst iso=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().replace(\".000Z\",\"Z\")===x;\nconst date=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x)&&iso(x+\"T00:00:00Z\");\nconst keys=(x,allowed)=>obj(x)&&Object.keys(x).length===allowed.length&&allowed.every(k=>Object.hasOwn(x,k));\nconst canonical=x=>Array.isArray(x)?x.map(canonical):obj(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])])):x;\nconst same=(a,b)=>JSON.stringify(canonical(a))===JSON.stringify(canonical(b));\nconst emit=()=>[{json:s}];\nconst hold=r=>{s.status=\"HOLD\";s.reason=r;return emit();};\nconst scope=(x,t)=>obj(x)&&x.tenant===t.tenant&&x.entity===t.entity;\nconst goodContext=(t,role)=>obj(t)&&id(t.tenant)&&id(t.entity)&&iso(t.as_of)&&t.role===role&&t.active===true&&iso(t.expires)&&t.expires>t.as_of;\n\nlet report=null;\nif(s.status===\"PENDING\"){\n const {trusted:t,policy:p,snapshot:b}=s;\n report={tenant:t.tenant,entity:t.entity,as_of:t.as_of,policy_id:p.id,policy_version:p.version,snapshot_id:b.snapshot_id,snapshot_version:b.version,...s.plan,review_status:\"HUMAN_REVIEW_REQUIRED\"};\n}\nreturn [{json:{status:report?\"INVENTORY_REVIEW_DRAFT\":\"HOLD\",reason:report?null:s.reason,report,model_api_called:false,purchase_order_created:false,inventory_adjusted:false,supplier_contacted:false,external_write_permitted:false}}];\n"
+      },
+      "id": "6bbf5662-566f-545f-b501-60db7b41d28d",
+      "name": "Render Inventory Review",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1130,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic Fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic Fixture": {
+      "main": [
+        [
+          {
+            "node": "Authorize Inventory Snapshot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Authorize Inventory Snapshot": {
+      "main": [
+        [
+          {
+            "node": "Project Stock and Evaluate Replenishment",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Project Stock and Evaluate Replenishment": {
+      "main": [
+        [
+          {
+            "node": "Render Inventory Review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "versionId": "4ba632e0-9902-5f8d-ba21-d4909ebfb6b4"
+}

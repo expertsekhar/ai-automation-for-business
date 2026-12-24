@@ -1,0 +1,9 @@
+s.status="PENDING";s.reason=null;
+const {trusted:t,policy:p,snapshot:b}=s;
+if(!goodContext(t,"RETENTION_REVIEWER"))return hold("session_invalid");
+if(!scope(p,t)||!id(p.id)||!pos(p.version)||p.status!=="APPROVED"||p.product!=="ACME-PLUS"||p.min_prior_events!==10||p.decline_threshold_bps!==5000||p.renewal_window_days!==30||p.cooldown_days!==14)return hold("policy_invalid");
+if(!scope(b,t)||!id(b.snapshot_id)||!pos(b.version)||!iso(b.as_of)||Date.parse(b.as_of)>Date.parse(t.as_of)||Date.parse(t.as_of)-Date.parse(b.as_of)>600000||b.prior_start!=="2027-01-22"||b.prior_end!=="2027-02-04"||b.current_start!=="2027-02-05"||b.current_end!=="2027-02-18"||b.current_end>=b.as_of.slice(0,10)||!Array.isArray(b.profiles)||b.profiles.length>100)return hold("snapshot_invalid_or_stale");
+const today=b.as_of.slice(0,10);
+if(b.profiles.some(c=>!scope(c,t)||!id(c.customer_ref)||!id(c.source_ref)||!pos(c.version)||c.product!==p.product||!["ACTIVE","ENDED"].includes(c.subscription_status)||!int(c.prior_events)||!int(c.current_events)||!id(c.usage_evidence_ref)||(c.subscription_status==="ACTIVE"?(!date(c.renewal_date)||!id(c.renewal_evidence_ref)):(c.renewal_date!==null||c.renewal_evidence_ref!==null))||!(c.open_case_ref===null||id(c.open_case_ref))||!(c.cancellation_request_ref===null||id(c.cancellation_request_ref))||!["ALLOWED","DENIED","UNKNOWN"].includes(c.contact_permission)||!(c.last_retention_contact===null||date(c.last_retention_contact)&&c.last_retention_contact<=today)||typeof c.active_outreach!=="boolean"))return hold("profile_invalid");
+for(const k of ["customer_ref","source_ref","usage_evidence_ref","renewal_evidence_ref","open_case_ref","cancellation_request_ref"]){const list=b.profiles.map(c=>c[k]).filter(x=>x!==null);if(new Set(list).size!==list.length)return hold("duplicate_evidence");}
+return emit();

@@ -1,0 +1,603 @@
+PASS inactive graph and Code nodes
+PASS exact replay
+PASS snapshot lineage
+PASS expired context
+PASS disabled context
+PASS wrong role
+PASS foreign policy
+PASS unapproved policy
+PASS unsupported age
+PASS stale snapshot
+PASS future snapshot
+PASS foreign snapshot
+PASS invalid date
+PASS baseline counts
+PASS SKU-01 available, position and point
+PASS SKU-01 order quantity
+PASS SKU-01 daily closing
+PASS SKU-02 no reorder
+PASS SKU-03 time-phased shortage despite coverage
+PASS SKU-04 cap violation
+PASS SKU-05 overdue confirmed PO
+PASS SKU-06 equality and MOQ
+PASS SKU-07 later receipts excluded
+PASS SKU-08 unconfirmed excluded
+PASS only replenishment has quantity
+PASS evidence retained
+PASS receipt moved to day 2 removes shortage
+PASS receipt exactly horizon included
+PASS same-day receipt unresolved
+PASS unconfirmed overdue not counted
+PASS cap equality passes
+PASS pack rounding
+PASS MOQ larger than raw
+PASS zero demand zero safety and stock
+PASS zero closing not shortage
+PASS negative closing triggers expedite
+PASS empty snapshot
+PASS freshness boundary
+PASS foreign stock
+PASS foreign warehouse
+PASS unit mismatch
+PASS negative stock
+PASS overlapping/excess reserve
+PASS fractional daily demand
+PASS zero pack
+PASS zero lead
+PASS excess horizon
+PASS duplicate SKU
+PASS duplicate stock source
+PASS duplicate planning reference
+PASS foreign receipt
+PASS duplicate receipt id
+PASS duplicate receipt source
+PASS invalid receipt calendar
+PASS zero receipt quantity
+PASS unknown receipt state
+PASS planning/source conflict
+57 tests passed. Offline review-only execution.
+{
+  "status": "INVENTORY_REVIEW_DRAFT",
+  "reason": null,
+  "report": {
+    "tenant": "ACME",
+    "entity": "IN01",
+    "as_of": "2027-02-20T12:00:00Z",
+    "policy_id": "INV-POL-25",
+    "policy_version": 1,
+    "snapshot_id": "INV-SNAP-701",
+    "snapshot_version": 3,
+    "rows": [
+      {
+        "sku": "SKU-01",
+        "warehouse": "WH-01",
+        "uom": "EA",
+        "source_ref": "STOCK-01",
+        "source_version": 1,
+        "planning_ref": "PLAN-01",
+        "planning_version": 2,
+        "available": 30,
+        "horizon_end": "2027-02-24",
+        "incoming": 0,
+        "position": 30,
+        "reorder_point": 35,
+        "target": 45,
+        "daily_projection": [
+          {
+            "day": 0,
+            "date": "2027-02-20",
+            "receipts": 0,
+            "demand": 0,
+            "closing": 30
+          },
+          {
+            "day": 1,
+            "date": "2027-02-21",
+            "receipts": 0,
+            "demand": 5,
+            "closing": 25
+          },
+          {
+            "day": 2,
+            "date": "2027-02-22",
+            "receipts": 0,
+            "demand": 5,
+            "closing": 20
+          },
+          {
+            "day": 3,
+            "date": "2027-02-23",
+            "receipts": 0,
+            "demand": 5,
+            "closing": 15
+          },
+          {
+            "day": 4,
+            "date": "2027-02-24",
+            "receipts": 0,
+            "demand": 5,
+            "closing": 10
+          }
+        ],
+        "min_projected": 10,
+        "first_shortage_date": null,
+        "eligible_receipts": [],
+        "excluded_receipts": [],
+        "disposition": "REPLENISH_REVIEW",
+        "reason": "REORDER_POINT_MET",
+        "raw_gap": 15,
+        "rounded_candidate": 15,
+        "recommended_qty": 15
+      },
+      {
+        "sku": "SKU-02",
+        "warehouse": "WH-01",
+        "uom": "EA",
+        "source_ref": "STOCK-02",
+        "source_version": 1,
+        "planning_ref": "PLAN-02",
+        "planning_version": 2,
+        "available": 70,
+        "horizon_end": "2027-02-24",
+        "incoming": 0,
+        "position": 70,
+        "reorder_point": 35,
+        "target": 45,
+        "daily_projection": [
+          {
+            "day": 0,
+            "date": "2027-02-20",
+            "receipts": 0,
+            "demand": 0,
+            "closing": 70
+          },
+          {
+            "day": 1,
+            "date": "2027-02-21",
+            "receipts": 0,
+            "demand": 5,
+            "closing": 65
+          },
+          {
+            "day": 2,
+            "date": "2027-02-22",
+            "receipts": 0,
+            "demand": 5,
+            "closing": 60
+          },
+          {
+            "day": 3,
+            "date": "2027-02-23",
+            "receipts": 0,
+            "demand": 5,
+            "closing": 55
+          },
+          {
+            "day": 4,
+            "date": "2027-02-24",
+            "receipts": 0,
+            "demand": 5,
+            "closing": 50
+          }
+        ],
+        "min_projected": 50,
+        "first_shortage_date": null,
+        "eligible_receipts": [],
+        "excluded_receipts": [],
+        "disposition": "NO_ACTION",
+        "reason": "ABOVE_REORDER_POINT",
+        "raw_gap": null,
+        "rounded_candidate": null,
+        "recommended_qty": null
+      },
+      {
+        "sku": "SKU-03",
+        "warehouse": "WH-01",
+        "uom": "EA",
+        "source_ref": "STOCK-03",
+        "source_version": 1,
+        "planning_ref": "PLAN-03",
+        "planning_version": 2,
+        "available": 6,
+        "horizon_end": "2027-02-24",
+        "incoming": 30,
+        "position": 36,
+        "reorder_point": 24,
+        "target": 32,
+        "daily_projection": [
+          {
+            "day": 0,
+            "date": "2027-02-20",
+            "receipts": 0,
+            "demand": 0,
+            "closing": 6
+          },
+          {
+            "day": 1,
+            "date": "2027-02-21",
+            "receipts": 0,
+            "demand": 4,
+            "closing": 2
+          },
+          {
+            "day": 2,
+            "date": "2027-02-22",
+            "receipts": 0,
+            "demand": 4,
+            "closing": -2
+          },
+          {
+            "day": 3,
+            "date": "2027-02-23",
+            "receipts": 30,
+            "demand": 4,
+            "closing": 24
+          },
+          {
+            "day": 4,
+            "date": "2027-02-24",
+            "receipts": 0,
+            "demand": 4,
+            "closing": 20
+          }
+        ],
+        "min_projected": -2,
+        "first_shortage_date": "2027-02-22",
+        "eligible_receipts": [
+          {
+            "receipt_id": "REC-03",
+            "source_ref": "PO-LINE-03",
+            "version": 1,
+            "qty": 30,
+            "due": "2027-02-23"
+          }
+        ],
+        "excluded_receipts": [],
+        "disposition": "EXPEDITE_REVIEW",
+        "reason": "PROJECTED_NEGATIVE_BEFORE_OR_AT_HORIZON",
+        "raw_gap": null,
+        "rounded_candidate": null,
+        "recommended_qty": null
+      },
+      {
+        "sku": "SKU-04",
+        "warehouse": "WH-01",
+        "uom": "EA",
+        "source_ref": "STOCK-04",
+        "source_version": 1,
+        "planning_ref": "PLAN-04",
+        "planning_version": 2,
+        "available": 10,
+        "horizon_end": "2027-02-24",
+        "incoming": 0,
+        "position": 10,
+        "reorder_point": 26,
+        "target": 30,
+        "daily_projection": [
+          {
+            "day": 0,
+            "date": "2027-02-20",
+            "receipts": 0,
+            "demand": 0,
+            "closing": 10
+          },
+          {
+            "day": 1,
+            "date": "2027-02-21",
+            "receipts": 0,
+            "demand": 2,
+            "closing": 8
+          },
+          {
+            "day": 2,
+            "date": "2027-02-22",
+            "receipts": 0,
+            "demand": 2,
+            "closing": 6
+          },
+          {
+            "day": 3,
+            "date": "2027-02-23",
+            "receipts": 0,
+            "demand": 2,
+            "closing": 4
+          },
+          {
+            "day": 4,
+            "date": "2027-02-24",
+            "receipts": 0,
+            "demand": 2,
+            "closing": 2
+          }
+        ],
+        "min_projected": 2,
+        "first_shortage_date": null,
+        "eligible_receipts": [],
+        "excluded_receipts": [],
+        "disposition": "CONSTRAINT_REVIEW",
+        "reason": "ORDER_CAP_EXCEEDED",
+        "raw_gap": 20,
+        "rounded_candidate": 24,
+        "recommended_qty": null
+      },
+      {
+        "sku": "SKU-05",
+        "warehouse": "WH-01",
+        "uom": "EA",
+        "source_ref": "STOCK-05",
+        "source_version": 1,
+        "planning_ref": "PLAN-05",
+        "planning_version": 2,
+        "available": 20,
+        "horizon_end": "2027-02-24",
+        "incoming": 0,
+        "position": 20,
+        "reorder_point": 24,
+        "target": 32,
+        "daily_projection": [
+          {
+            "day": 0,
+            "date": "2027-02-20",
+            "receipts": 0,
+            "demand": 0,
+            "closing": 20
+          },
+          {
+            "day": 1,
+            "date": "2027-02-21",
+            "receipts": 0,
+            "demand": 4,
+            "closing": 16
+          },
+          {
+            "day": 2,
+            "date": "2027-02-22",
+            "receipts": 0,
+            "demand": 4,
+            "closing": 12
+          },
+          {
+            "day": 3,
+            "date": "2027-02-23",
+            "receipts": 0,
+            "demand": 4,
+            "closing": 8
+          },
+          {
+            "day": 4,
+            "date": "2027-02-24",
+            "receipts": 0,
+            "demand": 4,
+            "closing": 4
+          }
+        ],
+        "min_projected": 4,
+        "first_shortage_date": null,
+        "eligible_receipts": [],
+        "excluded_receipts": [
+          {
+            "receipt_id": "REC-05",
+            "source_ref": "PO-LINE-05",
+            "version": 1,
+            "reason": "DUE_TODAY_OR_PAST"
+          }
+        ],
+        "disposition": "DATA_REVIEW",
+        "reason": "CONFIRMED_RECEIPT_DUE_TODAY_OR_PAST",
+        "raw_gap": null,
+        "rounded_candidate": null,
+        "recommended_qty": null
+      },
+      {
+        "sku": "SKU-06",
+        "warehouse": "WH-01",
+        "uom": "EA",
+        "source_ref": "STOCK-06",
+        "source_version": 1,
+        "planning_ref": "PLAN-06",
+        "planning_version": 2,
+        "available": 18,
+        "horizon_end": "2027-02-24",
+        "incoming": 0,
+        "position": 18,
+        "reorder_point": 18,
+        "target": 24,
+        "daily_projection": [
+          {
+            "day": 0,
+            "date": "2027-02-20",
+            "receipts": 0,
+            "demand": 0,
+            "closing": 18
+          },
+          {
+            "day": 1,
+            "date": "2027-02-21",
+            "receipts": 0,
+            "demand": 3,
+            "closing": 15
+          },
+          {
+            "day": 2,
+            "date": "2027-02-22",
+            "receipts": 0,
+            "demand": 3,
+            "closing": 12
+          },
+          {
+            "day": 3,
+            "date": "2027-02-23",
+            "receipts": 0,
+            "demand": 3,
+            "closing": 9
+          },
+          {
+            "day": 4,
+            "date": "2027-02-24",
+            "receipts": 0,
+            "demand": 3,
+            "closing": 6
+          }
+        ],
+        "min_projected": 6,
+        "first_shortage_date": null,
+        "eligible_receipts": [],
+        "excluded_receipts": [],
+        "disposition": "REPLENISH_REVIEW",
+        "reason": "REORDER_POINT_MET",
+        "raw_gap": 6,
+        "rounded_candidate": 10,
+        "recommended_qty": 10
+      },
+      {
+        "sku": "SKU-07",
+        "warehouse": "WH-01",
+        "uom": "EA",
+        "source_ref": "STOCK-07",
+        "source_version": 1,
+        "planning_ref": "PLAN-07",
+        "planning_version": 2,
+        "available": 28,
+        "horizon_end": "2027-02-24",
+        "incoming": 0,
+        "position": 28,
+        "reorder_point": 24,
+        "target": 32,
+        "daily_projection": [
+          {
+            "day": 0,
+            "date": "2027-02-20",
+            "receipts": 0,
+            "demand": 0,
+            "closing": 28
+          },
+          {
+            "day": 1,
+            "date": "2027-02-21",
+            "receipts": 0,
+            "demand": 4,
+            "closing": 24
+          },
+          {
+            "day": 2,
+            "date": "2027-02-22",
+            "receipts": 0,
+            "demand": 4,
+            "closing": 20
+          },
+          {
+            "day": 3,
+            "date": "2027-02-23",
+            "receipts": 0,
+            "demand": 4,
+            "closing": 16
+          },
+          {
+            "day": 4,
+            "date": "2027-02-24",
+            "receipts": 0,
+            "demand": 4,
+            "closing": 12
+          }
+        ],
+        "min_projected": 12,
+        "first_shortage_date": null,
+        "eligible_receipts": [],
+        "excluded_receipts": [
+          {
+            "receipt_id": "REC-07",
+            "source_ref": "PO-LINE-07",
+            "version": 1,
+            "reason": "AFTER_HORIZON"
+          }
+        ],
+        "disposition": "NO_ACTION",
+        "reason": "ABOVE_REORDER_POINT",
+        "raw_gap": null,
+        "rounded_candidate": null,
+        "recommended_qty": null
+      },
+      {
+        "sku": "SKU-08",
+        "warehouse": "WH-01",
+        "uom": "EA",
+        "source_ref": "STOCK-08",
+        "source_version": 1,
+        "planning_ref": "PLAN-08",
+        "planning_version": 2,
+        "available": 15,
+        "horizon_end": "2027-02-24",
+        "incoming": 0,
+        "position": 15,
+        "reorder_point": 18,
+        "target": 22,
+        "daily_projection": [
+          {
+            "day": 0,
+            "date": "2027-02-20",
+            "receipts": 0,
+            "demand": 0,
+            "closing": 15
+          },
+          {
+            "day": 1,
+            "date": "2027-02-21",
+            "receipts": 0,
+            "demand": 2,
+            "closing": 13
+          },
+          {
+            "day": 2,
+            "date": "2027-02-22",
+            "receipts": 0,
+            "demand": 2,
+            "closing": 11
+          },
+          {
+            "day": 3,
+            "date": "2027-02-23",
+            "receipts": 0,
+            "demand": 2,
+            "closing": 9
+          },
+          {
+            "day": 4,
+            "date": "2027-02-24",
+            "receipts": 0,
+            "demand": 2,
+            "closing": 7
+          }
+        ],
+        "min_projected": 7,
+        "first_shortage_date": null,
+        "eligible_receipts": [],
+        "excluded_receipts": [
+          {
+            "receipt_id": "REC-08",
+            "source_ref": "PO-LINE-08",
+            "version": 1,
+            "reason": "UNCONFIRMED"
+          }
+        ],
+        "disposition": "REPLENISH_REVIEW",
+        "reason": "REORDER_POINT_MET",
+        "raw_gap": 7,
+        "rounded_candidate": 10,
+        "recommended_qty": 10
+      }
+    ],
+    "counts": {
+      "REPLENISH_REVIEW": 3,
+      "EXPEDITE_REVIEW": 1,
+      "CONSTRAINT_REVIEW": 1,
+      "DATA_REVIEW": 1,
+      "NO_ACTION": 2
+    },
+    "review_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  "model_api_called": false,
+  "purchase_order_created": false,
+  "inventory_adjusted": false,
+  "supplier_contacted": false,
+  "external_write_permitted": false
+}

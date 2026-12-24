@@ -1,0 +1,6 @@
+Threat,Impact,Control,Owner
+Prompt injection,Unauthorized tool call,Trusted tool policy and injection testing,Security
+Cross-tenant data leak,Privacy breach,Tenant-scoped authorization,Engineering
+Excessive agency,Financial loss,Approval and transaction limits,Operations
+Sensitive data logging,Data exposure,Redaction and retention,Privacy
+Model drift,Incorrect decisions,Evaluation and rollback,AI Governance

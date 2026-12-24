@@ -1,0 +1,9 @@
+{
+  "workflow": "47",
+  "name": "SaaS onboarding review",
+  "mode": "review_only",
+  "tenant": "acme",
+  "requires_human_approval": true,
+  "max_attempts": 3,
+  "event": "onboarding.review_completed"
+}
