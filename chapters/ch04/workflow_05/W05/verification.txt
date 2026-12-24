@@ -1,0 +1,13 @@
+PASS all 8 fixture cases: 4 review receipts, 4 rejected
+PASS missing body
+PASS null
+PASS array
+PASS unexpected field
+PASS missing ID
+PASS invalid customer
+PASS lowercase category
+PASS prototype category
+PASS numeric message
+PASS too long
+PASS length boundary and repeat preview (not durable deduplication)
+20 cases/checks; offline JavaScript verified; HTTP, auth and live n8n not executed.

@@ -1,0 +1,15 @@
+# Local learning only. Do not expose publicly.
+services:
+  n8n:
+    image: n8nio/n8n:${N8N_VERSION:?Set an approved stable n8n version}
+    ports:
+      - "127.0.0.1:5678:5678"
+    environment:
+      TZ: Asia/Kolkata
+      GENERIC_TIMEZONE: Asia/Kolkata
+      N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS: "true"
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY:?Generate a unique key}
+    volumes:
+      - n8n_lab_data:/home/node/.n8n
+volumes:
+  n8n_lab_data:

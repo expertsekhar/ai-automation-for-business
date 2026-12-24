@@ -1,0 +1,22 @@
+PASS baseline: 2 pages, 8 source rows, 1 duplicate, 7 identities; 1 create, 1 update, 1 no change, 4 review
+PASS source incomplete
+PASS target incomplete
+PASS no pages
+PASS bad cursor
+PASS duplicate cursor
+PASS broken next
+PASS cycle
+PASS mixed snapshot
+PASS unreferenced page
+PASS invalid name
+PASS invalid revision
+PASS invalid email
+PASS conflicting source
+PASS duplicate target
+PASS invalid target
+PASS cursor chain independent of array order
+PASS certified empty snapshot
+PASS lab normalization
+PASS hypothetical accepted changes yield no new creates/updates
+PASS deterministic replay preview
+21 scenarios passed; live n8n runtime and real CRM not exercised.

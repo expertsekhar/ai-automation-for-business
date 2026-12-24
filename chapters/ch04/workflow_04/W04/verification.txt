@@ -1,0 +1,20 @@
+PASS baseline: 8 rows; 5 in window; 1 duplicate; 2 outside; INR 3550.00
+PASS incomplete
+PASS unset flag
+PASS noncanonical timestamp
+PASS reversed
+PASS invalid calendar date
+PASS bad array
+PASS currency mismatch
+PASS string amount
+PASS zero amount
+PASS oversized amount
+PASS unknown region
+PASS unknown status
+PASS non-string status
+PASS non-string region
+PASS bad ID
+PASS ID conflict
+PASS invalid outside
+PASS 4 additional checks: certified empty, stable key, zero and multiple snapshots
+22 scenarios total; graph and baseline assertions pass; live n8n scheduler not executed.

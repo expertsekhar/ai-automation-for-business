@@ -1,0 +1,161 @@
+{
+  "total": 14,
+  "proposals": 5,
+  "queues": {
+    "SALES": 2,
+    "FINANCE": 1,
+    "SERVICE": 1,
+    "PROCUREMENT": 1,
+    "REVIEW": 8,
+    "DUPLICATE": 1
+  },
+  "sla": {
+    "OVERDUE": 2,
+    "DUE_SOON": 3,
+    "ON_TIME": 6,
+    "NOT_EVALUATED": 3
+  },
+  "decisions": [
+    {
+      "id": "M001",
+      "thread": "T001",
+      "priority": "NORMAL",
+      "due_at": "2027-01-15T12:00:00.000Z",
+      "sla": "OVERDUE",
+      "route": "SALES",
+      "reason": "model_proposal",
+      "score": 0.971
+    },
+    {
+      "id": "M002",
+      "thread": "T002",
+      "priority": "NORMAL",
+      "due_at": "2027-01-15T14:30:00.000Z",
+      "sla": "ON_TIME",
+      "route": "FINANCE",
+      "reason": "model_proposal",
+      "score": 0.995
+    },
+    {
+      "id": "M003",
+      "thread": "T003",
+      "priority": "URGENT",
+      "due_at": "2027-01-15T12:15:00.000Z",
+      "sla": "DUE_SOON",
+      "route": "SERVICE",
+      "reason": "model_proposal",
+      "score": 0.996
+    },
+    {
+      "id": "M004",
+      "thread": "T004",
+      "priority": "NORMAL",
+      "due_at": "2027-01-15T13:00:00.000Z",
+      "sla": "ON_TIME",
+      "route": "PROCUREMENT",
+      "reason": "model_proposal",
+      "score": 0.999
+    },
+    {
+      "id": "M005",
+      "thread": "T005",
+      "priority": "NORMAL",
+      "due_at": "2027-01-15T14:00:00.000Z",
+      "sla": "ON_TIME",
+      "route": "REVIEW",
+      "reason": "weak_or_close_score",
+      "score": 0.484
+    },
+    {
+      "id": "M006",
+      "thread": "T006",
+      "priority": "NORMAL",
+      "due_at": "2027-01-15T15:00:00.000Z",
+      "sla": "ON_TIME",
+      "route": "REVIEW",
+      "reason": "insufficient_evidence",
+      "score": null
+    },
+    {
+      "id": "M007",
+      "thread": "T007",
+      "priority": "URGENT",
+      "due_at": "2027-01-15T11:30:00.000Z",
+      "sla": "OVERDUE",
+      "route": "REVIEW",
+      "reason": "risk_signal",
+      "score": null
+    },
+    {
+      "id": "M008",
+      "thread": "T008",
+      "priority": "NORMAL",
+      "due_at": "2027-01-15T15:40:00.000Z",
+      "sla": "ON_TIME",
+      "route": "REVIEW",
+      "reason": "invalid_text",
+      "score": null
+    },
+    {
+      "id": "M002",
+      "thread": "T002",
+      "priority": "NORMAL",
+      "due_at": null,
+      "sla": "NOT_EVALUATED",
+      "route": "DUPLICATE",
+      "reason": "duplicate_event",
+      "score": null
+    },
+    {
+      "id": "M009",
+      "thread": "T009",
+      "priority": "NORMAL",
+      "due_at": null,
+      "sla": "NOT_EVALUATED",
+      "route": "REVIEW",
+      "reason": "invalid_time",
+      "score": null
+    },
+    {
+      "id": "M010",
+      "thread": "T001",
+      "priority": "URGENT",
+      "due_at": "2027-01-15T12:30:00.000Z",
+      "sla": "DUE_SOON",
+      "route": "SALES",
+      "reason": "model_proposal",
+      "score": 0.996
+    },
+    {
+      "id": "M011",
+      "thread": "T011",
+      "priority": "NORMAL",
+      "due_at": "2027-01-15T15:25:00.000Z",
+      "sla": "ON_TIME",
+      "route": "REVIEW",
+      "reason": "weak_or_close_score",
+      "score": 0.462
+    },
+    {
+      "id": "M012",
+      "thread": "T012",
+      "priority": null,
+      "due_at": null,
+      "sla": "NOT_EVALUATED",
+      "route": "REVIEW",
+      "reason": "invalid_priority",
+      "score": null
+    },
+    {
+      "id": "M003",
+      "thread": "T003",
+      "priority": "URGENT",
+      "due_at": "2027-01-15T12:15:00.000Z",
+      "sla": "DUE_SOON",
+      "route": "REVIEW",
+      "reason": "id_conflict",
+      "score": null
+    }
+  ]
+}
+PASS: 14 fixture rows; 14 additional edge cases; separate duplicate/conflict sequence, summary, graph and privacy-output assertions.

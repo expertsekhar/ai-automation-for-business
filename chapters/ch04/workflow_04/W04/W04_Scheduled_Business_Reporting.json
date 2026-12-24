@@ -1,0 +1,127 @@
+{
+  "name": "W04 - Scheduled Business Reporting (Sandbox)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "516b5352-33ea-5a38-b870-efbefe454e69",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 8 * * *"
+            }
+          ]
+        }
+      },
+      "id": "82ffbd6d-4fd2-5abb-88b8-020bbabcf1cc",
+      "name": "Daily 08-00 IST",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const snapshot = {\n  \"source_complete\": true,\n  \"start_utc\": \"2027-01-13T18:30:00.000Z\",\n  \"end_utc\": \"2027-01-14T18:30:00.000Z\",\n  \"orders\": [\n    {\n      \"order_id\": \"O-001\",\n      \"created_at\": \"2027-01-13T18:30:00.000Z\",\n      \"status\": \"CONFIRMED\",\n      \"region\": \"EAST\",\n      \"amount_minor\": 120000,\n      \"currency\": \"INR\"\n    },\n    {\n      \"order_id\": \"O-002\",\n      \"created_at\": \"2027-01-14T05:00:00.000Z\",\n      \"status\": \"CONFIRMED\",\n      \"region\": \"WEST\",\n      \"amount_minor\": 85000,\n      \"currency\": \"INR\"\n    },\n    {\n      \"order_id\": \"O-003\",\n      \"created_at\": \"2027-01-14T06:00:00.000Z\",\n      \"status\": \"CONFIRMED\",\n      \"region\": \"EAST\",\n      \"amount_minor\": 150000,\n      \"currency\": \"INR\"\n    },\n    {\n      \"order_id\": \"O-004\",\n      \"created_at\": \"2027-01-14T08:00:00.000Z\",\n      \"status\": \"PENDING\",\n      \"region\": \"WEST\",\n      \"amount_minor\": 90000,\n      \"currency\": \"INR\"\n    },\n    {\n      \"order_id\": \"O-005\",\n      \"created_at\": \"2027-01-14T09:00:00.000Z\",\n      \"status\": \"CANCELLED\",\n      \"region\": \"EAST\",\n      \"amount_minor\": 40000,\n      \"currency\": \"INR\"\n    },\n    {\n      \"order_id\": \"O-002\",\n      \"created_at\": \"2027-01-14T05:00:00.000Z\",\n      \"status\": \"CONFIRMED\",\n      \"region\": \"WEST\",\n      \"amount_minor\": 85000,\n      \"currency\": \"INR\"\n    },\n    {\n      \"order_id\": \"O-006\",\n      \"created_at\": \"2027-01-13T18:29:59.999Z\",\n      \"status\": \"CONFIRMED\",\n      \"region\": \"EAST\",\n      \"amount_minor\": 60000,\n      \"currency\": \"INR\"\n    },\n    {\n      \"order_id\": \"O-007\",\n      \"created_at\": \"2027-01-14T18:30:00.000Z\",\n      \"status\": \"CONFIRMED\",\n      \"region\": \"WEST\",\n      \"amount_minor\": 20000,\n      \"currency\": \"INR\"\n    }\n  ]\n};\nreturn [{json:snapshot}];"
+      },
+      "id": "5848548e-c9fb-5e6b-9f03-2ad3171e76c1",
+      "name": "Seed Fixed Snapshot",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        280,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// All-items mode: a single, completeness-certified fixture snapshot.\nconst input=$input.all();\nconst fail=(reason)=>[{json:{status:'HOLD',reason,send_permitted:false}}];\nif(input.length!==1)return fail('expected_one_snapshot');\nconst s=input[0].json;\nconst iso=x=>typeof x==='string' &&\n    /^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d\\.\\d{3}Z$/.test(x) &&\n    Number.isFinite(Date.parse(x)) &&\n    new Date(x).toISOString()===x;\nif(!s || s.source_complete!==true)return fail('source_incomplete');\nif(!iso(s.start_utc)||!iso(s.end_utc)||\n    Date.parse(s.end_utc)-Date.parse(s.start_utc)!==86400000)\n    return fail('invalid_window');\nif(!Array.isArray(s.orders)||s.orders.length>10000)\n    return fail('invalid_collection');\nconst begin=Date.parse(s.start_utc),end=Date.parse(s.end_utc);\nconst seen=new Map();\nconst counts={CONFIRMED:0,PENDING:0,CANCELLED:0};\nconst regions={EAST:{confirmed_count:0,confirmed_minor:0},\n               WEST:{confirmed_count:0,confirmed_minor:0}};\nlet duplicates=0, outside=0, total=0;\nfor(const r of s.orders){\n    if(!r || typeof r!=='object' ||\n        typeof r.order_id!=='string'||!/^O-\\d{3,8}$/.test(r.order_id)||\n        !iso(r.created_at)||typeof r.status!=='string'||\n        !Object.hasOwn(counts,r.status)||typeof r.region!=='string'||\n        !Object.hasOwn(regions,r.region)||r.currency!=='INR'||\n        !Number.isSafeInteger(r.amount_minor)||\n        r.amount_minor<=0||r.amount_minor>1000000000)\n        return fail('invalid_order');\n    // Compare the canonical fields rather than raw key order.\n    const signature=JSON.stringify([r.created_at,r.status,r.region,\n                                   r.amount_minor,r.currency]);\n    if(seen.has(r.order_id)){\n        if(seen.get(r.order_id)!==signature)return fail('identity_conflict');\n        duplicates++;continue;\n    }\n    seen.set(r.order_id,signature);\n    const t=Date.parse(r.created_at);\n    if(t<begin||t>=end){outside++;continue;}\n    counts[r.status]++;\n    if(r.status==='CONFIRMED'){\n        total+=r.amount_minor;\n        regions[r.region].confirmed_count++;\n        regions[r.region].confirmed_minor+=r.amount_minor;\n    }\n}\nreturn [{json:{\n    status:'READY_FOR_REVIEW',report_key:'daily-orders:v1:'+s.start_utc+':'+s.end_utc,\n    start_utc:s.start_utc,end_utc:s.end_utc,currency:'INR',\n    input_rows:s.orders.length,duplicates,outside_window:outside,\n    in_window:counts.CONFIRMED+counts.PENDING+counts.CANCELLED,\n    counts,confirmed_minor:total,regions,send_permitted:false\n}}];\n"
+      },
+      "id": "252e47be-967e-5752-9941-36169be5e8f0",
+      "name": "Validate and Aggregate",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        560,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Deterministic summary, not AI inference. Never sends a message.\nconst r=$input.all()[0].json;\nif(r.status!=='READY_FOR_REVIEW')return [{json:r}];\nconst money=n=>'INR '+(n/100).toFixed(2);\nreturn [{json:{...r,draft_text:[\n    'Daily order snapshot (draft for review)',\n    'UTC window: '+r.start_utc+' to '+r.end_utc+' (end excluded)',\n    'Confirmed: '+r.counts.CONFIRMED+'; value '+money(r.confirmed_minor),\n    'Pending: '+r.counts.PENDING+'; cancelled: '+r.counts.CANCELLED,\n    'Duplicates: '+r.duplicates+'; unique outside window: '+r.outside_window,\n    'No delivery performed.'\n].join('\\n')}}];\n"
+      },
+      "id": "bf5a61b2-629c-5d0f-8873-5a6ee1bff2e8",
+      "name": "Create Review Draft",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        840,
+        100
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Seed Fixed Snapshot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Daily 08-00 IST": {
+      "main": [
+        [
+          {
+            "node": "Seed Fixed Snapshot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Seed Fixed Snapshot": {
+      "main": [
+        [
+          {
+            "node": "Validate and Aggregate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate and Aggregate": {
+      "main": [
+        [
+          {
+            "node": "Create Review Draft",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Kolkata"
+  },
+  "active": false,
+  "pinData": {}
+}

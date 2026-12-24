@@ -1,0 +1,52 @@
+PASS fixture 1: DRAFT_REVIEW / human_source_verification_required
+PASS fixture 2: DRAFT_REVIEW / human_source_verification_required
+PASS fixture 3: DRAFT_REVIEW / human_source_verification_required
+PASS fixture 4: REVIEW / fallback_no_match
+PASS fixture 5: REVIEW / provider_refusal
+PASS fixture 6: REVIEW / schema_keys
+PASS fixture 7: REVIEW / invalid_reference
+PASS fixture 8: REVIEW / invalid_amount
+PASS fixture 9: REVIEW / total_limit
+PASS fixture 10: REVIEW / provider_auth
+PASS fixture 11: REVIEW / invalid_input
+PASS fixture 12: DUPLICATE / batch_replay
+PASS fixture 13: REVIEW / identity_conflict
+PASS fixture 14: REVIEW / identity_conflict
+PASS fixture 15: DRAFT_REVIEW / human_source_verification_required
+PASS contract edge: schema_keys
+PASS contract edge: schema_keys
+PASS contract edge: schema_keys
+PASS contract edge: invalid_reference
+PASS contract edge: invalid_reference
+PASS contract edge: invalid_reference
+PASS contract edge: invalid_amount
+PASS contract edge: invalid_amount
+PASS contract edge: invalid_amount
+PASS contract edge: invalid_amount
+PASS contract edge: invalid_amount
+PASS contract edge: total_limit
+PASS contract edge: human_source_verification_required
+PASS pipeline edge: invalid_input
+PASS pipeline edge: invalid_input
+PASS pipeline edge: provider_unavailable
+PASS pipeline edge: fallback_no_match
+PASS pipeline edge: fallback_no_match
+PASS pipeline edge: identity_conflict
+PASS graph, totals and sanitized output
+{
+  "input_rows": 15,
+  "counts": {
+    "DRAFT_REVIEW": 4,
+    "REVIEW": 10,
+    "DUPLICATE": 1
+  },
+  "providers": {
+    "mock": 8,
+    "template": 3,
+    "none": 4
+  },
+  "simulated_provider_attempts": 15,
+  "external_requests": 0,
+  "external_writes": 0
+}
+All 15 fixtures + 19 edge checks passed; no live n8n engine or AI provider tested.

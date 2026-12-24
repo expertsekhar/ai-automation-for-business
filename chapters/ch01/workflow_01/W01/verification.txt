@@ -1,0 +1,86 @@
+{
+  "total": 9,
+  "counts": {
+    "ROUTE": 3,
+    "REVIEW": 5,
+    "DUPLICATE": 1
+  },
+  "decisions": [
+    {
+      "id": "E001",
+      "route": "SALES",
+      "reason": "single_rule_match",
+      "priority": "NORMAL"
+    },
+    {
+      "id": "E002",
+      "route": "BILLING",
+      "reason": "single_rule_match",
+      "priority": "NORMAL"
+    },
+    {
+      "id": "E003",
+      "route": "SUPPORT",
+      "reason": "single_rule_match",
+      "priority": "NORMAL"
+    },
+    {
+      "id": "E004",
+      "route": "REVIEW",
+      "reason": "ambiguous",
+      "priority": "NORMAL"
+    },
+    {
+      "id": "E005",
+      "route": "REVIEW",
+      "reason": "no_match",
+      "priority": "NORMAL"
+    },
+    {
+      "id": "E006",
+      "route": "REVIEW",
+      "reason": "risk_signal",
+      "priority": "HIGH"
+    },
+    {
+      "id": "E007",
+      "route": "REVIEW",
+      "reason": "invalid_input",
+      "priority": "NORMAL"
+    },
+    {
+      "id": "E002",
+      "route": "DUPLICATE",
+      "reason": "duplicate_in_batch",
+      "priority": "NORMAL"
+    },
+    {
+      "id": "E008",
+      "route": "REVIEW",
+      "reason": "risk_signal",
+      "priority": "HIGH"
+    }
+  ]
+}
+PASS: 9 fixture decisions; 10 additional edge cases; summary, guard and graph checks.
+test_extra_field (test_ai_shadow.TestShadow.test_extra_field) ... ok
+test_incomplete (test_ai_shadow.TestShadow.test_incomplete) ... ok
+test_invalid_category (test_ai_shadow.TestShadow.test_invalid_category) ... ok
+test_long (test_ai_shadow.TestShadow.test_long) ... ok
+test_malformed (test_ai_shadow.TestShadow.test_malformed) ... ok
+test_multiple_outputs (test_ai_shadow.TestShadow.test_multiple_outputs) ... ok
+test_refusal (test_ai_shadow.TestShadow.test_refusal) ... ok
+test_request (test_ai_shadow.TestShadow.test_request) ... ok
+test_valid (test_ai_shadow.TestShadow.test_valid) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.001s
+
+OK
+{
+  "id": "E005",
+  "mode": "offline_fixture",
+  "candidate": "SALES",
+  "status": "proposal_only",
+  "final_route": "REVIEW"
+}

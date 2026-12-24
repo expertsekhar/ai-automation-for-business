@@ -1,0 +1,23 @@
+PASS baseline: 3 accounts, 3 issued invoices INR 4500.00, 2 open tickets
+PASS incomplete accounts
+PASS incomplete invoices
+PASS incomplete tickets
+PASS invalid period
+PASS invalid cutoff
+PASS invalid array
+PASS invalid segment
+PASS duplicate account
+PASS foreign invoice
+PASS foreign ticket
+PASS invalid date
+PASS wrong currency
+PASS fractional minor
+PASS negative minor
+PASS invoice conflict
+PASS ticket conflict
+PASS invalid ticket status
+PASS zero facts preserve accounts
+PASS certified empty sources
+PASS order-independent fact ingestion
+PASS deterministic replay
+22 scenarios passed; live n8n runtime and third-party connectors not exercised.

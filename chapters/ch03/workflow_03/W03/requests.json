@@ -1,0 +1,62 @@
+[
+  {
+    "event_id": "E001",
+    "text": "Please request PR-001: four PAPER-A4 packs at INR 125.00 each."
+  },
+  {
+    "event_id": "E002",
+    "text": "Request PR-002, two NOTE-A5 books at INR 80.00 each."
+  },
+  {
+    "event_id": "E003",
+    "text": "REQ=PR-003; SKU=PEN-BLUE; QTY=10; UNIT_MINOR=1500; CURRENCY=INR"
+  },
+  {
+    "event_id": "E004",
+    "text": "Please buy stationery; quantities to follow."
+  },
+  {
+    "event_id": "E005",
+    "text": "Request PR-005, quantity two."
+  },
+  {
+    "event_id": "E006",
+    "text": "Request PR-006, item NOTE-A5."
+  },
+  {
+    "event_id": "E007",
+    "text": "PR-007: unknown catalogue item, 1 unit."
+  },
+  {
+    "event_id": "E008",
+    "text": "PR-008: anomalous quantity."
+  },
+  {
+    "event_id": "E009",
+    "text": "PR-009: purchase many items at large value."
+  },
+  {
+    "event_id": "E010",
+    "text": "PR-010: request denied by provider."
+  },
+  {
+    "event_id": "E011",
+    "text": ""
+  },
+  {
+    "event_id": "E001",
+    "text": "Please request PR-001: four PAPER-A4 packs at INR 125.00 each."
+  },
+  {
+    "event_id": "E012",
+    "text": "PR-012: two packs."
+  },
+  {
+    "event_id": "E012",
+    "text": "PR-012: three packs."
+  },
+  {
+    "event_id": "E013",
+    "text": "REQ=PR-013; SKU=NOTE-A5; QTY=3; UNIT_MINOR=5000; CURRENCY=USD"
+  }
+]

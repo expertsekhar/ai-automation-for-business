@@ -1,0 +1,120 @@
+{
+  "source_complete": true,
+  "target_complete": true,
+  "pages": [
+    {
+      "cursor": null,
+      "next_cursor": "p2",
+      "snapshot_id": "SNAP-001",
+      "records": [
+        {
+          "contact_id": "C-001",
+          "revision": 2,
+          "name": "Asha Demo",
+          "email": "asha@example.test",
+          "active": true
+        },
+        {
+          "contact_id": "C-002",
+          "revision": 1,
+          "name": "Bimal Demo",
+          "email": "bimal@example.test",
+          "active": true
+        },
+        {
+          "contact_id": "C-003",
+          "revision": 1,
+          "name": "Cara Demo",
+          "email": "cara@example.test",
+          "active": true
+        },
+        {
+          "contact_id": "C-004",
+          "revision": 2,
+          "name": "Dev Demo",
+          "email": "dev@example.test",
+          "active": true
+        }
+      ]
+    },
+    {
+      "cursor": "p2",
+      "next_cursor": null,
+      "snapshot_id": "SNAP-001",
+      "records": [
+        {
+          "contact_id": "C-005",
+          "revision": 3,
+          "name": "Esha Demo",
+          "email": "esha@example.test",
+          "active": false
+        },
+        {
+          "contact_id": "C-006",
+          "revision": 1,
+          "name": "Farah New",
+          "email": "farah@example.test",
+          "active": true
+        },
+        {
+          "contact_id": "C-007",
+          "revision": 1,
+          "name": "Gopal Demo",
+          "email": "shared@example.test",
+          "active": true
+        },
+        {
+          "contact_id": "C-002",
+          "revision": 1,
+          "name": "Bimal Demo",
+          "email": "bimal@example.test",
+          "active": true
+        }
+      ]
+    }
+  ],
+  "target": [
+    {
+      "contact_id": "C-001",
+      "revision": 1,
+      "name": "Asha Old",
+      "email": "asha@example.test",
+      "active": true
+    },
+    {
+      "contact_id": "C-003",
+      "revision": 1,
+      "name": "Cara Demo",
+      "email": "cara@example.test",
+      "active": true
+    },
+    {
+      "contact_id": "C-004",
+      "revision": 3,
+      "name": "Dev New",
+      "email": "dev@example.test",
+      "active": true
+    },
+    {
+      "contact_id": "C-005",
+      "revision": 2,
+      "name": "Esha Demo",
+      "email": "esha@example.test",
+      "active": true
+    },
+    {
+      "contact_id": "C-006",
+      "revision": 1,
+      "name": "Farah Old",
+      "email": "farah@example.test",
+      "active": true
+    },
+    {
+      "contact_id": "C-008",
+      "revision": 1,
+      "name": "Hari Demo",
+      "email": "shared@example.test",
+      "active": true
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "name": "W05 - Webhook Customer Enquiry (Sandbox)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "w05-enquiry-lab",
+        "authentication": "headerAuth",
+        "responseMode": "lastNode",
+        "responseData": "firstEntryJson",
+        "options": {}
+      },
+      "id": "ff9a69dc-fa81-5795-8816-5874d669964c",
+      "name": "Authenticated Enquiry",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "0e5765c0-97f9-5683-bb66-1447824a0732"
+    },
+    {
+      "parameters": {
+        "jsCode": "// This node receives n8n webhook envelopes. Never echo raw input or headers.\n// Header authentication is an upstream Webhook node responsibility.\nconst routes={SALES:'SALES_REVIEW',SUPPORT:'SUPPORT_REVIEW',\n              BILLING:'BILLING_REVIEW',OTHER:'GENERAL_REVIEW'};\nreturn $input.all().map(({json:envelope})=>{\n    const body=envelope&&envelope.body;\n    const reject=reason=>({json:{status:'REJECTED',reason,\n                                  ticket_created:false}});\n    if(!body||typeof body!=='object'||Array.isArray(body))\n        return reject('invalid_body');\n    const allowed=['category','customer_ref','enquiry_id','message'];\n    if(JSON.stringify(Object.keys(body).sort())!==JSON.stringify(allowed))\n        return reject('unexpected_or_missing_fields');\n    if(typeof body.enquiry_id!=='string'||\n        !/^E-[A-Z0-9]{3,20}$/.test(body.enquiry_id)||\n        typeof body.customer_ref!=='string'||\n        !/^C-[A-Z0-9]{3,20}$/.test(body.customer_ref))\n        return reject('invalid_identifier');\n    if(typeof body.category!=='string'||!Object.hasOwn(routes,body.category))\n        return reject('invalid_category');\n    if(typeof body.message!=='string'||body.message.trim().length===0||\n        body.message.length>2000)\n        return reject('invalid_message');\n    return {json:{status:'RECEIVED_FOR_REVIEW',\n        enquiry_id:body.enquiry_id,proposed_queue:routes[body.category],\n        ticket_created:false}};\n});\n"
+      },
+      "id": "6348c78f-7b0e-5a33-bb69-d22bf7d866a0",
+      "name": "Validate and Route",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        280,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Authenticated Enquiry": {
+      "main": [
+        [
+          {
+            "node": "Validate and Route",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "pinData": {}
+}

@@ -1,0 +1,95 @@
+{
+  "name": "W07 - Multi-Source Data Consolidation (Sandbox)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "72c46e6f-7a87-596d-a49c-ece85f1b766a",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{json:{\n  \"period\": \"2027-01\",\n  \"as_of\": \"2027-01-31\",\n  \"complete\": {\n    \"accounts\": true,\n    \"invoices\": true,\n    \"tickets\": true\n  },\n  \"accounts\": [\n    {\n      \"account_id\": \"A-001\",\n      \"segment\": \"SMB\"\n    },\n    {\n      \"account_id\": \"A-002\",\n      \"segment\": \"ENTERPRISE\"\n    },\n    {\n      \"account_id\": \"A-003\",\n      \"segment\": \"SMB\"\n    }\n  ],\n  \"invoices\": [\n    {\n      \"invoice_id\": \"I-001\",\n      \"account_id\": \"A-001\",\n      \"issued_date\": \"2027-01-01\",\n      \"amount_minor\": 100000,\n      \"currency\": \"INR\",\n      \"status\": \"ISSUED\"\n    },\n    {\n      \"invoice_id\": \"I-002\",\n      \"account_id\": \"A-001\",\n      \"issued_date\": \"2027-01-11\",\n      \"amount_minor\": 200000,\n      \"currency\": \"INR\",\n      \"status\": \"ISSUED\"\n    },\n    {\n      \"invoice_id\": \"I-003\",\n      \"account_id\": \"A-002\",\n      \"issued_date\": \"2027-01-15\",\n      \"amount_minor\": 150000,\n      \"currency\": \"INR\",\n      \"status\": \"ISSUED\"\n    },\n    {\n      \"invoice_id\": \"I-004\",\n      \"account_id\": \"A-002\",\n      \"issued_date\": \"2027-01-16\",\n      \"amount_minor\": 90000,\n      \"currency\": \"INR\",\n      \"status\": \"VOID\"\n    },\n    {\n      \"invoice_id\": \"I-005\",\n      \"account_id\": \"A-001\",\n      \"issued_date\": \"2027-02-01\",\n      \"amount_minor\": 50000,\n      \"currency\": \"INR\",\n      \"status\": \"ISSUED\"\n    },\n    {\n      \"invoice_id\": \"I-002\",\n      \"account_id\": \"A-001\",\n      \"issued_date\": \"2027-01-11\",\n      \"amount_minor\": 200000,\n      \"currency\": \"INR\",\n      \"status\": \"ISSUED\"\n    }\n  ],\n  \"tickets\": [\n    {\n      \"ticket_id\": \"T-001\",\n      \"account_id\": \"A-001\",\n      \"status\": \"OPEN\"\n    },\n    {\n      \"ticket_id\": \"T-002\",\n      \"account_id\": \"A-001\",\n      \"status\": \"OPEN\"\n    },\n    {\n      \"ticket_id\": \"T-003\",\n      \"account_id\": \"A-001\",\n      \"status\": \"CLOSED\"\n    },\n    {\n      \"ticket_id\": \"T-004\",\n      \"account_id\": \"A-002\",\n      \"status\": \"CLOSED\"\n    },\n    {\n      \"ticket_id\": \"T-001\",\n      \"account_id\": \"A-001\",\n      \"status\": \"OPEN\"\n    }\n  ]\n}}];"
+      },
+      "id": "d4e471e6-a00d-583b-8bf5-4ec9f19ba6fd",
+      "name": "Seed Synthetic Snapshot",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Validate a complete set of synthetic snapshots; pre-aggregate each fact set.\nconst input=$input.all();\nconst hold=reason=>[{json:{status:'HOLD',reason,delivery_permitted:false}}];\nif(input.length!==1)return hold('expected_one_snapshot');\nconst x=input[0].json;\nif(!x||!x.complete||['accounts','invoices','tickets'].some(k=>x.complete[k]!==true))\n  return hold('incomplete_snapshot');\nconst date=v=>typeof v==='string'&&/^\\d{4}-\\d{2}-\\d{2}$/.test(v)&&\n  Number.isFinite(Date.parse(v+'T00:00:00.000Z'))&&\n  new Date(v+'T00:00:00.000Z').toISOString().slice(0,10)===v;\nif(typeof x.period!=='string'||!/^\\d{4}-\\d{2}$/.test(x.period)||\n   !date(x.period+'-01')||!date(x.as_of)||x.as_of.slice(0,7)!==x.period||\n   new Date(Date.parse(x.as_of+'T00:00:00.000Z')+86400000).getUTCDate()!==1)\n  return hold('invalid_period_or_cutoff');\nif(['accounts','invoices','tickets'].some(k=>!Array.isArray(x[k])||x[k].length>10000))\n  return hold('invalid_collection');\nconst id=(v,prefix)=>typeof v==='string'&&new RegExp('^'+prefix+'-\\\\d{3,8}$').test(v);\nconst accounts=new Map(),rows=new Map(),invoiceKeys=new Map(),ticketKeys=new Map();\nfor(const a of x.accounts){\n  if(!a||!id(a.account_id,'A')||!['SMB','ENTERPRISE'].includes(a.segment))\n    return hold('invalid_account');\n  if(accounts.has(a.account_id))return hold('duplicate_account');\n  accounts.set(a.account_id,a.segment);\n  rows.set(a.account_id,{account_id:a.account_id,segment:a.segment,issued_count:0,issued_minor:0,open_tickets:0});\n}\nlet invoice_duplicates=0,ticket_duplicates=0,outside_period=0,void_in_period=0;\nfor(const r of x.invoices){\n  if(!r||!id(r.invoice_id,'I')||!id(r.account_id,'A')||!date(r.issued_date)||\n     !Number.isSafeInteger(r.amount_minor)||r.amount_minor<=0||r.amount_minor>1000000000||\n     r.currency!=='INR'||!['ISSUED','VOID'].includes(r.status))\n    return hold('invalid_invoice');\n  if(!accounts.has(r.account_id))return hold('orphan_invoice');\n  const sig=JSON.stringify([r.account_id,r.issued_date,r.amount_minor,r.currency,r.status]);\n  if(invoiceKeys.has(r.invoice_id)){\n    if(invoiceKeys.get(r.invoice_id)!==sig)return hold('invoice_identity_conflict');\n    invoice_duplicates++;continue;\n  }\n  invoiceKeys.set(r.invoice_id,sig);\n  if(r.issued_date.slice(0,7)!==x.period){outside_period++;continue;}\n  if(r.status==='VOID'){void_in_period++;continue;}\n  const out=rows.get(r.account_id);\n  out.issued_count++;out.issued_minor+=r.amount_minor;\n}\nfor(const t of x.tickets){\n  if(!t||!id(t.ticket_id,'T')||!id(t.account_id,'A')||!['OPEN','CLOSED'].includes(t.status))\n    return hold('invalid_ticket');\n  if(!accounts.has(t.account_id))return hold('orphan_ticket');\n  const sig=JSON.stringify([t.account_id,t.status]);\n  if(ticketKeys.has(t.ticket_id)){\n    if(ticketKeys.get(t.ticket_id)!==sig)return hold('ticket_identity_conflict');\n    ticket_duplicates++;continue;\n  }\n  ticketKeys.set(t.ticket_id,sig);\n  if(t.status==='OPEN')rows.get(t.account_id).open_tickets++;\n}\nconst out=[...rows.values()];\nconst totals=out.reduce((a,r)=>({issued_count:a.issued_count+r.issued_count,\n  issued_minor:a.issued_minor+r.issued_minor,open_tickets:a.open_tickets+r.open_tickets}),\n  {issued_count:0,issued_minor:0,open_tickets:0});\nreturn [{json:{status:'READY_FOR_REVIEW',period:x.period,as_of:x.as_of,currency:'INR',\n  input_counts:{accounts:x.accounts.length,invoices:x.invoices.length,tickets:x.tickets.length},\n  diagnostics:{invoice_duplicates,ticket_duplicates,outside_period,void_in_period},\n  totals,rows:out,delivery_permitted:false}}];\n"
+      },
+      "id": "baf8c420-08c6-5cfb-909e-b2f9b9aa0a87",
+      "name": "Consolidate by Account",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const r=$input.all()[0].json;\nif(r.status!=='READY_FOR_REVIEW')return [{json:r}];\nreturn [{json:{...r,draft_text:[\n 'Monthly customer operations snapshot (draft)',\n 'Period: '+r.period+'; ticket backlog as of '+r.as_of,\n 'Accounts: '+r.rows.length+'; issued invoices: '+r.totals.issued_count,\n 'Issued invoice value: INR '+(r.totals.issued_minor/100).toFixed(2),\n 'Open tickets: '+r.totals.open_tickets,\n 'No delivery performed.'\n].join('\\n')}}];\n"
+      },
+      "id": "8a73c809-fa74-521b-8a76-c9f6db5160fd",
+      "name": "Create Review Draft",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        780,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Seed Synthetic Snapshot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Seed Synthetic Snapshot": {
+      "main": [
+        [
+          {
+            "node": "Consolidate by Account",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Consolidate by Account": {
+      "main": [
+        [
+          {
+            "node": "Create Review Draft",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "pinData": {}
+}

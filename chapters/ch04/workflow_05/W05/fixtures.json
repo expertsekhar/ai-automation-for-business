@@ -1,0 +1,51 @@
+[
+  {
+    "enquiry_id": "E-001",
+    "customer_ref": "C-100",
+    "category": "SALES",
+    "message": "Request a demo."
+  },
+  {
+    "enquiry_id": "E-002",
+    "customer_ref": "C-200",
+    "category": "SUPPORT",
+    "message": "Product login issue."
+  },
+  {
+    "enquiry_id": "E-003",
+    "customer_ref": "C-300",
+    "category": "BILLING",
+    "message": "Question about an invoice."
+  },
+  {
+    "enquiry_id": "E-004",
+    "customer_ref": "C-400",
+    "category": "OTHER",
+    "message": "General information."
+  },
+  {
+    "enquiry_id": "E-005",
+    "customer_ref": "C-500",
+    "category": "INVALID",
+    "message": "Hello."
+  },
+  {
+    "enquiry_id": "E-006",
+    "customer_ref": "C-600",
+    "category": "SUPPORT",
+    "message": "   "
+  },
+  {
+    "enquiry_id": "bad",
+    "customer_ref": "C-700",
+    "category": "SALES",
+    "message": "Hello."
+  },
+  {
+    "enquiry_id": "E-008",
+    "customer_ref": "C-800",
+    "category": "SALES",
+    "message": "Hello.",
+    "role": "admin"
+  }
+]

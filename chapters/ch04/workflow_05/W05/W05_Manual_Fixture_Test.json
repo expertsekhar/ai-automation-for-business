@@ -1,0 +1,71 @@
+{
+  "name": "W05 - Manual Fixture Test",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "2460028a-d1ef-5966-96ed-de0d3c487a79",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const bodies=[\n  {\n    \"enquiry_id\": \"E-001\",\n    \"customer_ref\": \"C-100\",\n    \"category\": \"SALES\",\n    \"message\": \"Request a demo.\"\n  },\n  {\n    \"enquiry_id\": \"E-002\",\n    \"customer_ref\": \"C-200\",\n    \"category\": \"SUPPORT\",\n    \"message\": \"Product login issue.\"\n  },\n  {\n    \"enquiry_id\": \"E-003\",\n    \"customer_ref\": \"C-300\",\n    \"category\": \"BILLING\",\n    \"message\": \"Question about an invoice.\"\n  },\n  {\n    \"enquiry_id\": \"E-004\",\n    \"customer_ref\": \"C-400\",\n    \"category\": \"OTHER\",\n    \"message\": \"General information.\"\n  },\n  {\n    \"enquiry_id\": \"E-005\",\n    \"customer_ref\": \"C-500\",\n    \"category\": \"INVALID\",\n    \"message\": \"Hello.\"\n  },\n  {\n    \"enquiry_id\": \"E-006\",\n    \"customer_ref\": \"C-600\",\n    \"category\": \"SUPPORT\",\n    \"message\": \"   \"\n  },\n  {\n    \"enquiry_id\": \"bad\",\n    \"customer_ref\": \"C-700\",\n    \"category\": \"SALES\",\n    \"message\": \"Hello.\"\n  },\n  {\n    \"enquiry_id\": \"E-008\",\n    \"customer_ref\": \"C-800\",\n    \"category\": \"SALES\",\n    \"message\": \"Hello.\",\n    \"role\": \"admin\"\n  }\n];\nreturn bodies.map(body=>({json:{body}}));"
+      },
+      "id": "1f87b162-5a0a-5d10-832c-872946d3c347",
+      "name": "Seed Synthetic Enquiries",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        280,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// This node receives n8n webhook envelopes. Never echo raw input or headers.\n// Header authentication is an upstream Webhook node responsibility.\nconst routes={SALES:'SALES_REVIEW',SUPPORT:'SUPPORT_REVIEW',\n              BILLING:'BILLING_REVIEW',OTHER:'GENERAL_REVIEW'};\nreturn $input.all().map(({json:envelope})=>{\n    const body=envelope&&envelope.body;\n    const reject=reason=>({json:{status:'REJECTED',reason,\n                                  ticket_created:false}});\n    if(!body||typeof body!=='object'||Array.isArray(body))\n        return reject('invalid_body');\n    const allowed=['category','customer_ref','enquiry_id','message'];\n    if(JSON.stringify(Object.keys(body).sort())!==JSON.stringify(allowed))\n        return reject('unexpected_or_missing_fields');\n    if(typeof body.enquiry_id!=='string'||\n        !/^E-[A-Z0-9]{3,20}$/.test(body.enquiry_id)||\n        typeof body.customer_ref!=='string'||\n        !/^C-[A-Z0-9]{3,20}$/.test(body.customer_ref))\n        return reject('invalid_identifier');\n    if(typeof body.category!=='string'||!Object.hasOwn(routes,body.category))\n        return reject('invalid_category');\n    if(typeof body.message!=='string'||body.message.trim().length===0||\n        body.message.length>2000)\n        return reject('invalid_message');\n    return {json:{status:'RECEIVED_FOR_REVIEW',\n        enquiry_id:body.enquiry_id,proposed_queue:routes[body.category],\n        ticket_created:false}};\n});\n"
+      },
+      "id": "92c573e2-9a72-59bb-a634-fafc94670df4",
+      "name": "Validate and Route",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        560,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Seed Synthetic Enquiries",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Seed Synthetic Enquiries": {
+      "main": [
+        [
+          {
+            "node": "Validate and Route",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "pinData": {}
+}

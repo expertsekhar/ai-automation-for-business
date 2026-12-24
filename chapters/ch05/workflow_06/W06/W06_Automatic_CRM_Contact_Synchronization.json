@@ -1,0 +1,95 @@
+{
+  "name": "W06 - Automatic CRM Contact Synchronization (Sandbox)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "f49e47d5-6b58-59c0-ad09-8cbe0be3431c",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{json:{\n  \"source_complete\": true,\n  \"target_complete\": true,\n  \"pages\": [\n    {\n      \"cursor\": null,\n      \"next_cursor\": \"p2\",\n      \"snapshot_id\": \"SNAP-001\",\n      \"records\": [\n        {\n          \"contact_id\": \"C-001\",\n          \"revision\": 2,\n          \"name\": \"Asha Demo\",\n          \"email\": \"asha@example.test\",\n          \"active\": true\n        },\n        {\n          \"contact_id\": \"C-002\",\n          \"revision\": 1,\n          \"name\": \"Bimal Demo\",\n          \"email\": \"bimal@example.test\",\n          \"active\": true\n        },\n        {\n          \"contact_id\": \"C-003\",\n          \"revision\": 1,\n          \"name\": \"Cara Demo\",\n          \"email\": \"cara@example.test\",\n          \"active\": true\n        },\n        {\n          \"contact_id\": \"C-004\",\n          \"revision\": 2,\n          \"name\": \"Dev Demo\",\n          \"email\": \"dev@example.test\",\n          \"active\": true\n        }\n      ]\n    },\n    {\n      \"cursor\": \"p2\",\n      \"next_cursor\": null,\n      \"snapshot_id\": \"SNAP-001\",\n      \"records\": [\n        {\n          \"contact_id\": \"C-005\",\n          \"revision\": 3,\n          \"name\": \"Esha Demo\",\n          \"email\": \"esha@example.test\",\n          \"active\": false\n        },\n        {\n          \"contact_id\": \"C-006\",\n          \"revision\": 1,\n          \"name\": \"Farah New\",\n          \"email\": \"farah@example.test\",\n          \"active\": true\n        },\n        {\n          \"contact_id\": \"C-007\",\n          \"revision\": 1,\n          \"name\": \"Gopal Demo\",\n          \"email\": \"shared@example.test\",\n          \"active\": true\n        },\n        {\n          \"contact_id\": \"C-002\",\n          \"revision\": 1,\n          \"name\": \"Bimal Demo\",\n          \"email\": \"bimal@example.test\",\n          \"active\": true\n        }\n      ]\n    }\n  ],\n  \"target\": [\n    {\n      \"contact_id\": \"C-001\",\n      \"revision\": 1,\n      \"name\": \"Asha Old\",\n      \"email\": \"asha@example.test\",\n      \"active\": true\n    },\n    {\n      \"contact_id\": \"C-003\",\n      \"revision\": 1,\n      \"name\": \"Cara Demo\",\n      \"email\": \"cara@example.test\",\n      \"active\": true\n    },\n    {\n      \"contact_id\": \"C-004\",\n      \"revision\": 3,\n      \"name\": \"Dev New\",\n      \"email\": \"dev@example.test\",\n      \"active\": true\n    },\n    {\n      \"contact_id\": \"C-005\",\n      \"revision\": 2,\n      \"name\": \"Esha Demo\",\n      \"email\": \"esha@example.test\",\n      \"active\": true\n    },\n    {\n      \"contact_id\": \"C-006\",\n      \"revision\": 1,\n      \"name\": \"Farah Old\",\n      \"email\": \"farah@example.test\",\n      \"active\": true\n    },\n    {\n      \"contact_id\": \"C-008\",\n      \"revision\": 1,\n      \"name\": \"Hari Demo\",\n      \"email\": \"shared@example.test\",\n      \"active\": true\n    }\n  ]\n}}];"
+      },
+      "id": "bd969fbe-e502-5df8-b260-a10a8f681f8b",
+      "name": "Seed Synthetic Snapshot",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const items=$input.all();\nconst hold=reason=>[{json:{status:'HOLD',reason,writes:0}}];\nif(items.length!==1)return hold('expected_one_snapshot');\nconst x=items[0].json;\nif(!x||x.source_complete!==true||x.target_complete!==true)\n  return hold('incomplete_source_or_target');\nif(!Array.isArray(x.pages)||x.pages.length<1||x.pages.length>20||\n   !Array.isArray(x.target)||x.target.length>2000)\n  return hold('invalid_collection');\nconst validCursor=v=>v===null||(typeof v==='string'&&/^[a-zA-Z0-9_-]{1,80}$/.test(v));\nconst cursors=new Map();\nfor(const p of x.pages){\n  if(!p||!validCursor(p.cursor)||!validCursor(p.next_cursor)||\n     typeof p.snapshot_id!=='string'||!/^SNAP-[0-9]{3,8}$/.test(p.snapshot_id)||\n     !Array.isArray(p.records)||p.records.length>100)\n    return hold('invalid_page');\n  if(cursors.has(p.cursor))return hold('duplicate_cursor');\n  cursors.set(p.cursor,p);\n}\nconst visited=new Set(),source=[];\nlet cursor=null,snapshot=null;\ndo {\n  if(visited.has(cursor))return hold('cursor_cycle');\n  const p=cursors.get(cursor);\n  if(!p)return hold('missing_page');\n  if(snapshot===null)snapshot=p.snapshot_id;\n  if(p.snapshot_id!==snapshot)return hold('mixed_snapshot');\n  visited.add(cursor);source.push(...p.records);\n  cursor=p.next_cursor;\n} while(cursor!==null);\nif(visited.size!==x.pages.length)return hold('unreferenced_page');\nreturn [{json:{status:'VALIDATED',source,target:x.target,page_count:visited.size}}];\n"
+      },
+      "id": "f85f1e22-c4bf-5cad-bfff-6b0ddc25b565",
+      "name": "Validate Page Chain",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Plan only. Output proposed fields and reasons, never write a CRM record.\nconst input=$input.all();\nconst hold=reason=>[{json:{status:'HOLD',reason,writes:0}}];\nif(input.length!==1)return hold('expected_one_snapshot');\nconst x=input[0].json;\nif(x.status==='HOLD')return [{json:x}];\nif(x.status!=='VALIDATED')return hold('invalid_stage');\nconst norm=r=>{\n  if(!r||typeof r.contact_id!=='string'||!/^C-\\d{3,8}$/.test(r.contact_id)||\n     !Number.isSafeInteger(r.revision)||r.revision<1||\n     typeof r.name!=='string'||r.name.trim().length<1||r.name.length>100||\n     typeof r.email!=='string'||r.email.length>120||\n     !/^[A-Za-z0-9._+-]+@[A-Za-z0-9.-]+\\.test$/i.test(r.email.trim())||\n     typeof r.active!=='boolean')return null;\n  return {contact_id:r.contact_id,revision:r.revision,name:r.name.trim(),\n          email:r.email.trim().toLowerCase(),active:r.active};\n};\nconst source=new Map(),target=new Map();\nlet duplicates=0;\nfor(const r of x.source){\n  const v=norm(r);\n  if(!v)return hold('invalid_source_contact');\n  if(source.has(v.contact_id)){\n    if(JSON.stringify(v)!==JSON.stringify(source.get(v.contact_id)))\n      return hold('source_identity_conflict');\n    duplicates++;continue;\n  }\n  source.set(v.contact_id,v);\n}\nfor(const r of x.target){\n  const v=norm(r);\n  if(!v)return hold('invalid_target_contact');\n  if(target.has(v.contact_id))return hold('duplicate_target_identity');\n  target.set(v.contact_id,v);\n}\nconst emailOwners=new Map();\nfor(const v of [...source.values(),...target.values()]){\n  if(!emailOwners.has(v.email))emailOwners.set(v.email,new Set());\n  emailOwners.get(v.email).add(v.contact_id);\n}\nconst rows=[];\nfor(const v of source.values()){\n  const old=target.get(v.contact_id);\n  let action,reason;\n  if(!v.active){action='REVIEW';reason='inactive_source';}\n  else if(emailOwners.get(v.email).size>1){action='REVIEW';reason='email_collision';}\n  else if(!old){action='CREATE';reason='new_identity';}\n  else if(v.revision<old.revision){action='REVIEW';reason='stale_revision';}\n  else if(v.revision===old.revision){\n    if(JSON.stringify(v)===JSON.stringify(old)){action='NO_CHANGE';reason='same_revision_payload';}\n    else {action='REVIEW';reason='revision_conflict';}\n  }else{action='UPDATE';reason='newer_revision';}\n  const row={contact_id:v.contact_id,action,reason};\n  if(action==='CREATE'||action==='UPDATE'){\n    row.proposed=v;\n    row.expected_revision=old?old.revision:null;\n    row.operation_key=v.contact_id+':'+v.revision;\n  }\n  rows.push(row);\n}\nconst counts={CREATE:0,UPDATE:0,NO_CHANGE:0,REVIEW:0};\nfor(const r of rows)counts[r.action]++;\nreturn [{json:{status:'PREVIEW_READY',page_count:x.page_count,source_rows:x.source.length,duplicates,\n  unique_contacts:source.size,counts,rows,writes:0}}];\n"
+      },
+      "id": "c10b3f8c-3f94-5ce8-9e4b-297c69d41460",
+      "name": "Plan Contact Changes",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        780,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Seed Synthetic Snapshot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Seed Synthetic Snapshot": {
+      "main": [
+        [
+          {
+            "node": "Validate Page Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Page Chain": {
+      "main": [
+        [
+          {
+            "node": "Plan Contact Changes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "pinData": {}
+}

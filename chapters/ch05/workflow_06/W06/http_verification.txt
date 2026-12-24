@@ -1,0 +1,5 @@
+PASS loopback HTTP retrieval (429, retry, two pages, target) and preview
+PASS mock refuses write method
+PASS unknown cursor fails closed
+PASS destinations outside fixed origin rejected before request
+4 local HTTP scenarios passed; no external network or actual CRM.

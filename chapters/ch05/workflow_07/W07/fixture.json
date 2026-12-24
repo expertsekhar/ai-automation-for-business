@@ -1,0 +1,100 @@
+{
+  "period": "2027-01",
+  "as_of": "2027-01-31",
+  "complete": {
+    "accounts": true,
+    "invoices": true,
+    "tickets": true
+  },
+  "accounts": [
+    {
+      "account_id": "A-001",
+      "segment": "SMB"
+    },
+    {
+      "account_id": "A-002",
+      "segment": "ENTERPRISE"
+    },
+    {
+      "account_id": "A-003",
+      "segment": "SMB"
+    }
+  ],
+  "invoices": [
+    {
+      "invoice_id": "I-001",
+      "account_id": "A-001",
+      "issued_date": "2027-01-01",
+      "amount_minor": 100000,
+      "currency": "INR",
+      "status": "ISSUED"
+    },
+    {
+      "invoice_id": "I-002",
+      "account_id": "A-001",
+      "issued_date": "2027-01-11",
+      "amount_minor": 200000,
+      "currency": "INR",
+      "status": "ISSUED"
+    },
+    {
+      "invoice_id": "I-003",
+      "account_id": "A-002",
+      "issued_date": "2027-01-15",
+      "amount_minor": 150000,
+      "currency": "INR",
+      "status": "ISSUED"
+    },
+    {
+      "invoice_id": "I-004",
+      "account_id": "A-002",
+      "issued_date": "2027-01-16",
+      "amount_minor": 90000,
+      "currency": "INR",
+      "status": "VOID"
+    },
+    {
+      "invoice_id": "I-005",
+      "account_id": "A-001",
+      "issued_date": "2027-02-01",
+      "amount_minor": 50000,
+      "currency": "INR",
+      "status": "ISSUED"
+    },
+    {
+      "invoice_id": "I-002",
+      "account_id": "A-001",
+      "issued_date": "2027-01-11",
+      "amount_minor": 200000,
+      "currency": "INR",
+      "status": "ISSUED"
+    }
+  ],
+  "tickets": [
+    {
+      "ticket_id": "T-001",
+      "account_id": "A-001",
+      "status": "OPEN"
+    },
+    {
+      "ticket_id": "T-002",
+      "account_id": "A-001",
+      "status": "OPEN"
+    },
+    {
+      "ticket_id": "T-003",
+      "account_id": "A-001",
+      "status": "CLOSED"
+    },
+    {
+      "ticket_id": "T-004",
+      "account_id": "A-002",
+      "status": "CLOSED"
+    },
+    {
+      "ticket_id": "T-001",
+      "account_id": "A-001",
+      "status": "OPEN"
+    }
+  ]
+}

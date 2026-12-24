@@ -1,0 +1,16 @@
+# W04 — Scheduled business reporting automation
+
+Chapter 4 of *AI Automation for Business*, Satya Sekhar Das Mandal.
+
+## Local lab (optional)
+With Docker Engine and Compose v2, copy .env.example to .env. Set N8N_VERSION to a compatible stable image tag verified in official n8n release notes (the companion W05 webhook version 2.3 needs n8n 3.5+; on older versions rebuild the webhook visually and verify it). Generate a fresh encryption key, e.g. `openssl rand -hex 32`, and paste it securely as N8N_ENCRYPTION_KEY. Do not commit the secret. Start `docker compose up -d` and open http://localhost:5678. Create a local owner account; do not expose the port or publish workflows during testing. Stop using `docker compose down` (without deleting the named volume). Back up state and key separately and test restore. This minimalist setup is for the core lab, not production clustering or an AI sandbox. Docker was not run when preparing the bundle.
+
+## n8n
+1. Import W04_Scheduled_Business_Reporting.json into a sandbox. Leave inactive/unpublished. Inspect both triggers, the fixed snapshot, aggregation, and draft nodes. No credentials are required.
+2. Execute manually and inspect Create Review Draft. Expected: 8 input rows, 5 unique in-window rows, 1 duplicate, 2 unique outside the window, 3 confirmed, 1 pending, 1 cancelled. Confirmed order value INR 3,550.00 (355,000 minor units), EAST INR 2,700.00, WEST INR 850.00. This is not recognized revenue.
+3. Schedule Trigger is configured for daily 08:00 Asia/Kolkata. Confirm the settings in your installed version and publish only to test a repeated synthetic draft in a sandbox. Stop/unpublish after the test. The fixture is FIXED, so every run covers 14 January 2027, not the current prior day. No production data or delivery connector is present.
+4. Run `node test_workflow.js` for portable tests (Node.js with Object.hasOwn and structuredClone support). Modify fixture.json, aggregate.js or draft.js then run `python rebuild.py` to regenerate embedded code and rerun tests.
+5. In production, derive the prior local business day from an explicit calendar/timezone, convert each boundary to UTC, and use the half-open interval. Require completeness based on source pagination/watermark, not a user-set flag. Deduplicate by authoritative snapshot identity and handle conflicts. Use one report key per interval and a durable, unique delivery record; do not blindly resend after ambiguous delivery. Apply review, access controls, retention, alerts and replay procedures. The 24-hour check is intentionally specific to fixed UTC-offset India lab windows; do not reuse for DST zones.
+
+## Contract
+Valid single snapshot with exact UTC ISO timestamps (milliseconds, Z), source_complete=true, at most 10,000 orders, each with canonical ID, status, region, INR amount in positive integer minor units. Exact duplicates here mean identical relevant fields. Conflicting ID, incomplete source or invalid row anywhere in the batch causes HOLD, without publishing misleading metrics. Certified empty snapshots are valid. The prototype returns a deterministic report draft only. It has no AI calls, no source integration, no sends, no durable state. Test results exercise actual embedded Code-node JS with mocked input, not the n8n engine or scheduler.

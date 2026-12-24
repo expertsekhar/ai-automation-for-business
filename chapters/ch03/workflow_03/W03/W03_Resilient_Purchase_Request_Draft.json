@@ -1,0 +1,143 @@
+{
+  "name": "W03 - Resilient Purchase Request Draft (Offline)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "a7644d63-a47a-55c6-ab61-655094c2889c",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const rows = [\n  {\n    \"event_id\": \"E001\",\n    \"text\": \"Please request PR-001: four PAPER-A4 packs at INR 125.00 each.\"\n  },\n  {\n    \"event_id\": \"E002\",\n    \"text\": \"Request PR-002, two NOTE-A5 books at INR 80.00 each.\"\n  },\n  {\n    \"event_id\": \"E003\",\n    \"text\": \"REQ=PR-003; SKU=PEN-BLUE; QTY=10; UNIT_MINOR=1500; CURRENCY=INR\"\n  },\n  {\n    \"event_id\": \"E004\",\n    \"text\": \"Please buy stationery; quantities to follow.\"\n  },\n  {\n    \"event_id\": \"E005\",\n    \"text\": \"Request PR-005, quantity two.\"\n  },\n  {\n    \"event_id\": \"E006\",\n    \"text\": \"Request PR-006, item NOTE-A5.\"\n  },\n  {\n    \"event_id\": \"E007\",\n    \"text\": \"PR-007: unknown catalogue item, 1 unit.\"\n  },\n  {\n    \"event_id\": \"E008\",\n    \"text\": \"PR-008: anomalous quantity.\"\n  },\n  {\n    \"event_id\": \"E009\",\n    \"text\": \"PR-009: purchase many items at large value.\"\n  },\n  {\n    \"event_id\": \"E010\",\n    \"text\": \"PR-010: request denied by provider.\"\n  },\n  {\n    \"event_id\": \"E011\",\n    \"text\": \"\"\n  },\n  {\n    \"event_id\": \"E001\",\n    \"text\": \"Please request PR-001: four PAPER-A4 packs at INR 125.00 each.\"\n  },\n  {\n    \"event_id\": \"E012\",\n    \"text\": \"PR-012: two packs.\"\n  },\n  {\n    \"event_id\": \"E012\",\n    \"text\": \"PR-012: three packs.\"\n  },\n  {\n    \"event_id\": \"E013\",\n    \"text\": \"REQ=PR-013; SKU=NOTE-A5; QTY=3; UNIT_MINOR=5000; CURRENCY=USD\"\n  }\n];\nreturn rows.map(json=>({json}));\n"
+      },
+      "id": "3631de32-a6bd-56e9-a0f9-b9d668a487ca",
+      "name": "Seed Purchase Requests",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Validate input and quarantine any conflicting event identity in this batch.\nconst rows = $input.all().map(i => i.json);\nconst groups = new Map();\nconst valid = r => r && typeof r === 'object' &&\n  typeof r.event_id === 'string' && /^E[0-9]{3}$/.test(r.event_id) &&\n  typeof r.text === 'string' && r.text.trim().length > 0 &&\n  r.text.length <= 1000;\nfor (const r of rows) {\n  // Even an invalid text on a valid ID must block a conflicting event.\n  if (!r || typeof r.event_id !== 'string' ||\n      !/^E[0-9]{3}$/.test(r.event_id)) continue;\n  if (!groups.has(r.event_id)) groups.set(r.event_id, []);\n  groups.get(r.event_id).push(r);\n}\nconst seen = new Set();\nreturn rows.map((r, index) => {\n  const id = r && typeof r.event_id === 'string' &&\n    /^E[0-9]{3}$/.test(r.event_id) ? r.event_id : null;\n  const base = {row: index+1, event_id:id};\n  const group = groups.get(id) || [];\n  if (group.length > 1 && (group.some(g=>!valid(g)) ||\n      new Set(group.map(g=>g.text)).size > 1))\n    return {json:{...base, state:'REVIEW', reason:'identity_conflict'}};\n  if (!valid(r))\n    return {json:{...base, state:'REVIEW', reason:'invalid_input'}};\n  if (seen.has(id))\n    return {json:{...base, state:'DUPLICATE', reason:'batch_replay'}};\n  seen.add(id);\n  return {json:{...base, state:'READY', text:r.text}};\n});\n"
+      },
+      "id": "9af517c1-381f-5989-9120-c10b6ad52778",
+      "name": "Validate Event Identity",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const SCENARIOS = {\n  \"E001\": [\n    {\n      \"kind\": \"ok\",\n      \"value\": {\n        \"request_id\": \"PR-001\",\n        \"sku\": \"PAPER-A4\",\n        \"quantity\": 4,\n        \"unit_price_minor\": 12500,\n        \"currency\": \"INR\"\n      }\n    }\n  ],\n  \"E002\": [\n    {\n      \"kind\": \"transient\"\n    },\n    {\n      \"kind\": \"ok\",\n      \"value\": {\n        \"request_id\": \"PR-002\",\n        \"sku\": \"NOTE-A5\",\n        \"quantity\": 2,\n        \"unit_price_minor\": 8000,\n        \"currency\": \"INR\"\n      }\n    }\n  ],\n  \"E003\": [\n    {\n      \"kind\": \"transient\"\n    },\n    {\n      \"kind\": \"transient\"\n    }\n  ],\n  \"E004\": [\n    {\n      \"kind\": \"transient\"\n    },\n    {\n      \"kind\": \"transient\"\n    }\n  ],\n  \"E005\": [\n    {\n      \"kind\": \"refusal\"\n    }\n  ],\n  \"E006\": [\n    {\n      \"kind\": \"ok\",\n      \"value\": {\n        \"request_id\": \"PR-006\",\n        \"sku\": \"NOTE-A5\",\n        \"quantity\": 2,\n        \"unit_price_minor\": 8000,\n        \"currency\": \"INR\",\n        \"notes\": \"untrusted additional field\"\n      }\n    }\n  ],\n  \"E007\": [\n    {\n      \"kind\": \"ok\",\n      \"value\": {\n        \"request_id\": \"PR-007\",\n        \"sku\": \"UNKNOWN\",\n        \"quantity\": 1,\n        \"unit_price_minor\": 1000,\n        \"currency\": \"INR\"\n      }\n    }\n  ],\n  \"E008\": [\n    {\n      \"kind\": \"ok\",\n      \"value\": {\n        \"request_id\": \"PR-008\",\n        \"sku\": \"PAPER-A4\",\n        \"quantity\": 2.5,\n        \"unit_price_minor\": 12500,\n        \"currency\": \"INR\"\n      }\n    }\n  ],\n  \"E009\": [\n    {\n      \"kind\": \"ok\",\n      \"value\": {\n        \"request_id\": \"PR-009\",\n        \"sku\": \"PAPER-A4\",\n        \"quantity\": 100,\n        \"unit_price_minor\": 1000000,\n        \"currency\": \"INR\"\n      }\n    }\n  ],\n  \"E010\": [\n    {\n      \"kind\": \"auth\"\n    }\n  ],\n  \"E013\": [\n    {\n      \"kind\": \"transient\"\n    },\n    {\n      \"kind\": \"transient\"\n    }\n  ]\n};\n// Offline provider simulator. Scenarios are injected by the builder,\n// not accepted from the incoming document. No network call is made.\nconst MAX_ATTEMPTS = 2;\nfunction simulatedProvider(eventId, attempt) {\n  const plan = SCENARIOS[eventId] || [{kind:'unavailable'}];\n  return plan[Math.min(attempt-1, plan.length-1)];\n}\nfunction parseTemplate(text) {\n  const m = /^REQ=(PR-[0-9]{3}); SKU=([A-Z][A-Z0-9-]{1,15}); QTY=([1-9][0-9]{0,3}); UNIT_MINOR=([1-9][0-9]{0,7}); CURRENCY=(INR|USD)$/.exec(text);\n  if (!m || m[0] !== text) return null;\n  return {request_id:m[1], sku:m[2], quantity:Number(m[3]),\n    unit_price_minor:Number(m[4]), currency:m[5]};\n}\nreturn $input.all().map(i => {\n  const r = i.json;\n  const base = {row:r.row,event_id:r.event_id};\n  if (r.state !== 'READY')\n    return {json:{...base,state:r.state,reason:r.reason,\n      provider:'none',attempts:0}};\n  for (let attempts=1; attempts<=MAX_ATTEMPTS; attempts++) {\n    const res = simulatedProvider(r.event_id,attempts);\n    if (res.kind === 'ok') {\n      return {json:{...base,state:'CANDIDATE',provider:'mock',\n        attempts,candidate:res.value}};\n    }\n    if (res.kind !== 'transient')\n      return {json:{...base,state:'REVIEW',provider:'mock',\n        attempts,reason:'provider_'+(['refusal','auth','unavailable'].includes(res.kind)?res.kind:'unexpected')}};\n    if (attempts === MAX_ATTEMPTS) {\n      const candidate = parseTemplate(r.text);\n      if (candidate)\n        return {json:{...base,state:'CANDIDATE',\n          provider:'template',attempts,candidate}};\n      return {json:{...base,state:'REVIEW',provider:'template',\n        attempts,reason:'fallback_no_match'}};\n    }\n  }\n});\n"
+      },
+      "id": "935a0e7a-eebd-5ef6-8a0e-ecefbebde028",
+      "name": "Provider Adapter and Fallback",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        780,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Apply an independent business contract; produce no system mutation.\nconst fields=['currency','quantity','request_id','sku','unit_price_minor'];\nconst allowedSku=new Set(['PAPER-A4','PEN-BLUE','NOTE-A5']);\nfunction check(v) {\n  if (!v || typeof v!=='object' || Array.isArray(v) ||\n      Object.keys(v).sort().join('|') !== fields.join('|'))\n    return 'schema_keys';\n  if (typeof v.request_id !== 'string' ||\n      !/^PR-[0-9]{3}$/.test(v.request_id) ||\n      typeof v.sku !== 'string' || !allowedSku.has(v.sku) ||\n      !['INR','USD'].includes(v.currency))\n    return 'invalid_reference';\n  if (!Number.isSafeInteger(v.quantity) || v.quantity<1 ||\n      v.quantity>1000 || !Number.isSafeInteger(v.unit_price_minor) ||\n      v.unit_price_minor<1 || v.unit_price_minor>10000000)\n    return 'invalid_amount';\n  if (v.quantity*v.unit_price_minor>50000000)\n    return 'total_limit';\n  return null;\n}\nreturn $input.all().map(i=>{\n  const r=i.json;\n  const base={row:r.row,event_id:r.event_id,provider:r.provider,\n    attempts:r.attempts,contract:'purchase-draft-v1'};\n  if (r.state!=='CANDIDATE')\n    return {json:{...base,status:r.state,reason:r.reason}};\n  const reason=check(r.candidate);\n  if (reason) return {json:{...base,status:'REVIEW',reason}};\n  const v=r.candidate;\n  return {json:{...base,status:'DRAFT_REVIEW',\n    reason:'human_source_verification_required',\n    draft:{request_id:v.request_id,sku:v.sku,quantity:v.quantity,\n      unit_price_minor:v.unit_price_minor,currency:v.currency,\n      total_minor:v.quantity*v.unit_price_minor}}};\n});\n"
+      },
+      "id": "3f441417-1c0a-5bcd-a196-390c5f5ab6fe",
+      "name": "Validate Purchase Draft",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1040,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const rows=$input.all().map(i=>i.json);\nconst counts={DRAFT_REVIEW:0,REVIEW:0,DUPLICATE:0};\nconst providers={mock:0,template:0,none:0};\nlet attempts=0;\nfor(const r of rows) {\n  counts[r.status]++;\n  providers[r.provider]++;\n  attempts+=r.attempts;\n}\nreturn [{json:{input_rows:rows.length,counts,providers,\n  simulated_provider_attempts:attempts,\n  external_requests:0,external_writes:0,rows}}];\n"
+      },
+      "id": "583ca27d-fa19-5481-9ac2-cff03b96a718",
+      "name": "Summarize Audit",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1300,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Seed Purchase Requests",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Seed Purchase Requests": {
+      "main": [
+        [
+          {
+            "node": "Validate Event Identity",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Event Identity": {
+      "main": [
+        [
+          {
+            "node": "Provider Adapter and Fallback",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Provider Adapter and Fallback": {
+      "main": [
+        [
+          {
+            "node": "Validate Purchase Draft",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Purchase Draft": {
+      "main": [
+        [
+          {
+            "node": "Summarize Audit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "pinData": {}
+}

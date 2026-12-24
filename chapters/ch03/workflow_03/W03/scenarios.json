@@ -1,0 +1,112 @@
+{
+  "E001": [
+    {
+      "kind": "ok",
+      "value": {
+        "request_id": "PR-001",
+        "sku": "PAPER-A4",
+        "quantity": 4,
+        "unit_price_minor": 12500,
+        "currency": "INR"
+      }
+    }
+  ],
+  "E002": [
+    {
+      "kind": "transient"
+    },
+    {
+      "kind": "ok",
+      "value": {
+        "request_id": "PR-002",
+        "sku": "NOTE-A5",
+        "quantity": 2,
+        "unit_price_minor": 8000,
+        "currency": "INR"
+      }
+    }
+  ],
+  "E003": [
+    {
+      "kind": "transient"
+    },
+    {
+      "kind": "transient"
+    }
+  ],
+  "E004": [
+    {
+      "kind": "transient"
+    },
+    {
+      "kind": "transient"
+    }
+  ],
+  "E005": [
+    {
+      "kind": "refusal"
+    }
+  ],
+  "E006": [
+    {
+      "kind": "ok",
+      "value": {
+        "request_id": "PR-006",
+        "sku": "NOTE-A5",
+        "quantity": 2,
+        "unit_price_minor": 8000,
+        "currency": "INR",
+        "notes": "untrusted additional field"
+      }
+    }
+  ],
+  "E007": [
+    {
+      "kind": "ok",
+      "value": {
+        "request_id": "PR-007",
+        "sku": "UNKNOWN",
+        "quantity": 1,
+        "unit_price_minor": 1000,
+        "currency": "INR"
+      }
+    }
+  ],
+  "E008": [
+    {
+      "kind": "ok",
+      "value": {
+        "request_id": "PR-008",
+        "sku": "PAPER-A4",
+        "quantity": 2.5,
+        "unit_price_minor": 12500,
+        "currency": "INR"
+      }
+    }
+  ],
+  "E009": [
+    {
+      "kind": "ok",
+      "value": {
+        "request_id": "PR-009",
+        "sku": "PAPER-A4",
+        "quantity": 100,
+        "unit_price_minor": 1000000,
+        "currency": "INR"
+      }
+    }
+  ],
+  "E010": [
+    {
+      "kind": "auth"
+    }
+  ],
+  "E013": [
+    {
+      "kind": "transient"
+    },
+    {
+      "kind": "transient"
+    }
+  ]
+}

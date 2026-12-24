@@ -1,0 +1,15 @@
+{
+  "source_complete": true,
+  "start_utc": "2027-01-13T18:30:00.000Z",
+  "end_utc": "2027-01-14T18:30:00.000Z",
+  "orders": [
+    {"order_id":"O-001","created_at":"2027-01-13T18:30:00.000Z","status":"CONFIRMED","region":"EAST","amount_minor":120000,"currency":"INR"},
+    {"order_id":"O-002","created_at":"2027-01-14T05:00:00.000Z","status":"CONFIRMED","region":"WEST","amount_minor":85000,"currency":"INR"},
+    {"order_id":"O-003","created_at":"2027-01-14T06:00:00.000Z","status":"CONFIRMED","region":"EAST","amount_minor":150000,"currency":"INR"},
+    {"order_id":"O-004","created_at":"2027-01-14T08:00:00.000Z","status":"PENDING","region":"WEST","amount_minor":90000,"currency":"INR"},
+    {"order_id":"O-005","created_at":"2027-01-14T09:00:00.000Z","status":"CANCELLED","region":"EAST","amount_minor":40000,"currency":"INR"},
+    {"order_id":"O-002","created_at":"2027-01-14T05:00:00.000Z","status":"CONFIRMED","region":"WEST","amount_minor":85000,"currency":"INR"},
+    {"order_id":"O-006","created_at":"2027-01-13T18:29:59.999Z","status":"CONFIRMED","region":"EAST","amount_minor":60000,"currency":"INR"},
+    {"order_id":"O-007","created_at":"2027-01-14T18:30:00.000Z","status":"CONFIRMED","region":"WEST","amount_minor":20000,"currency":"INR"}
+  ]
+}
